@@ -42,6 +42,9 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: ./android/skuska.sh > snimky/skuska.txt 2>&1
+      - name: Uvoľnenie miesta pre druhý emulátor
+        if: always()
+        run: rm -rf ~/.android/avd "$ANDROID_HOME/system-images"; df -h / | tail -1
       - name: Skúška na staršom Androide (9)
         if: always() && steps.zostavenie.outcome == 'success'
         uses: reactivecircus/android-emulator-runner@v2
