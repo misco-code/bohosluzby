@@ -1,0 +1,97 @@
+// Liturgický kalendár: sviatky, obdobia a farby. Čistý výpočet bez siete.
+// Deň = celé číslo, počet dní od 1. 1. 1970 (bez časových pásiem).
+// Obidva obrady na Slovensku: gregoriánsky kalendár a spoločná Veľká noc.
+
+const DEN_MS = 86400000;
+export const den = (r, m, d) => Date.UTC(r, m - 1, d) / DEN_MS;
+export const casti = n => { const d = new Date(n * DEN_MS); return { r: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), tyz: d.getUTCDay() }; };
+export const zIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? ""); if (!m) return NaN; const n = den(+m[1], +m[2], +m[3]); return doIso(n) === s ? n : NaN; };
+export const doIso = n => new Date(n * DEN_MS).toISOString().slice(0, 10);
+export const mesiacKluc = n => doIso(n).slice(0, 7);
+export const prvyDen = (n, posun = 0) => { const c = casti(n); return Date.UTC(c.r, c.m - 1 + posun, 1) / DEN_MS; };
+export const dnes = (kedy = new Date()) => zIso(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(kedy));
+
+export const velkaNoc = r => {
+  const a = r % 19, b = Math.floor(r / 100), c = r % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), x = h + l - 7 * m + 114;
+  return den(r, Math.floor(x / 31), x % 31 + 1);
+};
+
+const kluceRoka = r => {
+  const e = velkaNoc(r), F = (m, d) => den(r, m, d), tyz = n => casti(n).tyz;
+  const vianoce = F(12, 25), zjavenie = F(1, 6), jozef = F(3, 19), zvest = F(3, 25), pocatie = F(12, 8);
+  return {
+    e, F, tyz, vianoce, zjavenie, zvest,
+    advent: vianoce - (tyz(vianoce) || 7) - 21,
+    krst: zjavenie + 7 - tyz(zjavenie),
+    // Slávnosti, ktoré sa v RK prekladajú, keď padnú na nedeľu alebo do Veľkého týždňa.
+    jozefRK: jozef >= e - 7 && jozef < e ? e - 8 : tyz(jozef) === 0 ? jozef + 1 : jozef,
+    zvestRK: zvest >= e - 7 && zvest <= e + 7 ? e + 8 : tyz(zvest) === 0 ? zvest + 1 : zvest,
+    pocatieRK: tyz(pocatie) === 0 ? pocatie + 1 : pocatie,
+  };
+};
+
+/** Hlavné sviatky roka: [[deň, názov], …] */
+export const sviatkyRoka = (r, obrad) => {
+  const { e, F, tyz, vianoce, advent, zjavenie, krst, zvest, jozefRK, zvestRK, pocatieRK } = kluceRoka(r);
+  if (obrad === "RK") return [
+    [F(1, 1), "Panny Márie Bohorodičky"], [zjavenie, "Zjavenie Pána"], [krst, "Krst Krista Pána"], [F(2, 2), "Obetovanie Pána"], [e - 46, "Popolcová streda"],
+    [jozefRK, "Sv. Jozef, ženích Panny Márie"], [zvestRK, "Zvestovanie Pána"], [e - 7, "Kvetná nedeľa"], [e - 3, "Zelený štvrtok"], [e - 2, "Veľký piatok"], [e - 1, "Biela sobota"],
+    [e, "Veľkonočná nedeľa"], [e + 7, "Nedeľa Božieho milosrdenstva"], [e + 39, "Nanebovstúpenie Pána"], [e + 49, "Zoslanie Ducha Svätého"], [e + 56, "Najsvätejšia Trojica"],
+    [e + 60, "Najsvätejšie Kristovo telo a krv"], [e + 68, "Najsvätejšie Srdce Ježišovo"], [F(6, 24), "Narodenie sv. Jána Krstiteľa"], [F(6, 29), "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"],
+    [F(8, 6), "Premenenie Pána"], [F(8, 15), "Nanebovzatie Panny Márie"], [F(9, 8), "Narodenie Panny Márie"], [F(9, 14), "Povýšenie Svätého kríža"], [F(9, 15), "Sedembolestná Panna Mária"],
+    [F(11, 1), "Všetkých svätých"], [F(11, 2), "Spomienka na všetkých verných zosnulých"], [advent - 7, "Krista Kráľa"], [advent, "1. adventná nedeľa"], [advent + 7, "2. adventná nedeľa"],
+    [advent + 14, "3. adventná nedeľa"], [advent + 21, "4. adventná nedeľa"], [pocatieRK, "Nepoškvrnené počatie Panny Márie"], [vianoce, "Narodenie Pána"], [vianoce + 1, "Sv. Štefan"],
+    [tyz(vianoce) === 0 ? F(12, 30) : vianoce + 7 - tyz(vianoce), "Svätá rodina"],
+  ].sort((a, b) => a[0] - b[0]);
+  return [
+    [F(1, 1), "Obrezanie Pána"], [zjavenie, "Bohozjavenie Pána"], [F(2, 2), "Stretnutie Pána"], [zvest, "Zvestovanie presvätej Bohorodičke"], [e - 7, "Kvetná nedeľa"], [e - 2, "Veľký piatok"],
+    [e, "Pascha – Vzkriesenie Pána"], [e + 7, "Tomášova nedeľa"], [e + 39, "Nanebovstúpenie Pána"], [e + 49, "Päťdesiatnica"], [e + 56, "Nedeľa všetkých svätých"],
+    [F(6, 24), "Narodenie sv. Jána Krstiteľa"], [F(6, 29), "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"], [F(8, 6), "Premenenie Pána"], [F(8, 15), "Zosnutie presvätej Bohorodičky"],
+    [F(8, 29), "Sťatie sv. Jána Krstiteľa"], [F(9, 8), "Narodenie presvätej Bohorodičky"], [F(9, 14), "Povýšenie úctyhodného Kríža"], [F(11, 21), "Vstup presvätej Bohorodičky do chrámu"],
+    [F(12, 6), "Sv. Mikuláš"], [F(12, 8), "Počatie presvätej Bohorodičky sv. Annou"], [vianoce, "Narodenie Pána"],
+  ].sort((a, b) => a[0] - b[0]);
+};
+export const sviatok = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) => d === n)?.[1] ?? null;
+/** Sviatky od dňa n (vrátane) na `dni` dní dopredu. */
+export const sviatkyOd = (n, obrad, dni = 366) => { const r = casti(n).r; return [r, r + 1].flatMap(x => sviatkyRoka(x, obrad)).filter(([d]) => d >= n && d <= n + dni); };
+
+export const SLOVA = { fialova: "fialové rúcho", ruzova: "ružové rúcho", zelena: "zelené rúcho", cervena: "červené rúcho", bordova: "bordové rúcho", modra: "modré rúcho", biela: "biele rúcho", zlata: "zlaté rúcho" };
+
+const obdobieGK = (n, { e, F, vianoce }) =>
+  n >= F(11, 15) && n < vianoce ? "Filipovka" : n >= vianoce || n <= F(1, 14) ? "Vianočné obdobie" : n >= e - 70 && n < e - 48 ? "Predpôstne obdobie"
+  : n >= e - 48 && n < e - 7 ? "Veľký pôst" : n >= e - 7 && n < e ? "Veľký týždeň" : n >= e && n < e + 7 ? "Svetlý týždeň" : n >= e + 7 && n <= e + 49 ? "Veľkonočné obdobie"
+  : n >= e + 57 && n < F(6, 29) ? "Petrov pôst" : "Obdobie po Päťdesiatnici";
+
+/** Farba rúcha v GK, slovenská prax: pôsty bordové, čierna sa nepoužíva. Poradie riadkov = prednosť. */
+const farbaGK = (n, obdobie, { e, F, tyz, vianoce, zjavenie, zvest }) => {
+  const je = (...dni) => dni.includes(n), t = tyz(n);
+  if (je(e - 3, F(8, 29), F(9, 14))) return "cervena";                                     // Veľký štvrtok, Sťatie Jána, Povýšenie Kríža
+  if (je(e - 7, e + 49, e + 50)) return "zelena";                                          // Kvetná nedeľa, Päťdesiatnica
+  if (je(zvest, F(8, 15), F(9, 8), F(11, 21), F(12, 8))) return "modra";                   // bohorodičkine sviatky
+  if (je(vianoce, F(1, 1), zjavenie, F(2, 2), e + 39, F(8, 6)) || obdobie === "Svetlý týždeň") return "biela"; // Pánove sviatky
+  if (je(F(6, 24), F(6, 29), F(7, 5), F(12, 6)) || t === 0) return "zlata";                // svätí a nedele (aj v pôstoch)
+  if (["Filipovka", "Petrov pôst", "Veľký týždeň"].includes(obdobie) || (obdobie === "Veľký pôst" && t <= 5)) return "bordova"; // soboty pôstu ostávajú zlaté
+  return "zlata";
+};
+
+const obdobieRK = (n, { e, vianoce, advent, krst }) =>
+  n >= advent && n < vianoce ? "Advent" : n >= vianoce || n <= krst ? "Vianočné obdobie" : n >= e - 46 && n < e - 3 ? "Pôstne obdobie"
+  : n >= e - 3 && n < e ? "Veľkonočné trojdnie" : n >= e && n <= e + 49 ? "Veľkonočné obdobie" : "Cezročné obdobie";
+
+/** Farba rúcha v RK: hlavné sviatky, inak obdobie. Spomienky jednotlivých svätých farbu nemenia. */
+const farbaRK = (n, obdobie, { e, F, tyz, advent, jozefRK, zvestRK, pocatieRK }) => {
+  const ned = tyz(n) === 0;
+  const cervena = [F(6, 29), F(9, 14), e - 7, e - 2, e + 49, ...(ned ? [] : [F(12, 26), F(12, 28)])];
+  const biela = [F(1, 1), F(1, 6), F(2, 2), jozefRK, zvestRK, e - 3, F(6, 24), F(7, 5), F(8, 6), F(8, 15), F(9, 15), F(11, 1), advent - 7, pocatieRK, e + 56, e + 60, e + 68, ...(ned ? [] : [F(9, 8)])];
+  if (cervena.includes(n)) return "cervena";
+  if (biela.includes(n)) return "biela";
+  if (n === F(11, 2)) return "fialova";
+  if (n === advent + 14 || n === e - 21) return "ruzova";
+  return { "Advent": "fialova", "Pôstne obdobie": "fialova", "Veľkonočné trojdnie": "fialova", "Cezročné obdobie": "zelena" }[obdobie] ?? "biela";
+};
+
+export const liturgia = (obrad, n) => {
+  const k = kluceRoka(casti(n).r), obdobie = (obrad === "GK" ? obdobieGK : obdobieRK)(n, k);
+  return { obdobie, farba: (obrad === "GK" ? farbaGK : farbaRK)(n, obdobie, k) };
+};

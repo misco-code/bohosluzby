@@ -1,0 +1,12 @@
+{
+  "name": "theseeds-kalendar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testy/*.test.mjs",
+    "zber": "NODE_USE_ENV_PROXY=1 node zber/zber.mjs",
+    "gk-obrazky": "NODE_USE_ENV_PROXY=1 node zber/gk-obrazky.mjs",
+    "jeden-subor": "node nastroje/jeden-subor.mjs",
+    "start": "python3 -m http.server 8080 -d docs"
+  }
+}

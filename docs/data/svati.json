@@ -1,0 +1,2417 @@
+{
+ "at": "2026-12-21T20:26:29Z",
+ "GK": {
+  "2026-12": {
+   "1": {
+    "s": [
+     "Svätý prorok Nahum"
+    ]
+   },
+   "2": {
+    "s": [
+     "Svätý prorok Habakuk"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätý prorok Sofoniáš"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätá veľkomučenica Barbora",
+     "Náš prepodobný otec Ján Damaský"
+    ]
+   },
+   "5": {
+    "s": [
+     "Náš prepodobný a bohonosný otec Sáva Posvätený"
+    ]
+   },
+   "6": {
+    "s": [
+     "Náš otec svätý Mikuláš Divotvorca, arcibiskup lykijskej Myry"
+    ]
+   },
+   "7": {
+    "s": [
+     "Predsviatok Počatia presvätej Bohorodičky svätou Annou",
+     "Náš otec svätý Ambróz, milánsky biskup"
+    ]
+   },
+   "8": {
+    "s": [
+     "Počatie presvätej Bohorodičky svätou Annou"
+    ],
+    "p": 1
+   },
+   "9": {
+    "s": [
+     "Náš prepodobný otec Patapios"
+    ]
+   },
+   "10": {
+    "s": [
+     "Svätí mučeníci Ménas, Hermogenés a Eugraf"
+    ]
+   },
+   "11": {
+    "s": [
+     "Náš prepodobný otec Daniel Stĺpnik"
+    ]
+   },
+   "12": {
+    "s": [
+     "Náš prepodobný otec Spiridon Divotvorca, trimituntský biskup"
+    ]
+   },
+   "13": {
+    "s": [
+     "Nedeľa svätých praotcov",
+     "Svätí mučeníci Eustratios, Auxencius, Eugen, Mardarios a Orest"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätí mučeníci Tyrsos, Leukios, Filemon, Apollónios a Kallinik"
+    ]
+   },
+   "15": {
+    "s": [
+     "Svätý hieromučeník Eleuterios",
+     "Náš prepodobný otec Pavol z Latry",
+     "Náš otec svätý Štefan Vyznávač, sugdejský arcibiskup"
+    ]
+   },
+   "16": {
+    "s": [
+     "Svätý prorok Aggeus"
+    ]
+   },
+   "17": {
+    "s": [
+     "Svätý prorok Daniel; traja svätí mládenci Ananiáš, Azariáš a Mízael"
+    ]
+   },
+   "18": {
+    "s": [
+     "Svätý mučeník Sebastián a jeho spoločníci"
+    ]
+   },
+   "19": {
+    "s": [
+     "Svätý mučeník Bonifác"
+    ]
+   },
+   "20": {
+    "s": [
+     "Nedeľa svätých otcov",
+     "Predsviatok Narodenia Ježiša Krista"
+    ]
+   },
+   "21": {
+    "s": [
+     "Predsviatok Narodenia Ježiša Krista",
+     "Svätá mučenica Juliána"
+    ]
+   },
+   "22": {
+    "s": [
+     "Predsviatok Narodenia Ježiša Krista",
+     "Svätá veľkomučenica Anastázia"
+    ]
+   },
+   "23": {
+    "s": [
+     "Predsviatok Narodenia Ježiša Krista",
+     "Desiati svätí mučeníci z Kréty"
+    ]
+   },
+   "24": {
+    "s": [
+     "Predsviatok Narodenia Ježiša Krista",
+     "Svätá prepodobná mučenica Eugénia"
+    ]
+   },
+   "25": {
+    "s": [
+     "Narodenie podľa tela nášho Pána, Boha a Spasiteľa Ježiša Krista"
+    ],
+    "p": 1
+   },
+   "26": {
+    "s": [
+     "Posviatok Narodenia Ježiša Krista",
+     "Zhromaždenie k presvätej Bohorodičke"
+    ],
+    "p": 1
+   },
+   "27": {
+    "s": [
+     "Nedeľa po Kristovom narodení – pamiatka svätých a spravodlivých Jozefa Snúbenca, Dávida Kráľa a Jakuba, Božieho brata",
+     "Posviatok Narodenia Ježiša Krista"
+    ]
+   },
+   "28": {
+    "s": [
+     "Posviatok Narodenia Ježiša Krista",
+     "Svätí 20 000 mučeníci upálení v Nikomédii"
+    ]
+   },
+   "29": {
+    "s": [
+     "Posviatok Narodenia Ježiša Krista",
+     "Sväté deti, ktoré dal Herodes povraždiť v judejskom Betleheme, aby zabil Krista",
+     "Náš prepodobný otec Marcel, igumen kláštora mníchov stáleho bdenia"
+    ]
+   },
+   "30": {
+    "s": [
+     "Posviatok Narodenia Ježiša Krista",
+     "Svätá mučenica Anýzia",
+     "Naša prepodobná matka Melánia Rímska"
+    ]
+   },
+   "31": {
+    "s": [
+     "Odovzdanie sviatku Narodenia Ježiša Krista"
+    ]
+   }
+  },
+  "2027-01": {
+   "1": {
+    "s": [
+     "Obrezanie podľa tela nášho Pána, Boha a Spasiteľa Ježiša Krista",
+     "Pamiatka nášho otca svätého Bazila Veľkého, arcibiskupa kapadóckej Cézarey"
+    ],
+    "p": 1
+   },
+   "2": {
+    "s": [
+     "Predsviatok Osvietenia",
+     "Náš svätý otec Silvester, rímsky pápež"
+    ]
+   },
+   "3": {
+    "s": [
+     "Nedeľa pred Osvietením",
+     "Predsviatok Osvietenia",
+     "Svätý prorok Malachiáš"
+    ]
+   },
+   "4": {
+    "s": [
+     "Predsviatok Osvietenia",
+     "Zbor svätých sedemdesiatich apoštolov",
+     "Náš prepodobný otec Teoktist, igumen zo sicílskeho Kukuma"
+    ]
+   },
+   "5": {
+    "s": [
+     "Predsviatok Osvietenia",
+     "Svätí mučeníci Teopempt a Teónas",
+     "Prepodobná Synkletika"
+    ]
+   },
+   "6": {
+    "s": [
+     "Sväté Bohozjavenie nášho Pána, Boha a Spasiteľa Ježiša Krista"
+    ],
+    "p": 1
+   },
+   "7": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Zhromaždenie k svätému a slávnemu Pánovmu prorokovi, predchodcovi a krstiteľovi Jánovi"
+    ]
+   },
+   "8": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Náš prepodobný otec Juraj Chozebita",
+     "Naša prepodobná matka Dominika"
+    ]
+   },
+   "9": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Svätý mučeník Polyeukt"
+    ]
+   },
+   "10": {
+    "s": [
+     "Nedeľa po Osvietení",
+     "Nedeľa o Zachejovi",
+     "Posviatok Osvietenia"
+    ]
+   },
+   "11": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Náš prepodobný otec Teodóz, vodca mníchov spoločného života"
+    ]
+   },
+   "12": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Svätá mučenica Tatiana"
+    ]
+   },
+   "13": {
+    "s": [
+     "Posviatok Osvietenia",
+     "Svätí mučeníci Hermyl a Stratonik",
+     "Naši prepodobní otcovia, ktorí boli zavraždení na vrchu Sinaj a na púšti Raita"
+    ]
+   },
+   "14": {
+    "s": [
+     "Odovzdanie sviatku Bohozjavenia"
+    ]
+   },
+   "15": {
+    "s": [
+     "Naši prepodobní otcovia Pavol Tébsky a Ján Chatrčník"
+    ]
+   },
+   "16": {
+    "s": [
+     "Poklona úctyhodným reťaziam svätého a všechválneho apoštola Petra"
+    ]
+   },
+   "17": {
+    "s": [
+     "Nedeľa o mýtnikovi a farizejovi",
+     "Náš prepodobný a bohonositeľský otec Anton Veľký"
+    ]
+   },
+   "18": {
+    "s": [
+     "Naši otcovia svätý Atanáz a svätý Cyril, alexandrijskí arcibiskupi"
+    ]
+   },
+   "19": {
+    "s": [
+     "Náš prepodobný otec Makarios Egyptský"
+    ]
+   },
+   "20": {
+    "s": [
+     "Náš prepodobný a bohonositeľský otec Eutymios Veľký"
+    ]
+   },
+   "21": {
+    "s": [
+     "Náš prepodobný otec Maxim Vyznávač",
+     "Svätý mučeník Neofyt"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätý apoštol Timotej",
+     "Svätý prepodobný mučeník Anastáz Perzský"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätý hieromučeník Klement, ankyrský biskup"
+    ]
+   },
+   "24": {
+    "s": [
+     "Nedeľa o márnotratnom synovi"
+    ]
+   },
+   "25": {
+    "s": [
+     "Náš otec svätý Gregor Teológ, konštantínopolský arcibiskup",
+     "Pondelok mäsopôstneho týždňa"
+    ]
+   },
+   "26": {
+    "s": [
+     "Utorok mäsopôstneho týždňa",
+     "Náš prepodobný otec Xenofont, jeho manželka Mária a synovia"
+    ]
+   },
+   "27": {
+    "s": [
+     "Prenesenie úctyhodných pozostatkov nášho otca svätého Jána Zlatoústeho",
+     "Streda mäsopôstneho týždňa"
+    ]
+   },
+   "28": {
+    "s": [
+     "Štvrtok mäsopôstneho týždňa",
+     "Náš prepodobný otec Efrém Sýrsky"
+    ]
+   },
+   "29": {
+    "s": [
+     "Traja svätí svätitelia, veľkí veľkňazi Bazil Veľký, Gregor Teológ a Ján Zlatoústy"
+    ]
+   },
+   "30": {
+    "s": [
+     "Sobota mäsopôstneho týždňa – Prvá zádušná sobota"
+    ]
+   },
+   "31": {
+    "s": [
+     "Mäsopôstna nedeľa"
+    ]
+   }
+  }
+ },
+ "RK": {
+  "2026-12": {
+   "1": {
+    "s": [
+     "Utorok po 1. adventnej nedeli"
+    ]
+   },
+   "2": {
+    "s": [
+     "Streda po 1. adventnej nedeli"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Františka Xaverského, kňaza"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Jána Damascénskeho, kňaza a učiteľa Cirkvi",
+     "Svätej Barbory, panny a mučenice"
+    ]
+   },
+   "5": {
+    "s": [
+     "Sobota po 1. adventnej nedeli"
+    ]
+   },
+   "6": {
+    "s": [
+     "2. adventná nedeľa"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätého Ambróza, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "8": {
+    "s": [
+     "Nepoškvrnené počatie preblahoslavenej Panny Márie"
+    ],
+    "p": 1
+   },
+   "9": {
+    "s": [
+     "Svätého Jána Diega Cuauhtlatoatzina"
+    ]
+   },
+   "10": {
+    "s": [
+     "Preblahoslavenej Panny Márie Loretánskej"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätého Damaza I., pápeža"
+    ]
+   },
+   "12": {
+    "s": [
+     "Preblahoslavenej Panny Márie Guadalupskej"
+    ]
+   },
+   "13": {
+    "s": [
+     "3. adventná nedeľa (Nedeľa Gaudete)"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Jána od Kríža, kňaza a učiteľa Cirkvi"
+    ]
+   },
+   "15": {
+    "s": [
+     "Utorok po 3. adventnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Streda po 3. adventnej nedeli"
+    ]
+   },
+   "17": {
+    "s": [
+     "Štvrtok po 3. adventnej nedeli"
+    ]
+   },
+   "18": {
+    "s": [
+     "Piatok po 3. adventnej nedeli"
+    ]
+   },
+   "19": {
+    "s": [
+     "Sobota po 3. adventnej nedeli"
+    ]
+   },
+   "20": {
+    "s": [
+     "4. adventná nedeľa"
+    ]
+   },
+   "21": {
+    "s": [
+     "Pondelok po 4. adventnej nedeli"
+    ]
+   },
+   "22": {
+    "s": [
+     "Utorok po 4. adventnej nedeli"
+    ]
+   },
+   "23": {
+    "s": [
+     "Streda po 4. adventnej nedeli"
+    ]
+   },
+   "24": {
+    "s": [
+     "Štvrtok po 4. adventnej nedeli"
+    ]
+   },
+   "25": {
+    "s": [
+     "Narodenie Pána"
+    ],
+    "p": 1
+   },
+   "26": {
+    "s": [
+     "Svätého Štefana, prvého mučeníka"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätej rodiny – Ježiša, Márie a Jozefa"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätých Neviniatok, mučeníkov"
+    ]
+   },
+   "29": {
+    "s": [
+     "Piaty deň v oktáve narodenia Pána"
+    ]
+   },
+   "30": {
+    "s": [
+     "Šiesty deň v oktáve narodenia Pána"
+    ]
+   },
+   "31": {
+    "s": [
+     "Siedmy deň v oktáve narodenia Pána"
+    ]
+   }
+  },
+  "2027-01": {
+   "1": {
+    "s": [
+     "Slávnosť Panny Márie Bohorodičky"
+    ],
+    "p": 1
+   },
+   "2": {
+    "s": [
+     "Svätých Bazila Veľkého a Gregora Naziánzskeho, biskupov a učiteľov Cirkvi"
+    ]
+   },
+   "3": {
+    "s": [
+     "2. nedeľa po narodení Pána"
+    ]
+   },
+   "4": {
+    "s": [
+     "Pondelok vo Vianočnom období"
+    ]
+   },
+   "5": {
+    "s": [
+     "Utorok vo Vianočnom období"
+    ]
+   },
+   "6": {
+    "s": [
+     "Zjavenie Pána"
+    ],
+    "p": 1
+   },
+   "7": {
+    "s": [
+     "Svätého Rajmunda z Peňafortu, kňaza"
+    ]
+   },
+   "8": {
+    "s": [
+     "Piatok vo Vianočnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Sobota vo Vianočnom období"
+    ]
+   },
+   "10": {
+    "s": [
+     "Krst Pána"
+    ]
+   },
+   "11": {
+    "s": [
+     "Pondelok 1. týždňa v Cezročnom období"
+    ]
+   },
+   "12": {
+    "s": [
+     "Utorok 1. týždňa v Cezročnom období"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätého Hilára, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "14": {
+    "s": [
+     "Štvrtok 1. týždňa v Cezročnom období"
+    ]
+   },
+   "15": {
+    "s": [
+     "Piatok 1. týždňa v Cezročnom období"
+    ]
+   },
+   "16": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "17": {
+    "s": [
+     "2. nedeľa v Cezročnom období"
+    ]
+   },
+   "18": {
+    "s": [
+     "Pondelok 2. týždňa v Cezročnom období"
+    ]
+   },
+   "19": {
+    "s": [
+     "Utorok 2. týždňa v Cezročnom období"
+    ]
+   },
+   "20": {
+    "s": [
+     "Svätého Fabiána, pápeža a mučeníka",
+     "Svätého Šebastiána, mučeníka"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätej Agnesy, panny a mučenice"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätého Vincenta, diakona a mučeníka"
+    ]
+   },
+   "23": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "24": {
+    "s": [
+     "3. nedeľa v Cezročnom období (Nedeľa Božieho slova)"
+    ]
+   },
+   "25": {
+    "s": [
+     "Obrátenie svätého Pavla, apoštola"
+    ]
+   },
+   "26": {
+    "s": [
+     "Svätých Timoteja a Títa, biskupov"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätej Angely Merici, panny"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätého Tomáša Akvinského, kňaza a učiteľa Cirkvi"
+    ]
+   },
+   "29": {
+    "s": [
+     "Piatok 3. týždňa v Cezročnom období"
+    ]
+   },
+   "30": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "31": {
+    "s": [
+     "4. nedeľa v Cezročnom období"
+    ]
+   }
+  },
+  "2027-02": {
+   "1": {
+    "s": [
+     "Pondelok 4. týždňa v Cezročnom období"
+    ]
+   },
+   "2": {
+    "s": [
+     "Obetovanie Pána"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Blažeja, biskupa a mučeníka",
+     "Svätého Oskara, biskupa"
+    ]
+   },
+   "4": {
+    "s": [
+     "Štvrtok 4. týždňa v Cezročnom období"
+    ]
+   },
+   "5": {
+    "s": [
+     "Svätej Agáty, panny a mučenice"
+    ]
+   },
+   "6": {
+    "s": [
+     "Svätého Pavla Mikiho a spoločníkov, mučeníkov"
+    ]
+   },
+   "7": {
+    "s": [
+     "5. nedeľa v Cezročnom období"
+    ]
+   },
+   "8": {
+    "s": [
+     "Svätého Hieronyma Emilianiho",
+     "Svätej Jozefíny Bakhity, panny"
+    ]
+   },
+   "9": {
+    "s": [
+     "Utorok 5. týždňa v Cezročnom období"
+    ]
+   },
+   "10": {
+    "s": [
+     "Popolcová streda"
+    ]
+   },
+   "11": {
+    "s": [
+     "Štvrtok po Popolcovej strede"
+    ]
+   },
+   "12": {
+    "s": [
+     "Piatok po Popolcovej strede"
+    ]
+   },
+   "13": {
+    "s": [
+     "Sobota po Popolcovej strede"
+    ]
+   },
+   "14": {
+    "s": [
+     "1. pôstna nedeľa"
+    ]
+   },
+   "15": {
+    "s": [
+     "Pondelok po 1. pôstnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Utorok po 1. pôstnej nedeli"
+    ]
+   },
+   "17": {
+    "s": [
+     "Streda po 1. pôstnej nedeli"
+    ]
+   },
+   "18": {
+    "s": [
+     "Štvrtok po 1. pôstnej nedeli"
+    ]
+   },
+   "19": {
+    "s": [
+     "Piatok po 1. pôstnej nedeli"
+    ]
+   },
+   "20": {
+    "s": [
+     "Sobota po 1. pôstnej nedeli"
+    ]
+   },
+   "21": {
+    "s": [
+     "2. pôstna nedeľa"
+    ]
+   },
+   "22": {
+    "s": [
+     "Katedry svätého Petra, apoštola"
+    ]
+   },
+   "23": {
+    "s": [
+     "Utorok po 2. pôstnej nedeli"
+    ]
+   },
+   "24": {
+    "s": [
+     "Streda po 2. pôstnej nedeli"
+    ]
+   },
+   "25": {
+    "s": [
+     "Štvrtok po 2. pôstnej nedeli"
+    ]
+   },
+   "26": {
+    "s": [
+     "Piatok po 2. pôstnej nedeli"
+    ]
+   },
+   "27": {
+    "s": [
+     "Sobota po 2. pôstnej nedeli"
+    ]
+   },
+   "28": {
+    "s": [
+     "3. pôstna nedeľa"
+    ]
+   }
+  },
+  "2027-03": {
+   "1": {
+    "s": [
+     "Pondelok po 3. pôstnej nedeli"
+    ]
+   },
+   "2": {
+    "s": [
+     "Utorok po 3. pôstnej nedeli"
+    ]
+   },
+   "3": {
+    "s": [
+     "Streda po 3. pôstnej nedeli"
+    ]
+   },
+   "4": {
+    "s": [
+     "Štvrtok po 3. pôstnej nedeli"
+    ]
+   },
+   "5": {
+    "s": [
+     "Piatok po 3. pôstnej nedeli"
+    ]
+   },
+   "6": {
+    "s": [
+     "Sobota po 3. pôstnej nedeli"
+    ]
+   },
+   "7": {
+    "s": [
+     "4. pôstna nedeľa (nedeľa Laetare)"
+    ]
+   },
+   "8": {
+    "s": [
+     "Pondelok po 4. pôstnej nedeli"
+    ]
+   },
+   "9": {
+    "s": [
+     "Utorok po 4. pôstnej nedeli"
+    ]
+   },
+   "10": {
+    "s": [
+     "Streda po 4. pôstnej nedeli"
+    ]
+   },
+   "11": {
+    "s": [
+     "Štvrtok po 4. pôstnej nedeli"
+    ]
+   },
+   "12": {
+    "s": [
+     "Piatok po 4. pôstnej nedeli"
+    ]
+   },
+   "13": {
+    "s": [
+     "Sobota po 4. pôstnej nedeli"
+    ]
+   },
+   "14": {
+    "s": [
+     "5. pôstna nedeľa"
+    ]
+   },
+   "15": {
+    "s": [
+     "Pondelok po 5. pôstnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Utorok po 5. pôstnej nedeli"
+    ]
+   },
+   "17": {
+    "s": [
+     "Streda po 5. pôstnej nedeli"
+    ]
+   },
+   "18": {
+    "s": [
+     "Štvrtok po 5. pôstnej nedeli"
+    ]
+   },
+   "19": {
+    "s": [
+     "Svätého Jozefa, ženícha preblahoslavenej Panny Márie"
+    ]
+   },
+   "20": {
+    "s": [
+     "Sobota po 5. pôstnej nedeli"
+    ]
+   },
+   "21": {
+    "s": [
+     "Palmová (Kvetná) nedeľa – Nedeľa utrpenia Pána"
+    ]
+   },
+   "22": {
+    "s": [
+     "Pondelok Svätého týždňa"
+    ]
+   },
+   "23": {
+    "s": [
+     "Utorok Svätého týždňa"
+    ]
+   },
+   "24": {
+    "s": [
+     "Streda Svätého týždňa"
+    ]
+   },
+   "25": {
+    "s": [
+     "Štvrtok Svätého týždňa – Zelený štvrtok"
+    ]
+   },
+   "26": {
+    "s": [
+     "Piatok utrpenia Pána (Veľký piatok) – slávenie utrpenia a smrti Pána"
+    ]
+   },
+   "27": {
+    "s": [
+     "Biela sobota"
+    ]
+   },
+   "28": {
+    "s": [
+     "Veľkonočná nedeľa Pánovho zmŕtvychvstania"
+    ],
+    "p": 1
+   },
+   "29": {
+    "s": [
+     "Pondelok vo Veľkonočnej oktáve"
+    ]
+   },
+   "30": {
+    "s": [
+     "Utorok vo Veľkonočnej oktáve"
+    ]
+   },
+   "31": {
+    "s": [
+     "Streda vo Veľkonočnej oktáve"
+    ]
+   }
+  },
+  "2027-04": {
+   "1": {
+    "s": [
+     "Štvrtok vo Veľkonočnej oktáve"
+    ]
+   },
+   "2": {
+    "s": [
+     "Piatok vo Veľkonočnej oktáve"
+    ]
+   },
+   "3": {
+    "s": [
+     "Sobota vo Veľkonočnej oktáve"
+    ]
+   },
+   "4": {
+    "s": [
+     "2. Veľkonočná nedeľa",
+     "Nedeľa Božieho milosrdenstva"
+    ]
+   },
+   "5": {
+    "s": [
+     "Zvestovanie Pána"
+    ]
+   },
+   "6": {
+    "s": [
+     "Utorok po 2. veľkonočnej nedeli"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätého Jána Krstiteľa de la Salle, kňaza"
+    ]
+   },
+   "8": {
+    "s": [
+     "Štvrtok po 2. veľkonočnej nedeli"
+    ]
+   },
+   "9": {
+    "s": [
+     "Piatok po 2. veľkonočnej nedeli"
+    ]
+   },
+   "10": {
+    "s": [
+     "Sobota po 2. veľkonočnej nedeli"
+    ]
+   },
+   "11": {
+    "s": [
+     "3. veľkonočná nedeľa"
+    ]
+   },
+   "12": {
+    "s": [
+     "Pondelok po 3. veľkonočnej nedeli"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätého Martina I., pápeža a mučeníka"
+    ]
+   },
+   "14": {
+    "s": [
+     "Streda po 3. veľkonočnej nedeli"
+    ]
+   },
+   "15": {
+    "s": [
+     "Štvrtok po 3. veľkonočnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Piatok po 3. veľkonočnej nedeli"
+    ]
+   },
+   "17": {
+    "s": [
+     "Sobota po 3. veľkonočnej nedeli"
+    ]
+   },
+   "18": {
+    "s": [
+     "4. veľkonočná nedeľa"
+    ]
+   },
+   "19": {
+    "s": [
+     "Pondelok po 4. veľkonočnej nedeli"
+    ]
+   },
+   "20": {
+    "s": [
+     "Utorok po 4. veľkonočnej nedeli"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Anzelma, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "22": {
+    "s": [
+     "Štvrtok po 4. veľkonočnej nedeli"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätého Vojtecha, biskupa a mučeníka"
+    ]
+   },
+   "24": {
+    "s": [
+     "Svätého Juraja, mučeníka",
+     "Svätého Fidéla zo Sigmaringenu, kňaza a mučeníka"
+    ]
+   },
+   "25": {
+    "s": [
+     "5. veľkonočná nedeľa"
+    ]
+   },
+   "26": {
+    "s": [
+     "Pondelok po 5. veľkonočnej nedeli"
+    ]
+   },
+   "27": {
+    "s": [
+     "Utorok po 5. veľkonočnej nedeli"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätého Petra Chanela, kňaza a mučeníka",
+     "Svätého Ľudovíta Máriu Grigniona z Montfortu, kňaza"
+    ]
+   },
+   "29": {
+    "s": [
+     "Svätej Kataríny Sienskej, panny a učiteľky Cirkvi, patrónky Európy"
+    ]
+   },
+   "30": {
+    "s": [
+     "Svätého Pia V., pápeža"
+    ]
+   }
+  },
+  "2027-05": {
+   "1": {
+    "s": [
+     "Svätého Jozefa, robotníka"
+    ]
+   },
+   "2": {
+    "s": [
+     "6. veľkonočná nedeľa"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätých Filipa a Jakuba, apoštolov"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Floriána, mučeníka"
+    ]
+   },
+   "5": {
+    "s": [
+     "Streda po 6. veľkonočnej nedeli"
+    ]
+   },
+   "6": {
+    "s": [
+     "Nanebovstúpenie Pána"
+    ],
+    "p": 1
+   },
+   "7": {
+    "s": [
+     "Piatok po 6. veľkonočnej nedeli"
+    ]
+   },
+   "8": {
+    "s": [
+     "Sobota po 6. veľkonočnej nedeli"
+    ]
+   },
+   "9": {
+    "s": [
+     "7. veľkonočná nedeľa"
+    ]
+   },
+   "10": {
+    "s": [
+     "Svätého Jána z Avily, kňaza a učiteľa Cirkvi"
+    ]
+   },
+   "11": {
+    "s": [
+     "Blahoslavenej Sáry Salkaháziovej, panny a mučenice"
+    ]
+   },
+   "12": {
+    "s": [
+     "Svätých Nerea a Achila, mučeníkov",
+     "Svätého Pankráca, mučeníka"
+    ]
+   },
+   "13": {
+    "s": [
+     "Preblahoslavenej Panny Márie Fatimskej"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Mateja, apoštola"
+    ]
+   },
+   "15": {
+    "s": [
+     "Sobota po 7. veľkonočnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Zoslanie Ducha Svätého"
+    ]
+   },
+   "17": {
+    "s": [
+     "Preblahoslavenej Panny Márie, Matky Cirkvi"
+    ]
+   },
+   "18": {
+    "s": [
+     "Svätého Jána I., pápeža a mučeníka"
+    ]
+   },
+   "19": {
+    "s": [
+     "Streda 7. týždňa v Cezročnom období"
+    ]
+   },
+   "20": {
+    "s": [
+     "Nášho Pána Ježiša Krista, najvyššieho a večného kňaza"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Krištofa Magallanesa, kňaza, a spoločníkov, mučeníkov"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätej Rity z Cascie, rehoľníčky",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "23": {
+    "s": [
+     "Najsvätejšej Trojice"
+    ]
+   },
+   "24": {
+    "s": [
+     "Pondelok 8. týždňa v Cezročnom období"
+    ]
+   },
+   "25": {
+    "s": [
+     "Svätého Bédu Ctihodného, kňaza a učiteľa Cirkvi",
+     "Svätého Gregora VII., pápeža",
+     "Svätej Márie Magdalény de’ Pazzi, panny"
+    ]
+   },
+   "26": {
+    "s": [
+     "Svätého Filipa Neriho, kňaza"
+    ]
+   },
+   "27": {
+    "s": [
+     "Najsvätejšieho Kristovho Tela a Krvi"
+    ],
+    "p": 1
+   },
+   "28": {
+    "s": [
+     "Piatok 8. týždňa v Cezročnom období"
+    ]
+   },
+   "29": {
+    "s": [
+     "Svätého Pavla VI., pápeža",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "30": {
+    "s": [
+     "9. nedeľa v Cezročnom období"
+    ]
+   },
+   "31": {
+    "s": [
+     "Pondelok 9. týždňa v Cezročnom období"
+    ]
+   }
+  },
+  "2027-06": {
+   "1": {
+    "s": [
+     "Svätého Justína, mučeníka"
+    ]
+   },
+   "2": {
+    "s": [
+     "Svätých Marcelína a Petra, mučeníkov"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätých Karola Lwangu a spoločníkov, mučeníkov"
+    ]
+   },
+   "4": {
+    "s": [
+     "Najsvätejšieho Srdca Ježišovho"
+    ]
+   },
+   "5": {
+    "s": [
+     "Nepoškvrneného Srdca preblahoslavenej Panny Márie"
+    ]
+   },
+   "6": {
+    "s": [
+     "10. nedeľa v Cezročnom období"
+    ]
+   },
+   "7": {
+    "s": [
+     "Pondelok 10. týždňa v Cezročnom období"
+    ]
+   },
+   "8": {
+    "s": [
+     "Utorok 10. týždňa v Cezročnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Svätého Efréma, diakona a učiteľa Cirkvi"
+    ]
+   },
+   "10": {
+    "s": [
+     "Štvrtok 10. týždňa v Cezročnom období"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätého Barnabáša, apoštola"
+    ]
+   },
+   "12": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "13": {
+    "s": [
+     "11. nedeľa v Cezročnom období"
+    ]
+   },
+   "14": {
+    "s": [
+     "Pondelok 11. týždňa v Cezročnom období"
+    ]
+   },
+   "15": {
+    "s": [
+     "Utorok 11. týždňa v Cezročnom období"
+    ]
+   },
+   "16": {
+    "s": [
+     "Streda 11. týždňa v Cezročnom období"
+    ]
+   },
+   "17": {
+    "s": [
+     "Štvrtok 11. týždňa v Cezročnom období"
+    ]
+   },
+   "18": {
+    "s": [
+     "Piatok 11. týždňa v Cezročnom období"
+    ]
+   },
+   "19": {
+    "s": [
+     "Svätého Romualda, opáta",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "20": {
+    "s": [
+     "12. nedeľa v Cezročnom období"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Alojza Gonzágu, rehoľníka"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätého Pavlína z Noly, biskupa",
+     "Svätých Jána Fišera, biskupa, a Tomáša Morusa, mučeníkov"
+    ]
+   },
+   "23": {
+    "s": [
+     "Streda 12. týždňa v Cezročnom období"
+    ]
+   },
+   "24": {
+    "s": [
+     "Narodenie svätého Jána Krstiteľa"
+    ]
+   },
+   "25": {
+    "s": [
+     "Piatok 12. týždňa v Cezročnom období"
+    ]
+   },
+   "26": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "27": {
+    "s": [
+     "13. nedeľa v Cezročnom období"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätého Ireneja, biskupa a učiteľa Cirkvi, mučeníka"
+    ]
+   },
+   "29": {
+    "s": [
+     "Svätých Petra a Pavla, apoštolov"
+    ],
+    "p": 1
+   },
+   "30": {
+    "s": [
+     "Prvých svätých mučeníkov Cirkvi v Ríme"
+    ]
+   }
+  },
+  "2027-07": {
+   "1": {
+    "s": [
+     "Štvrtok 13. týždňa v Cezročnom období"
+    ]
+   },
+   "2": {
+    "s": [
+     "Návšteva preblahoslavenej Panny Márie"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Tomáša, apoštola"
+    ]
+   },
+   "4": {
+    "s": [
+     "14. nedeľa v Cezročnom období"
+    ]
+   },
+   "5": {
+    "s": [
+     "Svätých Cyrila, mnícha, a Metoda, biskupa, slovanských vierozvestov, patrónov Európy"
+    ]
+   },
+   "6": {
+    "s": [
+     "Svätej Márie Goretti, panny a mučenice"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätého Antona Máriu Zaccariu, kňaza"
+    ]
+   },
+   "8": {
+    "s": [
+     "Štvrtok 14. týždňa v Cezročnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Svätých Augustína Zhao Ronga, kňaza, a spoločníkov, mučeníkov"
+    ]
+   },
+   "10": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "11": {
+    "s": [
+     "15. nedeľa v Cezročnom období"
+    ]
+   },
+   "12": {
+    "s": [
+     "Pondelok 15. týždňa v Cezročnom období"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätého Henricha"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Kamila z Lellisu, kňaza"
+    ]
+   },
+   "15": {
+    "s": [
+     "Svätého Bonaventúru, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "16": {
+    "s": [
+     "Preblahoslavenej Panny Márie Karmelskej"
+    ]
+   },
+   "17": {
+    "s": [
+     "Svätých Andreja-Svorada a Beňadika, pustovníkov"
+    ]
+   },
+   "18": {
+    "s": [
+     "16. nedeľa v Cezročnom období"
+    ]
+   },
+   "19": {
+    "s": [
+     "Pondelok 16. týždňa v Cezročnom období"
+    ]
+   },
+   "20": {
+    "s": [
+     "Svätého Apolinára, biskupa a mučeníka"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Vavrinca z Brindisi, kňaza a učiteľa Cirkvi"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätej Márie Magdalény"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätej Brigity, rehoľníčky, patrónky Európy"
+    ]
+   },
+   "24": {
+    "s": [
+     "Svätého Šarbela Machlúfa, kňaza",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "25": {
+    "s": [
+     "17. nedeľa v Cezročnom období"
+    ]
+   },
+   "26": {
+    "s": [
+     "Svätých Joachima a Anny, rodičov preblahoslavenej Panny Márie"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätých Gorazda a spoločníkov"
+    ]
+   },
+   "28": {
+    "s": [
+     "Streda 17. týždňa v Cezročnom období"
+    ]
+   },
+   "29": {
+    "s": [
+     "Svätých Marty, Márie a Lazára"
+    ]
+   },
+   "30": {
+    "s": [
+     "Svätého Petra Chryzológa, biskupa a učiteľa Cirkvi",
+     "Blahoslavenej Zdenky Cecílie Schelingovej, panny a mučenice"
+    ]
+   },
+   "31": {
+    "s": [
+     "Svätého Ignáca z Loyoly, kňaza"
+    ]
+   }
+  },
+  "2027-08": {
+   "1": {
+    "s": [
+     "18. nedeľa v Cezročnom období"
+    ]
+   },
+   "2": {
+    "s": [
+     "Svätého Euzébia Vercellského, biskupa",
+     "Svätého Petra Juliána Eymarda, kňaza"
+    ]
+   },
+   "3": {
+    "s": [
+     "Utorok 18. týždňa v Cezročnom období"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Jána Máriu Vianneya, kňaza"
+    ]
+   },
+   "5": {
+    "s": [
+     "Výročie posviacky hlavnej mariánskej baziliky v Ríme"
+    ]
+   },
+   "6": {
+    "s": [
+     "Premenenie Pána"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätých Sixta II., pápeža, a jeho spoločníkov, mučeníkov",
+     "Svätého Kajetána, kňaza",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "8": {
+    "s": [
+     "19. nedeľa v Cezročnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Svätej Terézie Benedikty od Kríža, panny a mučenice, patrónky Európy"
+    ]
+   },
+   "10": {
+    "s": [
+     "Svätého Vavrinca, diakona a mučeníka"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätej Kláry, panny"
+    ]
+   },
+   "12": {
+    "s": [
+     "Svätej Jany Františky de Chantal, rehoľníčky"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätých Ponciána, pápeža, a Hipolyta, kňaza, mučeníkov"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Maximiliána Máriu Kolbeho, kňaza a mučeníka"
+    ]
+   },
+   "15": {
+    "s": [
+     "Nanebovzatie preblahoslavenej Panny Márie"
+    ],
+    "p": 1
+   },
+   "16": {
+    "s": [
+     "Svätého Štefana Uhorského"
+    ]
+   },
+   "17": {
+    "s": [
+     "Utorok 20. týždňa v Cezročnom období"
+    ]
+   },
+   "18": {
+    "s": [
+     "Svätej Heleny"
+    ]
+   },
+   "19": {
+    "s": [
+     "Svätého Jána Eudesa, kňaza"
+    ]
+   },
+   "20": {
+    "s": [
+     "Svätého Bernarda, opáta a učiteľa Cirkvi"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Pia X., pápeža"
+    ]
+   },
+   "22": {
+    "s": [
+     "21. nedeľa v Cezročnom období"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätej Ruženy Limskej, panny"
+    ]
+   },
+   "24": {
+    "s": [
+     "Svätého Bartolomeja, apoštola"
+    ]
+   },
+   "25": {
+    "s": [
+     "Svätého Jozefa Kalazanského, kňaza",
+     "Svätého Ľudovíta"
+    ]
+   },
+   "26": {
+    "s": [
+     "Štvrtok 21. týždňa v Cezročnom období"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätej Moniky"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätého Augustína, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "29": {
+    "s": [
+     "22. nedeľa v Cezročnom období"
+    ]
+   },
+   "30": {
+    "s": [
+     "Pondelok 22. týždňa v Cezročnom období"
+    ]
+   },
+   "31": {
+    "s": [
+     "Utorok 22. týždňa v Cezročnom období"
+    ]
+   }
+  },
+  "2027-09": {
+   "1": {
+    "s": [
+     "Streda 22. týždňa v Cezročnom období"
+    ]
+   },
+   "2": {
+    "s": [
+     "Štvrtok 22. týždňa v Cezročnom období"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Gregora Veľkého, pápeža a učiteľa Cirkvi"
+    ]
+   },
+   "4": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "5": {
+    "s": [
+     "23. nedeľa v Cezročnom období"
+    ]
+   },
+   "6": {
+    "s": [
+     "Pondelok 23. týždňa v Cezročnom období"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätých Marka Križina, Melichara Grodzieckeho a Štefana Pongrácza, kňazov a mučeníkov"
+    ]
+   },
+   "8": {
+    "s": [
+     "Narodenie Preblahoslavenej Panny Márie"
+    ]
+   },
+   "9": {
+    "s": [
+     "Svätého Petra Clavera, kňaza"
+    ]
+   },
+   "10": {
+    "s": [
+     "Piatok 23. týždňa v Cezročnom období"
+    ]
+   },
+   "11": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "12": {
+    "s": [
+     "24. nedeľa v Cezročnom období"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätého Jána Zlatoústeho, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "14": {
+    "s": [
+     "Povýšenie Svätého kríža"
+    ]
+   },
+   "15": {
+    "s": [
+     "Sedembolestnej Panny Márie, patrónky Slovenska"
+    ]
+   },
+   "16": {
+    "s": [
+     "Svätých Kornela, pápeža, a Cypriána, biskupa, mučeníkov"
+    ]
+   },
+   "17": {
+    "s": [
+     "Svätého Róberta Bellarmína, biskupa a učiteľa Cirkvi",
+     "Svätej Hildegardy z Bingenu, panny a učiteľky Cirkvi"
+    ]
+   },
+   "18": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "19": {
+    "s": [
+     "25. nedeľa v Cezročnom období"
+    ]
+   },
+   "20": {
+    "s": [
+     "Svätých Andreja Kima Taegona, kňaza, Pavla Chonga Hasanga a spoločníkov, mučeníkov"
+    ]
+   },
+   "21": {
+    "s": [
+     "Svätého Matúša, apoštola a evanjelistu"
+    ]
+   },
+   "22": {
+    "s": [
+     "Streda 25. týždňa v Cezročnom období"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätého Pia z Pietrelciny, kňaza"
+    ]
+   },
+   "24": {
+    "s": [
+     "Piatok 25. týždňa v Cezročnom období"
+    ]
+   },
+   "25": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "26": {
+    "s": [
+     "26. nedeľa v Cezročnom období"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätého Vincenta de Paul, kňaza"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätého Václava, mučeníka",
+     "Svätých Vavrinca Ruiza a spoločníkov, mučeníkov"
+    ]
+   },
+   "29": {
+    "s": [
+     "Svätých Michala, Gabriela a Rafaela, archanjelov"
+    ]
+   },
+   "30": {
+    "s": [
+     "Svätého Hieronyma, kňaza a učiteľa Cirkvi"
+    ]
+   }
+  },
+  "2027-10": {
+   "1": {
+    "s": [
+     "Svätej Terézie od Dieťaťa Ježiša (z Lisieux), panny a učiteľky Cirkvi"
+    ]
+   },
+   "2": {
+    "s": [
+     "Svätých anjelov strážcov"
+    ]
+   },
+   "3": {
+    "s": [
+     "27. nedeľa v Cezročnom období"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Františka Assiského"
+    ]
+   },
+   "5": {
+    "s": [
+     "Svätej Faustíny Kowalskej, panny"
+    ]
+   },
+   "6": {
+    "s": [
+     "Svätého Bruna, kňaza"
+    ]
+   },
+   "7": {
+    "s": [
+     "Ružencovej Panny Márie"
+    ]
+   },
+   "8": {
+    "s": [
+     "Piatok 27. týždňa v Cezročnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Svätého Jána Henricha Newmana, kňaza a učiteľa Cirkvi",
+     "Svätých Dionýza, biskupa, a spoločníkov, mučeníkov",
+     "Svätého Jána Leonardiho, kňaza"
+    ]
+   },
+   "10": {
+    "s": [
+     "28. nedeľa v Cezročnom období"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätého Jána XXIII., pápeža"
+    ]
+   },
+   "12": {
+    "s": [
+     "Utorok 28. týždňa v Cezročnom období"
+    ]
+   },
+   "13": {
+    "s": [
+     "Streda 28. týždňa v Cezročnom období"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Kalixta I., pápeža, mučeníka"
+    ]
+   },
+   "15": {
+    "s": [
+     "Svätej Terézie od Ježiša (z Avily), panny a učiteľky Cirkvi"
+    ]
+   },
+   "16": {
+    "s": [
+     "Svätej Hedvigy, rehoľníčky",
+     "Svätej Margity Márie Alacoque, panny",
+     "Svätého Gála, kňaza"
+    ]
+   },
+   "17": {
+    "s": [
+     "29. nedeľa v Cezročnom období"
+    ]
+   },
+   "18": {
+    "s": [
+     "Svätého Lukáša, evanjelistu"
+    ]
+   },
+   "19": {
+    "s": [
+     "Svätých Jána de Brébeuf a Izáka Jogues, kňazov, a ich spoločníkov, mučeníkov",
+     "Svätého Pavla od Kríža, kňaza"
+    ]
+   },
+   "20": {
+    "s": [
+     "Streda 29. týždňa v Cezročnom období"
+    ]
+   },
+   "21": {
+    "s": [
+     "Štvrtok 29. týždňa v Cezročnom období"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätého Jána Pavla II., pápeža"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätého Jána Kapistránskeho, kňaza",
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "24": {
+    "s": [
+     "30. nedeľa v Cezročnom období"
+    ]
+   },
+   "25": {
+    "s": [
+     "Svätého Maura, biskupa"
+    ]
+   },
+   "26": {
+    "s": [
+     "Utorok 30. týždňa v Cezročnom období"
+    ]
+   },
+   "27": {
+    "s": [
+     "Streda 30. týždňa v Cezročnom období"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätých Šimona a Júdu, apoštolov"
+    ]
+   },
+   "29": {
+    "s": [
+     "Piatok 30. týždňa v Cezročnom období"
+    ]
+   },
+   "30": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "31": {
+    "s": [
+     "31. nedeľa v Cezročnom období"
+    ]
+   }
+  },
+  "2027-11": {
+   "1": {
+    "s": [
+     "Všetkých svätých"
+    ],
+    "p": 1
+   },
+   "2": {
+    "s": [
+     "Spomienka na Všetkých zosnulých veriacich"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Martina de Porres, rehoľníka"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Karola Boromejského, biskupa"
+    ]
+   },
+   "5": {
+    "s": [
+     "Piatok 31. týždňa v Cezročnom období"
+    ]
+   },
+   "6": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "7": {
+    "s": [
+     "32. nedeľa v Cezročnom období"
+    ]
+   },
+   "8": {
+    "s": [
+     "Pondelok 32. týždňa v Cezročnom období"
+    ]
+   },
+   "9": {
+    "s": [
+     "Výročie posviacky Lateránskej baziliky"
+    ]
+   },
+   "10": {
+    "s": [
+     "Svätého Leva Veľkého, pápeža a učiteľa Cirkvi"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätého Martina z Tours, biskupa"
+    ]
+   },
+   "12": {
+    "s": [
+     "Svätého Jozafáta, biskupa a mučeníka"
+    ]
+   },
+   "13": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "14": {
+    "s": [
+     "33. nedeľa v Cezročnom období"
+    ]
+   },
+   "15": {
+    "s": [
+     "Svätého Alberta Veľkého, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "16": {
+    "s": [
+     "Svätej Margity Škótskej",
+     "Svätej Gertrúdy, panny"
+    ]
+   },
+   "17": {
+    "s": [
+     "Svätej Alžbety Uhorskej, rehoľníčky"
+    ]
+   },
+   "18": {
+    "s": [
+     "Výročie posviacky bazilík svätých Petra a Pavla, apoštolov"
+    ]
+   },
+   "19": {
+    "s": [
+     "Piatok 33. týždňa v Cezročnom období"
+    ]
+   },
+   "20": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "21": {
+    "s": [
+     "34. nedeľa v Cezročnom období – Nášho Pána Ježiša Krista, Kráľa neba i zeme"
+    ]
+   },
+   "22": {
+    "s": [
+     "Svätej Cecílie, panny a mučenice"
+    ]
+   },
+   "23": {
+    "s": [
+     "Svätého Klimenta I., pápeža a mučeníka",
+     "Svätého Kolumbána, opáta"
+    ]
+   },
+   "24": {
+    "s": [
+     "Svätých Andreja Dung-Laka, kňaza, a spoločníkov, mučeníkov"
+    ]
+   },
+   "25": {
+    "s": [
+     "Svätej Kataríny Alexandrijskej, panny a mučenice"
+    ]
+   },
+   "26": {
+    "s": [
+     "Piatok 34. týždňa v Cezročnom období"
+    ]
+   },
+   "27": {
+    "s": [
+     "Preblahoslavenej Panny Márie v sobotu"
+    ]
+   },
+   "28": {
+    "s": [
+     "1. adventná nedeľa [rok C, cyklus II.]"
+    ]
+   },
+   "29": {
+    "s": [
+     "Pondelok po 1. adventnej nedeli"
+    ]
+   },
+   "30": {
+    "s": [
+     "Svätého Ondreja, apoštola"
+    ]
+   }
+  },
+  "2027-12": {
+   "1": {
+    "s": [
+     "Streda po 1. adventnej nedeli"
+    ]
+   },
+   "2": {
+    "s": [
+     "Štvrtok po 1. adventnej nedeli"
+    ]
+   },
+   "3": {
+    "s": [
+     "Svätého Františka Xaverského, kňaza"
+    ]
+   },
+   "4": {
+    "s": [
+     "Svätého Jána Damascénskeho, kňaza a učiteľa Cirkvi",
+     "Svätej Barbory, panny a mučenice"
+    ]
+   },
+   "5": {
+    "s": [
+     "2. adventná nedeľa"
+    ]
+   },
+   "6": {
+    "s": [
+     "Svätého Mikuláša, biskupa"
+    ]
+   },
+   "7": {
+    "s": [
+     "Svätého Ambróza, biskupa a učiteľa Cirkvi"
+    ]
+   },
+   "8": {
+    "s": [
+     "Nepoškvrnené počatie preblahoslavenej Panny Márie"
+    ],
+    "p": 1
+   },
+   "9": {
+    "s": [
+     "Svätého Jána Diega Cuauhtlatoatzina"
+    ]
+   },
+   "10": {
+    "s": [
+     "Preblahoslavenej Panny Márie Loretánskej"
+    ]
+   },
+   "11": {
+    "s": [
+     "Svätého Damaza I., pápeža"
+    ]
+   },
+   "12": {
+    "s": [
+     "3. adventná nedeľa (Nedeľa Gaudete)"
+    ]
+   },
+   "13": {
+    "s": [
+     "Svätej Lucie, panny a mučenice"
+    ]
+   },
+   "14": {
+    "s": [
+     "Svätého Jána od Kríža, kňaza a učiteľa Cirkvi"
+    ]
+   },
+   "15": {
+    "s": [
+     "Streda po 3. adventnej nedeli"
+    ]
+   },
+   "16": {
+    "s": [
+     "Štvrtok po 3. adventnej nedeli"
+    ]
+   },
+   "17": {
+    "s": [
+     "Piatok po 3. adventnej nedeli"
+    ]
+   },
+   "18": {
+    "s": [
+     "Sobota po 3. adventnej nedeli"
+    ]
+   },
+   "19": {
+    "s": [
+     "4. adventná nedeľa"
+    ]
+   },
+   "20": {
+    "s": [
+     "Pondelok po 4. adventnej nedeli"
+    ]
+   },
+   "21": {
+    "s": [
+     "Utorok po 4. adventnej nedeli"
+    ]
+   },
+   "22": {
+    "s": [
+     "Streda po 4. adventnej nedeli"
+    ]
+   },
+   "23": {
+    "s": [
+     "Štvrtok po 4. adventnej nedeli"
+    ]
+   },
+   "24": {
+    "s": [
+     "Piatok po 4. adventnej nedeli"
+    ]
+   },
+   "25": {
+    "s": [
+     "Narodenie Pána"
+    ],
+    "p": 1
+   },
+   "26": {
+    "s": [
+     "Svätej rodiny – Ježiša, Márie a Jozefa"
+    ]
+   },
+   "27": {
+    "s": [
+     "Svätého Jána, apoštola a evanjelistu"
+    ]
+   },
+   "28": {
+    "s": [
+     "Svätých Neviniatok, mučeníkov"
+    ]
+   },
+   "29": {
+    "s": [
+     "Piaty deň v oktáve narodenia Pána"
+    ]
+   },
+   "30": {
+    "s": [
+     "Šiesty deň v oktáve narodenia Pána"
+    ]
+   },
+   "31": {
+    "s": [
+     "Siedmy deň v oktáve narodenia Pána"
+    ]
+   }
+  }
+ }
+}
