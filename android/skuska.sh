@@ -5,17 +5,21 @@ S=${1:-snimky}; mkdir -p $S; P=sk.bohosluzby
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell appwidget grantbind --package $P --user 0
 adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+adb shell settings put global hide_error_dialogs 1; sleep 30 # emulátor sa po štarte ešte zbiera
 adb logcat -c
 snimka(){ sleep "${2:-3}"; adb exec-out screencap -p > "$S/$1.png"; }
 widget(){ adb shell am start -S -W -n $P/.Skuska --ei s "$1" --ei v "$2"; }
-ukaz(){ # ťukne na prvok podľa popisu alebo textu (v skutočnom widgete)
-  adb exec-out uiautomator dump /dev/tty > ui.xml; python3 - "$1" <<'PY' > bod.txt
+cat > bod.py <<'PY'
 import re,sys
-t=open("ui.xml",encoding="utf8").read()
-m=re.search(r'<node[^>]*(?:content-desc|text)="'+re.escape(sys.argv[1])+r'[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',t)
+m=re.search(r'<node[^>]*(?:content-desc|text)="'+re.escape(sys.argv[1])+r'[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',open("ui.xml",encoding="utf8").read())
+if not m: sys.exit(1)
 a=list(map(int,m.groups()));print((a[0]+a[2])//2,(a[1]+a[3])//2)
 PY
-  adb shell input tap $(cat bod.txt); }
+ukaz(){ # ťukne na prvok podľa popisu (v skutočnom widgete), počká naň najviac 10 pokusov
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
+    if B=$(python3 bod.py "$1"); then adb shell input tap $B; return 0; fi; sleep 3
+  done; echo "nenašiel som: $1"; return 1; }
 widget 340 480; snimka widget-velky 5
 ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; snimka widget-plus4
 ukaz "Rímskokatolícky program"; snimka widget-rk
