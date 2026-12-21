@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sk" data-farba="bordova">
+<head>
+<meta charset="utf-8">
+<title>Appka a widget do telefónu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="ikony/ikona-192.png">
+<link rel="stylesheet" href="styl.css">
+<style>
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15}h1{font-size:1.9rem}h2{font-size:1.5rem;padding-top:4px}h3{margin:14px 0 4px;font-size:1.0625rem}
+ol{margin:0;padding-left:1.4em}li{padding:4px 0}.karta{padding:12px 16px 16px}.jemne{color:var(--jemne)}
+.tlacidlo{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:10px 0;padding:0 16px;border-radius:24px;background:var(--znacka);color:var(--na-znacke);font-weight:700;text-decoration:none}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;margin:0;user-select:all;-webkit-user-select:all}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← Späť na kalendár</a></p>
+<h1>Appka a widget do telefónu</h1>
+<p>Program sa všade aktualizuje sám, stačí občasný internet.</p>
+
+<section class="karta" id="android"><h2>Android</h2>
+<a class="tlacidlo" href="android/bohosluzby.apk" download>Stiahnuť appku s widgetom</a>
+<ol>
+<li>Otvor stiahnutý súbor <b>bohosluzby.apk</b>. Telefón sa opýta, či smie inštalovať appky z tohto zdroja: povoľ to a daj Inštalovať.</li>
+<li>Appka nie je z Obchodu Play, preto môže telefón zobraziť upozornenie.</li>
+<li>Otvor <b>Bohoslužby</b> a ťukni na <b>Pridať widget na plochu</b>.</li>
+</ol>
+<p class="jemne">Ak telefón tlačidlo nepodporuje: podrž prst na prázdnom mieste plochy, vyber Widgety a nájdi Bohoslužby. Veľkosť widgetu zmeníš podržaním a potiahnutím okraja.</p></section>
+
+<section class="karta" id="iphone"><h2>iPhone</h2>
+<h3>Appka na ploche</h3>
+<ol><li>Otvor <a href="./">kalendár</a> v Safari.</li><li>Ťukni na Zdieľať a vyber <b>Pridať na plochu</b>.</li></ol>
+<h3>Widget</h3>
+<ol>
+<li>Nainštaluj bezplatnú appku <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a>.</li>
+<li>Skopíruj kód:<button class="tlacidlo" id="kopiruj" disabled>Kopírovať kód</button></li>
+<li>V Scriptable ťukni na <b>+</b>, vlož kód, premenuj skript na <b>Bohosluzby</b> a spusti ho tlačidlom ▶. Má sa ukázať náhľad.</li>
+<li>Podrž prst na ploche, pridaj widget <b>Scriptable</b> a zvoľ veľkosť.</li>
+<li>Podrž prst na widgete, daj <b>Upraviť widget</b> (Edit Widget) a pri položke Script vyber <b>Bohosluzby</b>.</li>
+<li>Pre rímskokatolícky program napíš do položky Parameter <b>RK</b>. Bez toho ukazuje gréckokatolícky.</li>
+</ol>
+<p class="jemne">Kód stačí vložiť raz, opravy si potom sťahuje sám. O tom, kedy sa widget prekreslí, rozhoduje iPhone.</p>
+<details><summary>Zobraziť kód</summary><pre id="kod">Načítava sa…</pre></details></section>
+</main>
+<script type="module">
+const kod = document.getElementById("kod"), b = document.getElementById("kopiruj");
+try {
+  const r = await fetch("iphone/zavadzac.js"); if (!r.ok) throw new Error(r.status);
+  kod.textContent = await r.text(); b.disabled = false; // text je pripravený vopred: Safari dovolí kopírovať len priamo po ťuknutí
+} catch { kod.textContent = "Kód sa nepodarilo načítať, skús to s internetom."; }
+b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(kod.textContent); b.textContent = "Skopírované ✓"; }
+  catch { document.querySelector("details").open = true; b.textContent = "Podrž prst na kóde nižšie a skopíruj ho"; }
+});
+</script>
+</body>
+</html>

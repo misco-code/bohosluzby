@@ -71,3 +71,4 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .tip{border:1px solid var(--ciara);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .tip button{font-weight:700;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){html{transition:none}}
+.widget{display:flex;justify-content:center}.widget .ram{min-height:44px;text-decoration:none;text-align:center}

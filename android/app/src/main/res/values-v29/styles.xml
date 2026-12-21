@@ -1,0 +1,3 @@
+<resources>
+    <style name="Zaklad" parent="android:Theme.DeviceDefault.DayNight" />
+</resources>

@@ -84,7 +84,7 @@ function kresli() {
   ${denHtml(dnesok, vsetky)}
   <section class="karta"><div class="zalozky" role="tablist">${[["program", "Program"], ["kalendar", "Kalendár"], ["sviatky", "Sviatky"]].map(([id, t]) => `<button role="tab" data-zalozka="${id}" aria-selected="${id === stav.zalozka}">${t}</button>`).join("")}</div>
     <div role="tabpanel">${{ program: programHtml, kalendar: kalendarHtml, sviatky: sviatkyHtml }[stav.zalozka](dnesok, vsetky)}</div></section>
-  ${tipHtml()}<p class="pata">${vekHtml(dnesok)}<span>${FARNOST[stav.obrad]} · svätci podľa kalendára KBS</span></p>`;
+  ${tipHtml()}${VLOZENE ? "" : `<p class="widget">${globalThis.KalendarAndroid ? `<button class="ram" data-widget>Pridať widget na plochu</button>` : `<a class="ram" href="navod.html">Appka a widget do telefónu</a>`}</p>`}<p class="pata">${vekHtml(dnesok)}<span>${FARNOST[stav.obrad]} · svätci podľa kalendára KBS</span></p>`;
   document.querySelector("meta[name=theme-color]")?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--plocha").trim());
   if (atr) document.querySelector(`[${atr.name}="${atr.value}"]:not(:disabled)`)?.focus({ preventScroll: true });
 }
@@ -98,6 +98,7 @@ document.addEventListener("click", async e => {
   else if (d.zalozka) stav.zalozka = d.zalozka;
   else if (d.den) { chod(+d.den); if (stav.zalozka !== "kalendar") scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   else if ("tip" in d) pamat.uloz("tip", "nie");
+  else if ("widget" in d) { if (!KalendarAndroid.pridajWidget()) b.textContent = "Podrž prst na ploche → Widgety → Bohoslužby"; return; }
   else if ("instal" in d) { stav.instal?.prompt(); stav.instal = null; }
   else if ("zdielat" in d) { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: "Sviatky a bohoslužby", url }); else { await navigator.clipboard.writeText(url); b.textContent = "✓"; } } catch { /* používateľ zavrel ponuku */ } return; }
   kresli();
