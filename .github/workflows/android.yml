@@ -41,6 +41,15 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: ./android/skuska.sh > snimky/skuska.txt 2>&1
+      - name: Skúška na staršom Androide (9)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: ./android/skuska.sh snimky/28 > snimky/skuska28.txt 2>&1
       - name: Výsledok do vetvy zostavenie
         if: always()
         run: |

@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.time.LocalDate;
@@ -75,7 +76,8 @@ public class Widget extends AppWidgetProvider {
         Bundle o = m.getAppWidgetOptions(id);
         boolean naSirku = c.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         int vyska = o.getInt(naSirku ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        if (vyska == 0) vyska = 280;
+        int sirka = o.getInt(naSirku ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+        if (vyska == 0) vyska = 280; if (sirka == 0) sirka = 300;
         JSONObject d = Data.nacitaj(c); String obrad = Data.obrad(c, id); LocalDate dnes = Data.dnes(), den = Data.zvoleny(c, id);
         JSONObject x = Data.den(d, obrad, den); int[] f = Data.farby(c, d, x == null ? "" : x.optString("f"));
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
@@ -87,7 +89,7 @@ public class Widget extends AppWidgetProvider {
         hlava = volne >= (48 + 48) * mierka; if (hlava) volne -= Math.round(48 * mierka);
         JSONArray p = x == null ? null : x.optJSONArray("p"); int pocet = p == null ? 0 : p.length();
         int zmesti = Math.max(vyska < 90 ? 0 : 1, (int) (volne / (24 * mierka))), ukaz = Math.min(pocet, zmesti); boolean viac = pocet > zmesti && zmesti > 1; if (viac) ukaz = zmesti - 1;
-        boolean zoznam = volne - Math.max(1, ukaz) * 24 * mierka >= 104;
+        boolean zoznam = volne - Math.max(1, ukaz) * 24 * mierka >= 56;
 
         v.setInt(R.id.plocha, "setColorFilter", f[0]); v.setInt(R.id.karta, "setColorFilter", f[1]);
         v.setViewVisibility(R.id.vrch, vrch ? View.VISIBLE : View.GONE);
@@ -97,9 +99,14 @@ public class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.obdobie, x == null ? "" : x.optString("o")); v.setTextColor(R.id.obdobie, f[3]);
         v.setTextViewText(R.id.sviatok, x == null ? "" : x.optString("s")); v.setTextColor(R.id.sviatok, f[2]);
         String datum = (den.equals(dnes) ? "dnes · " + Data.den(den) : Data.denCely(den)) + " " + Data.dm(den);
-        if (!vrch) datum = obrad + " · " + (den.equals(dnes) ? "dnes " : Data.den(den) + " ") + Data.dm(den);
+        String kratky = (den.equals(dnes) ? "dnes " : Data.den(den) + " ") + Data.dm(den);
+        boolean uzky = sirka < 230 * mierka, drobny = !vrch && zmesti == 0;
+        if (uzky) datum = kratky; else if (!vrch) datum = obrad + " · " + kratky;
+        if (drobny) { JSONArray r = pocet > 0 ? p.optJSONArray(0) : null; datum = obrad + " · " + kratky + "\n" + (r == null ? x == null ? "Otvor appku" : x.optString("x") : r.optString(0) + " " + r.optString(1) + (pocet > 1 ? " +" + (pocet - 1) : "")); }
+        v.setInt(R.id.datum, "setMaxLines", drobny ? 2 : 1); v.setTextViewTextSize(R.id.datum, TypedValue.COMPLEX_UNIT_SP, drobny ? 13 : uzky ? 17 : 20);
+        v.setViewVisibility(R.id.vlavo, drobny && den.equals(dnes) ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.datum, datum); v.setTextColor(R.id.datum, f[2]);
-        v.setInt(R.id.vlavo, "setColorFilter", den.equals(dnes) ? (f[2] & 0x00FFFFFF) | 0x55000000 : f[2]); v.setInt(R.id.vpravo, "setColorFilter", f[2]);
+        v.setInt(R.id.vlavo, "setColorFilter", f[2]); v.setInt(R.id.vlavo, "setImageAlpha", den.equals(dnes) ? 80 : 255); v.setInt(R.id.vpravo, "setColorFilter", f[2]);
         v.setViewVisibility(R.id.svatec, svatec ? View.VISIBLE : View.GONE);
         if (svatec) { v.setTextViewText(R.id.svatec, x.optString("sv")); v.setTextColor(R.id.svatec, x.optInt("h") == 1 ? f[2] : f[3]); }
 

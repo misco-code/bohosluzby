@@ -66,13 +66,14 @@ final class Data {
 
     static final class Sluzba { LocalDate den; String cas, co, kde; }
 
-    static List<Sluzba> odDnes(JSONObject d, String obrad) {
+    /** Program od zajtra; dnešok už ukazuje karta dňa. */
+    static List<Sluzba> odZajtra(JSONObject d, String obrad) {
         List<Sluzba> von = new ArrayList<>();
         if (d == null) return von;
         JSONObject dni = d.optJSONObject(obrad).optJSONObject("dni");
         TreeSet<String> kluce = new TreeSet<>();
         for (Iterator<String> i = dni.keys(); i.hasNext(); ) kluce.add(i.next());
-        for (String k : kluce.tailSet(dnes().toString())) {
+        for (String k : kluce.tailSet(dnes().plusDays(1).toString())) {
             JSONArray p = dni.optJSONObject(k).optJSONArray("p");
             for (int i = 0; p != null && i < p.length(); i++) {
                 JSONArray r = p.optJSONArray(i); Sluzba s = new Sluzba();

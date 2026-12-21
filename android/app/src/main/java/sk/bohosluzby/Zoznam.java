@@ -18,7 +18,7 @@ public class Zoznam extends RemoteViewsService {
         @Override public void onCreate() { onDataSetChanged(); }
         @Override public void onDataSetChanged() {
             JSONObject d = Data.nacitaj(c); String o = Data.obrad(c, id); JSONObject x = Data.den(d, o, Data.zvoleny(c, id));
-            f = Data.farby(c, d, x == null ? "" : x.optString("f")); s = Data.odDnes(d, o);
+            f = Data.farby(c, d, x == null ? "" : x.optString("f")); s = Data.odZajtra(d, o);
         }
         @Override public void onDestroy() {}
         @Override public int getCount() { return s.size(); }
