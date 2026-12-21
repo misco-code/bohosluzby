@@ -2,6 +2,8 @@
 # Skúška v emulátore: nainštaluje skúšobnú zostavu, ukáže widget vo viacerých veľkostiach, ťuká doň a robí snímky.
 set -ex
 S=${1:-snimky}; mkdir -p $S; P=sk.bohosluzby
+A=docs/android/bohosluzby.apk # to, čo si rodina naozaj sťahuje: dá sa nainštalovať a spustiť?
+if [ -f $A ]; then adb install -r $A; adb shell am start -W -n $P/.Appka; sleep 8; adb shell pidof $P; adb exec-out screencap -p > "$S/podpisana.png"; adb uninstall $P; fi
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell appwidget grantbind --package $P --user 0
 adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
