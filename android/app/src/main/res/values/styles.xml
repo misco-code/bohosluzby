@@ -1,0 +1,10 @@
+<resources>
+    <color name="znacka">#3B2C20</color>
+    <style name="Tema" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/znacka</item>
+        <item name="android:statusBarColor">@color/znacka</item>
+        <item name="android:navigationBarColor">@color/znacka</item>
+    </style>
+</resources>
