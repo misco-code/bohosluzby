@@ -103,8 +103,8 @@ public class Widget extends AppWidgetProvider {
         boolean uzky = sirka < 230 * mierka, drobny = !vrch && zmesti == 0;
         if (uzky) datum = kratky; else if (!vrch) datum = obrad + " · " + kratky;
         if (drobny) { JSONArray r = pocet > 0 ? p.optJSONArray(0) : null; datum = obrad + " · " + kratky + "\n" + (r == null ? x == null ? "Otvor appku" : x.optString("x") : r.optString(0) + " " + r.optString(1) + (pocet > 1 ? " +" + (pocet - 1) : "")); }
-        v.setInt(R.id.datum, "setMaxLines", drobny ? 2 : 1); v.setTextViewTextSize(R.id.datum, TypedValue.COMPLEX_UNIT_SP, drobny ? 13 : uzky ? 17 : 20);
-        v.setViewVisibility(R.id.vlavo, drobny && den.equals(dnes) ? View.GONE : View.VISIBLE);
+        v.setInt(R.id.datum, "setMaxLines", drobny ? 2 : 1); v.setTextViewTextSize(R.id.datum, TypedValue.COMPLEX_UNIT_SP, drobny || sirka < 200 * mierka ? 14 : uzky ? 17 : 20);
+        v.setViewVisibility(R.id.vlavo, (drobny || uzky) && den.equals(dnes) ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.datum, datum); v.setTextColor(R.id.datum, f[2]);
         v.setInt(R.id.vlavo, "setColorFilter", f[2]); v.setInt(R.id.vlavo, "setImageAlpha", den.equals(dnes) ? 80 : 255); v.setInt(R.id.vpravo, "setColorFilter", f[2]);
         v.setViewVisibility(R.id.svatec, svatec ? View.VISIBLE : View.GONE);

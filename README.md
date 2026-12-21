@@ -6,7 +6,10 @@ Modul `docs/liturgia.js` počíta sviatky, obdobia a farby bez siete.
 ```
 docs/            appka (čisté HTML/CSS/JS, bez buildu) – presne tento priečinok sa zverejní
 docs/data/       gk.json (program GK), rk.json (program RK), svati.json (svätec dňa z KBS)
-zber/           zberač dát
+docs/iphone/     widget pre iPhone (Scriptable): zavádzač + kód, ktorý si zavádzač sťahuje sám
+docs/navod.html  návod pre rodinu
+android/         Android appka so skutočným widgetom (pozri android/README.md)
+zber/            zberač dát
 testy/          npm test
 nastroje/       ikony, zloženie appky do jedného HTML
 ```
@@ -25,11 +28,14 @@ Všetko spúšťa `npm run zber`. Na GitHube to robí 3× denne `.github/workflo
 Keď zdroj zlyhá, ostávajú staré dáta. Appka ukazuje, kedy bol program načítaný, a na starý upozorní.
 Mená ani úmysly sa neukladajú. KBS zverejňuje GK svätcov len na pár mesiacov dopredu (21. 12. 2026: po január 2027).
 
+## Widgety
+Oba čítajú `data/widget.json` (90 hotových dní vrátane farieb), ktorý pri zverejnení zloží `zber/widget-json.mjs`. Widgety nič nepočítajú, len kreslia.
+
 ## Spustenie
 `npm start` → http://localhost:8080 · `npm test` · `npm run zber` (Node 22+; pre GK aj `tesseract-ocr`, `tesseract-ocr-slk`, `python3-pil`, `python3-numpy`)
 
 ## Otvorené
-- Widgety: Android (APK) a iPhone (Scriptable) nad tými istými `data/*.json`.
+- Widget pre iPhone je odskúšaný len s náhradou Scriptable API, nie na skutočnom telefóne.
 - Nastavenie „naša cirkev používa čiernu“: farba aj výpočet sú pripravené (`liturgia("GK", den, { cierna: true })`), chýba prepínač.
 
 ## Farby GK

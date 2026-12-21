@@ -8,11 +8,11 @@ import { zlozWidget } from "../zber/widget-json.mjs";
 const citaj = p => readFile(new URL("../docs/" + p, import.meta.url), "utf8"), json = async p => JSON.parse(await citaj(p));
 const prisny = (o, povolene) => new Proxy(o, { set(t, k, v) { if (!povolene.includes(k)) throw new Error("Scriptable nepozná vlastnosť " + String(k)); t[k] = v; return true; }, get(t, k) { if (typeof k === "string" && !(k in t) && !povolene.includes(k)) throw new Error("Scriptable nepozná " + k); return t[k]; } });
 const zasobnik = typ => { const deti = []; const o = { typ, deti, addText: t => { const x = prisny({ text: t }, ["font", "textColor", "lineLimit", "minimumScaleFactor", "textOpacity", "url"]); deti.push(x); return x; }, addSpacer() {}, addStack: () => { const s = zasobnik("stack"); deti.push(s); return s; }, setPadding() {}, centerAlignContent() {}, layoutVertically() {} };
-  return prisny(o, ["backgroundColor", "cornerRadius", "url", "refreshAfterDate", "text"]); };
+  return prisny(o, ["backgroundColor", "cornerRadius", "size", "url", "refreshAfterDate", "text"]); };
 const texty = s => s.deti.flatMap(x => ("deti" in x ? [texty(x).join(" ")] : [x.text]));
 const w = zlozWidget({ gk: { rows: [["2026-12-21", "17:00", "sv. liturgia"], ["2026-12-21", "18:00", "moleben"], ["2026-12-22", "17:00", "sv. liturgia"], ["2026-12-27", "16:00", "sv. liturgia", "Považská Bystrica"]].map(([date, time, what, where]) => ({ date, time, what, where })) }, rk: await json("data/rk.json"), svati: await json("data/svati.json"), css: await citaj("styl.css"), od: zIso("2026-12-21"), teraz: "x" });
 const prostredie = async (extra = {}) => {
-  const subory = {}, c = vm.createContext({ module: { exports: {} }, console: { log() {} }, ListWidget: function () { return zasobnik("widget"); }, Font: { boldSystemFont: n => n, systemFont: n => n }, Color: Object.assign(function (h) { assert.match(h, /^#[0-9A-F]{6}$/); this.h = h; }, { dynamic: (a, b) => [a, b] }),
+  const subory = {}, c = vm.createContext({ module: { exports: {} }, console: { log() {} }, ListWidget: function () { return zasobnik("widget"); }, Size: function (a, b) { this.a = a; this.b = b; }, Font: { boldSystemFont: n => n, systemFont: n => n }, Color: Object.assign(function (h) { assert.match(h, /^#[0-9A-F]{6}$/); this.h = h; }, { dynamic: (a, b) => [a, b] }),
     FileManager: { local: () => ({ documentsDirectory: () => "/d", joinPath: (a, b) => a + "/" + b, writeString: (f, t) => { subory[f] = t; }, readString: f => subory[f], fileExists: f => f in subory }) }, ...extra });
   vm.runInContext(await citaj("iphone/widget.js"), c); return { c, subory };
 };
