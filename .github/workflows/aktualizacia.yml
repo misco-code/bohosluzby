@@ -1,0 +1,65 @@
+name: Aktualizácia a zverejnenie
+# 3× denne stiahne program a svätcov, zapíše docs/data a zverejní appku. Bez AI.
+# Keď sa niečo nepodarí prečítať, staré údaje ostanú a založí sa Issue (GitHub o ňom pošle e-mail vlastníkovi).
+on:
+  schedule:
+    - cron: "23 4,11,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: aktualizacia
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  beh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: OCR
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-slk python3-pil python3-numpy
+      - name: Testy
+        run: PATH="/usr/bin:$PATH" python3 -m unittest -q testy/test_gk_ocr.py && node --test testy/*.test.mjs
+      - name: Zber
+        id: zber
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          PATH="$(dirname "$(which node)"):/usr/bin:$PATH" node zber/zber.mjs 2>&1 | tee zber.log
+      - name: Uloženie nových údajov
+        run: |
+          git add docs/data
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Údaje: automatická aktualizácia"
+            git pull -q --rebase && git push -q
+          fi
+      - name: Upozornenie, keď zber zlyhal
+        if: steps.zber.outcome == 'failure'
+        run: |
+          N="Automatická aktualizácia zlyhala"
+          if [ -z "$(gh issue list --state open --search "in:title \"$N\"" --json number --jq '.[].number')" ]; then
+            { echo "Staré údaje v appke ostali. Čo sa stalo:"; echo '```'; cat zber.log; echo '```'; } | gh issue create --title "$N" --body-file -
+          fi
+      - name: Zatvorenie upozornenia, keď je zber znova v poriadku
+        if: steps.zber.outcome == 'success'
+        run: gh issue list --state open --search "in:title \"Automatická aktualizácia zlyhala\"" --json number --jq '.[].number' | xargs -r -I{} gh issue close {} --comment "Zber je znova v poriadku."
+      - name: Je zapnuté GitHub Pages?
+        id: pages
+        run: if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo ano=1 >> "$GITHUB_OUTPUT"; else echo "Pages ešte nie sú zapnuté, zverejnenie preskakujem."; fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.ano
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        if: steps.pages.outputs.ano

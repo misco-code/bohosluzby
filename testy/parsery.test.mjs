@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { zIso } from "../docs/liturgia.js";
-import { drietoma, kbsMesiac, overGk, gkPrispevok, svatecDna } from "../zber/parsery.mjs";
+import { drietoma, kbsMesiac, overGk, gkPrispevky, zlucGk, svatecDna } from "../zber/parsery.mjs";
 // Vzorky sú z balíka widgetu (skrátené); skutočný web overuje až beh zberača.
 const v = JSON.parse(await readFile(new URL("vzorky/replies.json", import.meta.url))), D = zIso("2026-12-21");
 
@@ -35,10 +35,15 @@ test("Drietoma: viac časov a miest v jednej bunke (tvar zo skutočnej stránky 
   const h = "<table><tr><td><p>PIA</p><p>25.12.</p></td><td>NARODENIE PÁNA</td><td><p>07:30</p><p>09:00</p><p>10:30</p></td><td><p>DRIET</p><p>K – Z</p><p>DRIET</p></td><td>úmysel</td></tr></table>";
   assert.deepEqual(drietoma(h, D).map(x => [x.time, x.where]), [["7:30", "Drietoma"], ["9:00", "Kostolná-Záriečie"], ["10:30", "Drietoma"]]);
 });
-test("GK príspevok: prvý s obrázkom programu, bez duplicít", () => {
-  const u = "https://www.grkattn.sk/wp-content/uploads/2026/12/2026-12-21_27_bohosluzobny-program-1-1086x1536.jpg";
-  const p = [{ link: "a", content: { rendered: "<p>oznam</p>" } }, { link: "b", content: { rendered: `<img src="${u}" srcset="${u} 1086w, https://www.grkattn.sk/x-300x300.jpg 300w">` } }];
-  assert.deepEqual(gkPrispevok(p), { url: "b", obrazky: [u] }); assert.equal(gkPrispevok([]), null);
+test("GK príspevky: iba s rozsahom dátumov, obrázky v plnej veľkosti", () => {
+  const u = "https://www.grkattn.sk/wp-content/uploads/2026/11/2026-11-30_12-06_bohosluzobny-program", c = { rendered: `<img src="${u}-1201x1536.jpg" srcset="${u}-1602x2048.jpg 1602w, ${u}.jpg 2002w">` };
+  const p = gkPrispevky([{ date: "2026-11-30T11:00:00", link: "a", title: { rendered: "Víkendovka 15+" }, content: c }, { date: "2026-11-30T11:37:16", link: "b", title: { rendered: "30.11. &#8211; 06.12.2026" }, content: c }]);
+  assert.deepEqual(p, [{ url: "b", datum: "2026-11-30", obrazky: [u + ".jpg"] }]);
+  for (const t of ["21.12.2026 – 03.01.2027", "14. – 20.12.2026", "29.6. &#8211; 5.7.2026 &#8211; ODPUST"]) assert.equal(gkPrispevky([{ title: { rendered: t } }]).length, 1, t);
+});
+test("GK: nový týždeň nevymaže zvyšok tohto týždňa", () => {
+  const r = (date, time = "8:00") => ({ date, time, what: "x" });
+  assert.deepEqual(zlucGk([r("2026-12-10"), r("2026-12-20"), r("2026-12-22")], [r("2026-12-21"), r("2026-12-23")], zIso("2026-12-20")).map(x => x.date), ["2026-12-20", "2026-12-21", "2026-12-23"]);
 });
 test("KBS: redakčné značky sa nezobrazia", () => {
   assert.deepEqual(svatecDna("RK", "Popolcová streda (Pôst a_zdržovanie sa mäsitého pokrmu.)").s, ["Popolcová streda"]);

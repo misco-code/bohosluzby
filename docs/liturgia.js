@@ -56,16 +56,18 @@ export const sviatok = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) =
 /** Sviatky od dňa n (vrátane) na `dni` dní dopredu. */
 export const sviatkyOd = (n, obrad, dni = 366) => { const r = casti(n).r; return [r, r + 1].flatMap(x => sviatkyRoka(x, obrad)).filter(([d]) => d >= n && d <= n + dni); };
 
-export const SLOVA = { fialova: "fialové rúcho", ruzova: "ružové rúcho", zelena: "zelené rúcho", cervena: "červené rúcho", bordova: "bordové rúcho", modra: "modré rúcho", biela: "biele rúcho", zlata: "zlaté rúcho" };
+export const SLOVA = { fialova: "fialové rúcho", ruzova: "ružové rúcho", zelena: "zelené rúcho", cervena: "červené rúcho", bordova: "bordové rúcho", modra: "modré rúcho", cierna: "čierne rúcho", biela: "biele rúcho", zlata: "zlaté rúcho" };
 
 const obdobieGK = (n, { e, F, vianoce }) =>
   n >= F(11, 15) && n < vianoce ? "Filipovka" : n >= vianoce || n <= F(1, 14) ? "Vianočné obdobie" : n >= e - 70 && n < e - 48 ? "Predpôstne obdobie"
   : n >= e - 48 && n < e - 7 ? "Veľký pôst" : n >= e - 7 && n < e ? "Veľký týždeň" : n >= e && n < e + 7 ? "Svetlý týždeň" : n >= e + 7 && n <= e + 49 ? "Veľkonočné obdobie"
   : n >= e + 57 && n < F(6, 29) ? "Petrov pôst" : "Obdobie po Päťdesiatnici";
 
-/** Farba rúcha v GK, slovenská prax: pôsty bordové, čierna sa nepoužíva. Poradie riadkov = prednosť. */
-const farbaGK = (n, obdobie, { e, F, tyz, vianoce, zjavenie, zvest }) => {
+/** Farba rúcha v GK, slovenská prax: pôsty bordové. Čierna sa u nás nepoužíva; `cierna: true` je pripravené pre budúce
+ *  nastavenie „naša cirkev používa čiernu“ (Veľký piatok a Veľká sobota). Poradie riadkov = prednosť. */
+const farbaGK = (n, obdobie, { e, F, tyz, vianoce, zjavenie, zvest }, cierna) => {
   const je = (...dni) => dni.includes(n), t = tyz(n);
+  if (cierna && je(e - 2, e - 1)) return "cierna";                                        // Veľký piatok, Veľká sobota
   if (je(e - 3, F(8, 29), F(9, 14))) return "cervena";                                     // Veľký štvrtok, Sťatie Jána, Povýšenie Kríža
   if (je(e - 7, e + 49, e + 50)) return "zelena";                                          // Kvetná nedeľa, Päťdesiatnica
   if (je(zvest, F(8, 15), F(9, 8), F(11, 21), F(12, 8))) return "modra";                   // bohorodičkine sviatky
@@ -91,7 +93,7 @@ const farbaRK = (n, obdobie, { e, F, tyz, advent, jozefRK, zvestRK, pocatieRK })
   return { "Advent": "fialova", "Pôstne obdobie": "fialova", "Veľkonočné trojdnie": "fialova", "Cezročné obdobie": "zelena" }[obdobie] ?? "biela";
 };
 
-export const liturgia = (obrad, n) => {
+export const liturgia = (obrad, n, { cierna = false } = {}) => {
   const k = kluceRoka(casti(n).r), obdobie = (obrad === "GK" ? obdobieGK : obdobieRK)(n, k);
-  return { obdobie, farba: (obrad === "GK" ? farbaGK : farbaRK)(n, obdobie, k) };
+  return { obdobie, farba: obrad === "GK" ? farbaGK(n, obdobie, k, cierna) : farbaRK(n, obdobie, k) };
 };

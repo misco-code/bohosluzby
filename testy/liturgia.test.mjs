@@ -11,6 +11,7 @@ test("GK farby (pôsty bordové, bez čiernej)", () => {
   assert.equal(ob("GK", "2026-12-21"), "Filipovka");
 });
 test("GK nikdy nemá čiernu ani fialovú", () => { for (let n = zIso("2026-01-01"); n < zIso("2031-01-01"); n++) assert.ok(!["cierna", "fialova"].includes(liturgia("GK", n).farba), doIso(n)); });
+test("GK čierna len na výslovnú voľbu", () => { assert.equal(liturgia("GK", zIso("2027-03-26"), { cierna: true }).farba, "cierna"); assert.equal(liturgia("GK", zIso("2027-03-25"), { cierna: true }).farba, "cervena"); });
 test("RK farby", () => {
   for (const [iso, farba] of [["2026-12-21", "fialova"], ["2026-12-13", "ruzova"], ["2026-12-25", "biela"], ["2026-12-26", "cervena"], ["2027-03-07", "ruzova"], ["2027-03-26", "cervena"], ["2027-05-16", "cervena"], ["2027-07-13", "zelena"], ["2027-11-02", "fialova"]])
     assert.equal(f("RK", iso), farba, iso);

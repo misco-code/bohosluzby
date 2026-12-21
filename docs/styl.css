@@ -12,11 +12,12 @@
 [data-farba=cervena]{--plocha:#8c1c1c;--karta:#731515}
 [data-farba=bordova]{--plocha:#5c1428;--karta:#4a0f20}
 [data-farba=modra]{--plocha:#1f4e8c;--karta:#183f73}
+[data-farba=cierna]{--plocha:#1e1e1e;--karta:#333}
 [data-farba=biela]{color-scheme:light;--plocha:#f8f2e0;--karta:#efe3c2;--pismo:#5a400c;--jemne:#6b562a;--znacka:#7a5a14;--na-znacke:#fff}
 [data-farba=zlata]{color-scheme:light;--plocha:#d9ac3c;--karta:#c99a24;--pismo:#2e2004;--jemne:#3d2b06;--znacka:#2e2004;--na-znacke:#f6d77a}
 @media(prefers-color-scheme:dark){
  [data-farba=fialova]{--plocha:#2f1648;--karta:#221035}[data-farba=ruzova]{--plocha:#5a2140;--karta:#43182f}[data-farba=zelena]{--plocha:#123b22;--karta:#0b2a17}
- [data-farba=cervena]{--plocha:#5e1111;--karta:#440b0b}[data-farba=bordova]{--plocha:#3e0c1a;--karta:#2d0813}[data-farba=modra]{--plocha:#163a66;--karta:#0f2a4c}
+ [data-farba=cervena]{--plocha:#5e1111;--karta:#440b0b}[data-farba=bordova]{--plocha:#3e0c1a;--karta:#2d0813}[data-farba=modra]{--plocha:#163a66;--karta:#0f2a4c}[data-farba=cierna]{--plocha:#121212;--karta:#262626}
  [data-farba=biela]{color-scheme:dark;--plocha:#2a2823;--karta:#3a3730;--pismo:#fff;--jemne:#e6d39e;--znacka:#f4f0e6;--na-znacke:#2a2823}
  [data-farba=zlata]{color-scheme:dark;--plocha:#4a3808;--karta:#3a2c06;--pismo:#f2d27a;--jemne:#e6d39e;--znacka:#e9c46a;--na-znacke:#2b1d05}
 }

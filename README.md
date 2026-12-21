@@ -6,7 +6,7 @@ Modul `docs/liturgia.js` počíta sviatky, obdobia a farby bez siete.
 ```
 docs/            appka (čisté HTML/CSS/JS, bez buildu) – presne tento priečinok sa zverejní
 docs/data/       gk.json (program GK), rk.json (program RK), svati.json (svätec dňa z KBS)
-zber/           zberač dát a postup pre program GK (GK-ULOHA.md)
+zber/           zberač dát
 testy/          npm test
 nastroje/       ikony, zloženie appky do jedného HTML
 ```
@@ -14,20 +14,23 @@ nastroje/       ikony, zloženie appky do jedného HTML
 ## Dáta
 Telefón nikdy nečíta weby farností (prehliadač to nedovolí). Číta len `docs/data/*.json` z vlastnej adresy.
 
-| Čo | Ako | Potrebuje Clauda? |
-|---|---|---|
-| RK program, svätci KBS | `npm run zber` | nie |
-| GK program (iba obrázky) | `zber/GK-ULOHA.md` | áno, ale len keď vyjde nový príspevok |
+| Čo | Ako |
+|---|---|
+| GK program (iba obrázky) | `zber/gk_ocr.py` – rozreže tabuľku podľa čiar a prečíta ju Tesseractom, bez AI |
+| RK program, svätci KBS | `zber/parsery.mjs` |
+
+Všetko spúšťa `npm run zber`. Na GitHube to robí 3× denne `.github/workflows/aktualizacia.yml`, ktorý appku aj zverejní.
+Čítačka GK radšej nezapíše nič, než by zapísala chybu. Vtedy sa založí Issue a program treba do `docs/data/gk.json` doplniť ručne.
 
 Keď zdroj zlyhá, ostávajú staré dáta. Appka ukazuje, kedy bol program načítaný, a na starý upozorní.
 Mená ani úmysly sa neukladajú. KBS zverejňuje GK svätcov len na pár mesiacov dopredu (21. 12. 2026: po január 2027).
 
 ## Spustenie
-`npm start` → http://localhost:8080 · `npm test` · `npm run zber` (Node 22+, bez závislostí)
+`npm start` → http://localhost:8080 · `npm test` · `npm run zber` (Node 22+; pre GK aj `tesseract-ocr`, `tesseract-ocr-slk`, `python3-pil`, `python3-numpy`)
 
 ## Otvorené
-- Kto týždenne spustí zber a prečíta obrázky GK.
 - Widgety: Android (APK) a iPhone (Scriptable) nad tými istými `data/*.json`.
+- Nastavenie „naša cirkev používa čiernu“: farba aj výpočet sú pripravené (`liturgia("GK", den, { cierna: true })`), chýba prepínač.
 
 ## Farby GK
-Pôsty (Filipovka, Veľký pôst, Veľký týždeň, Petrov pôst) sú bordové, čierna sa nepoužíva (rozhodnuté 21. 12. 2026). Všetko je vo funkcii `farbaGK` v `docs/liturgia.js`.
+Pôsty (Filipovka, Veľký pôst, Veľký týždeň, Petrov pôst) sú bordové. Čierna sa u nás nepoužíva, preto je predvolene vypnutá. Všetko je vo funkcii `farbaGK` v `docs/liturgia.js`.

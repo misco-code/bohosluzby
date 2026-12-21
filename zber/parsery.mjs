@@ -59,14 +59,14 @@ export const overGk = d => {
   if (isNaN(Date.parse(d.at))) throw new Error("gk.json: neplatné at");
   const url = String(d.url ?? "").startsWith("https://www.grkattn.sk/") ? d.url : "https://www.grkattn.sk/";
   const rows = d.rows.filter(r => r && Number.isFinite(zIso(r.date)) && platnyCas(String(r.time ?? "").trim()))
-    .map(r => ({ date: r.date, time: r.time.trim().replace(/^0(\d:)/, "$1"), what: String(r.what ?? "").trim().slice(0, 60) || "sv. liturgia" })).sort(podlaCasu).slice(0, 60);
-  return { at: d.at, url, obrazky: Array.isArray(d.obrazky) ? d.obrazky.filter(o => String(o).startsWith("https://www.grkattn.sk/")).slice(0, 6) : [], rows };
+    .map(r => ({ date: r.date, time: r.time.trim().replace(/^0(\d:)/, "$1"), what: String(r.what ?? "").trim().slice(0, 60) || "sv. liturgia", ...(r.where ? { where: String(r.where).slice(0, 40) } : {}) })).sort(podlaCasu).slice(0, 60);
+  return { at: d.at, url, obrazky: Array.isArray(d.obrazky) ? d.obrazky.filter(o => String(o).startsWith("https://www.grkattn.sk/")).slice(0, 12) : [], rows };
 };
-/** Najnovší príspevok s programom z WordPress API: { url, obrazky } – v obsahu sú iba obrázky tabuľky. */
-export const gkPrispevok = prispevky => {
-  for (const p of prispevky) {
-    const obrazky = [...new Set([...String(p.content?.rendered).matchAll(/https:\/\/www\.grkattn\.sk\/[^\s"'<>]*bohosluzobny-program[^\s"'<>]*?-1086x1536\.jpe?g/gi)].map(m => m[0]))];
-    if (obrazky.length) return { url: p.link, obrazky };
-  }
-  return null;
-};
+/** Program z WordPress API: príspevky s rozsahom dátumov v názve → [{ url, datum, obrazky }] od najnovšieho, obrázky v plnej veľkosti. */
+export const gkPrispevky = prispevky => prispevky.filter(p => /\d{1,2}\.\s*(\d{1,2}\.\s*(\d{4}\s*)?)?(–|-|&#8211;)\s*\d{1,2}\.\s*\d{1,2}\./.test(p.title?.rendered ?? "")).map(p => ({
+  url: p.link, datum: String(p.date).slice(0, 10),
+  obrazky: [...new Set([...String(p.content?.rendered).matchAll(/https:\/\/www\.grkattn\.sk\/[^\s"'<>]*(?:bohosluzobny|liturgicky)[-_]program[^\s"'<>]*?\.jpe?g/gi)].map(m => m[0].replace(/-\d+x\d+(?=\.jpe?g$)/i, "")))],
+}));
+/** Nové týždne nahradia tie isté staré týždne; ostatné riadky (napr. zvyšok tohto týždňa) ostanú. */
+const pondelok = iso => { const n = zIso(iso); return n - (casti(n).tyz + 6) % 7; };
+export const zlucGk = (stare, nove, dnes) => { const t = new Set(nove.map(r => pondelok(r.date))); return [...stare.filter(r => !t.has(pondelok(r.date))), ...nove].filter(r => zIso(r.date) >= dnes - 7).sort(podlaCasu); };
