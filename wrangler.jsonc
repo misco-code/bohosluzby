@@ -1,0 +1,8 @@
+// Cloudflare (Workers so statickými súbormi): zverejní priečinok docs. Nasadzuje .github/workflows/aktualizacia.yml.
+{
+  "name": "bohosluzby",
+  "account_id": "55119b29ae0d5ef8f93bb9b2b1d491a7",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "docs" },
+  "workers_dev": true
+}
