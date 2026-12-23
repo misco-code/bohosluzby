@@ -26,6 +26,7 @@ test("RK Trenčín-Juh má vlastný program, liturgiu podľa RK", () => {
 test("kalendár a záložka Sviatky: rozsah dní a zoznam sviatkov", () => {
   const w = zlozWidget({ gk: null, rk: null, rkj: null, svati: null, css, od: zIso("2026-12-01"), po: zIso("2028-01-27"), teraz: "x" });
   const k = Object.keys(w.RK.dni); assert.equal(k[0], "2026-12-01"); assert.equal(k.at(-1), "2028-01-27");
-  for (const o of ["GK", "RK", "RKJ"]) for (const [d] of w[o].sviatky) assert.ok(w[o].sviatky.some(([e, s]) => e === d && s === w[o].dni[d].s)); // 26. 12. 2027 sú dva v jeden deň
+  for (const o of ["GK", "RK", "RKJ"]) for (const [d] of w[o].sviatky) assert.equal(w[o].sviatky.filter(([e, s]) => e === d && s === w[o].dni[d].s).length, 1);
   assert.ok(w.GK.sviatky.some(([d]) => d === "2026-12-25")); assert.deepEqual(w.RKJ.sviatky, w.RK.sviatky);
+  assert.match(w.RK.dni["2027-12-26"].sv, /má prednosť, Sv\. Štefan/); assert.equal(w.RK.sviatky.find(([d]) => d === "2027-04-05")[2], "preložené z 25. 3.");
 });

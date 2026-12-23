@@ -102,12 +102,12 @@ final class Data {
         return von;
     }
 
-    /** Sviatky na rok dopredu; Sluzba.co je názov. */
+    /** Sviatky na rok dopredu; Sluzba.co je názov, kde poznámka o prednosti (väčšinou prázdna). */
     static List<Sluzba> sviatky(JSONObject d, String obrad) {
         List<Sluzba> von = new ArrayList<>(); LocalDate dnes = dnes();
         JSONArray a = d == null || d.optJSONObject(obrad) == null ? null : d.optJSONObject(obrad).optJSONArray("sviatky"); // starší súbor ich nemá
         for (int i = 0; a != null && i < a.length(); i++) {
-            Sluzba s = new Sluzba(); s.den = LocalDate.parse(a.optJSONArray(i).optString(0)); s.co = a.optJSONArray(i).optString(1);
+            Sluzba s = new Sluzba(); s.den = LocalDate.parse(a.optJSONArray(i).optString(0)); s.co = a.optJSONArray(i).optString(1); s.kde = a.optJSONArray(i).optString(2);
             if (!s.den.isBefore(dnes) && !s.den.isAfter(dnes.plusDays(366))) von.add(s);
         }
         return von;

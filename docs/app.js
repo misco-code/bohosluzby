@@ -1,4 +1,4 @@
-import { casti, dnes, zIso, mesiacKluc, prvyDen, liturgia, sviatok, sviatkyOd, SLOVA } from "./liturgia.js";
+import { casti, dnes, zIso, mesiacKluc, prvyDen, liturgia, sviatok, poznamka, sviatkyOd, SLOVA } from "./liturgia.js";
 
 // RK má dve farnosti: RK = Drietoma, RKJ = Trenčín-Juh. Liturgia a svätci idú podľa obradu (RK), program podľa farnosti.
 const FARNOST = { GK: "GK Trenčín", RK: "RK Drietoma", RKJ: "RK Trenčín-Juh" }, ZDROJ = { GK: "https://www.grkattn.sk/category/liturgicke-oznamy/", RK: "https://drietoma.fara.sk/Oznamy.htm", RKJ: "https://trencin.juh.nrb.sk/oznamy" };
@@ -38,14 +38,14 @@ const miesto = r => r.where ?? (/nov(é|om) mest/i.test(r.what) ? "Nové Mesto n
 /** Prvý deň, na ktorý sa dá vrátiť: začiatok tohto týždňa, ale nie pred začiatkom mesiaca. Kalendár tak každý týždeň o riadok skráti. */
 const najskor = d => Math.max(prvyDen(d), d - (casti(d).tyz + 6) % 7);
 const denHtml = (dnesok, vsetky) => {
-  const n = stav.den, moje = vsetky.filter(r => r.n === n), s = svati(n), posledny = vsetky.at(-1)?.n ?? -1;
+  const n = stav.den, moje = vsetky.filter(r => r.n === n), s = svati(n), pozn = poznamka(n, stav.obrad), posledny = vsetky.at(-1)?.n ?? -1;
   // Prázdny deň nesmie klamať: „bez bohoslužby“ píšeme len tam, kam program naozaj siaha.
   const prazdne = !stav.hotovo ? "Načítava sa…" : !stav.data[kluc()] ? "Program sa nepodarilo načítať." : n > posledny ? "Program na tento deň ešte nie je zverejnený." : n < (vsetky[0]?.n ?? Infinity) ? "Program na tento deň už nemáme." : "Bez bohoslužby v programe.";
   return `<section class="karta" aria-label="Zvolený deň">
     <div class="posun"><button data-krok="-1" aria-label="Predchádzajúci deň"${n <= najskor(dnesok) ? " disabled" : ""}>${VLAVO}</button>
       <div aria-live="polite"><div class="tyz">${n === dnesok ? "dnes · " : ""}${TYZ[casti(n).tyz]}</div><div class="datum">${dm(n)}</div></div>
       <button data-krok="1" aria-label="Nasledujúci deň"${n >= dnesok + MAX ? " disabled" : ""}>${VPRAVO}</button></div>
-    <p class="svatec${s?.p ? " p" : ""}">${s?.s?.length ? s.s.map(esc).join(" · ") : ""}${s?.p ? " · prikázaný sviatok" : ""}</p>
+    <p class="svatec${s?.p ? " p" : ""}">${s?.s?.length ? s.s.map(esc).join(" · ") : ""}${s?.p ? " · prikázaný sviatok" : ""}${pozn ? `<small>${esc(pozn)}</small>` : ""}</p>
     <ul class="sluzby">${moje.length ? moje.map(r => `<li><b>${esc(r.time)}</b><div>${esc(r.what)}<small>${esc(miesto(r))}</small></div></li>`).join("") : `<li class="prazdne" style="display:block">${prazdne}</li>`}</ul>
   </section>`;
 };
@@ -54,7 +54,7 @@ const programHtml = (dnesok, vsetky) => {
   return (dalej.length ? dalej.map(r => `<button class="riadok" data-den="${r.n}"><span class="znacka"><b>${TYZ2[casti(r.n).tyz]} ${dm(r.n)}</b>${esc(r.time)}</span><span>${esc(r.what)}<small>${esc(miesto(r))}</small></span></button>`).join("")
     : `<p class="prazdne" style="padding:14px 0">${stav.hotovo ? "Nový program ešte nie je zverejnený." : "Načítava sa…"}</p>`) + `<p style="padding:10px 0"><a href="${esc(url)}" target="_blank" rel="noopener">Všetky oznamy farnosti</a></p>`;
 };
-const sviatkyHtml = dnesok => sviatkyOd(dnesok, stav.obrad).map(([n, nazov]) => `<button class="riadok" data-den="${n}"><span class="znacka"><b>${dm(n)}</b>${casti(n).r}</span><span>${esc(nazov)}<small>${TYZ[casti(n).tyz]} · ${oDni(n - dnesok)}</small></span></button>`).join("");
+const sviatkyHtml = dnesok => sviatkyOd(dnesok, stav.obrad).map(([n, nazov, pozn]) => `<button class="riadok" data-den="${n}"><span class="znacka"><b>${dm(n)}</b>${casti(n).r}</span><span>${esc(nazov)}<small>${TYZ[casti(n).tyz]} · ${oDni(n - dnesok)}${pozn ? `<br>${esc(pozn)}` : ""}</small></span></button>`).join("");
 const kalendarHtml = (dnesok, vsetky) => {
   const prvy = prvyDen(stav.den), dalsi = prvyDen(stav.den, 1), c = casti(prvy), maSluzbu = new Set(vsetky.map(r => r.n)), od = Math.max(prvy, najskor(dnesok)), odsadenie = (casti(od).tyz + 6) % 7; // minulé týždne sa neukazujú
   const bunka = n => {

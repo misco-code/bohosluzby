@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { velkaNoc, doIso, zIso, liturgia, sviatok, sviatkyOd } from "../docs/liturgia.js";
+import { velkaNoc, doIso, zIso, liturgia, sviatok, poznamka, sviatkyOd } from "../docs/liturgia.js";
 const f = (o, iso) => liturgia(o, zIso(iso)).farba, ob = (o, iso) => liturgia(o, zIso(iso)).obdobie;
 
 test("Veľká noc 2024 – 2030", () => assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2029, 2030].map(r => doIso(velkaNoc(r))),
@@ -22,3 +22,19 @@ test("preložené RK sviatky", () => {
 });
 test("neplatný dátum neprejde", () => { assert.ok(Number.isNaN(zIso("2026-02-30"))); assert.ok(Number.isNaN(zIso("x"))); });
 test("sviatky idú dopredu a cez prelom roka", () => { const s = sviatkyOd(zIso("2026-12-21"), "GK"); assert.equal(s[0][1], "Narodenie Pána"); assert.equal(s[1][1], "Obrezanie Pána"); });
+test("RK: jeden sviatok na deň, druhý sa prekladá alebo vypadne", () => {
+  const s = iso => sviatok(zIso(iso), "RK"), p = iso => poznamka(zIso(iso), "RK");
+  assert.equal(s("2027-12-26"), "Svätá rodina"); assert.equal(p("2027-12-26"), "má prednosť, Sv. Štefan sa tento rok neslávi"); assert.equal(f("RK", "2027-12-26"), "biela");
+  assert.equal(s("2026-12-26"), "Sv. Štefan"); assert.equal(p("2026-12-26"), null);
+  assert.equal(p("2027-03-25"), "má prednosť, Zvestovanie Pána sa slávi 5. 4."); assert.equal(p("2027-04-05"), "preložené z 25. 3.");
+  assert.equal(s("2033-06-24"), "Najsvätejšie Srdce Ježišovo"); assert.equal(s("2033-06-23"), "Narodenie sv. Jána Krstiteľa"); assert.equal(p("2033-06-23"), "preložené z 24. 6.");
+  assert.equal(f("RK", "2057-06-29"), "biela"); assert.equal(f("RK", "2057-06-28"), "cervena");
+});
+test("GK: sviatky sa neprekladajú, spájajú sa", () => {
+  assert.equal(sviatok(zIso("2029-03-25"), "GK"), "Kvetná nedeľa a Zvestovanie presvätej Bohorodičke");
+  assert.equal(sviatok(zIso("2035-03-25"), "GK"), "Pascha – Vzkriesenie Pána a Zvestovanie presvätej Bohorodičke"); assert.equal(f("GK", "2035-03-25"), "biela");
+  for (let r = 2026; r <= 2080; r++) assert.equal(poznamka(zIso(`${r}-03-25`), "GK"), null);
+});
+test("na jeden deň pripadne najviac jeden sviatok", () => {
+  for (const o of ["RK", "GK"]) for (let r = 2026; r <= 2100; r++) { const d = sviatkyOd(zIso(`${r}-01-01`), o, 364).map(x => x[0]); assert.equal(new Set(d).size, d.length, `${o} ${r}`); }
+});

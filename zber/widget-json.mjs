@@ -2,7 +2,7 @@
 // Widgety tak nič nepočítajú, iba kreslia. Súbor je v repe: widgety ho čítajú z raw.githubusercontent.com (stránka je za prihlásením).
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { dnes, casti, doIso, zIso, mesiacKluc, prvyDen, liturgia, sviatok, sviatkyOd, SLOVA } from "../docs/liturgia.js";
+import { dnes, casti, doIso, zIso, mesiacKluc, prvyDen, liturgia, sviatok, poznamka, sviatkyOd, SLOVA } from "../docs/liturgia.js";
 
 const DOPREDU = 400, KDE = fileURLToPath(new URL("../docs/", import.meta.url));
 export const oDni = n => (n === 1 ? "zajtra" : `o ${n} ${n < 5 ? "dni" : "dní"}`);
@@ -24,10 +24,10 @@ export const zlozWidget = ({ gk, rk, rkj, svati, css, od, po = od + 89, teraz })
     for (let n = od; n <= po; n++) {
       const l = liturgia(o, n), sv = sviatok(n, o), dalsi = sv ? null : sviatkyOd(n + 1, o)[0], k = svati?.[o]?.[mesiacKluc(n)]?.[casti(n).d];
       const p = rows.filter(r => r.n === n).map(r => [r.time, r.what, r.where ?? domov]);
-      dni[doIso(n)] = { f: l.farba, o: `${l.obdobie} · ${SLOVA[l.farba]}`, s: sv ?? `${dalsi[1]} ${oDni(dalsi[0] - n)}`, ...(sv || k?.p ? { h: 1 } : {}), sv: k?.s?.join(" · ") ?? "", p,
+      dni[doIso(n)] = { f: l.farba, o: `${l.obdobie} · ${SLOVA[l.farba]}`, s: sv ?? `${dalsi[1]} ${oDni(dalsi[0] - n)}`, ...(sv || k?.p ? { h: 1 } : {}), sv: [...(k?.s ?? []), poznamka(n, o)].filter(Boolean).join(" · "), p,
         ...(p.length ? {} : { x: n > posledny ? "Program ešte nie je zverejnený" : n < prvy ? "Program na tento deň už nemáme" : "Bez bohoslužby" }) };
     }
-    return { nazov, at: zdroj?.at ?? null, sviatky: sviatkyOd(od, o, po - od).map(([n, s]) => [doIso(n), s]), dni };
+    return { nazov, at: zdroj?.at ?? null, sviatky: sviatkyOd(od, o, po - od).map(([n, ...s]) => [doIso(n), ...s]), dni };
   };
   return { v: 1, vytvorene: teraz, farby: farbyZCss(css), GK: obrad("GK", "GK Trenčín", "Trenčín", gk), RK: obrad("RK", "RK Drietoma", "Drietoma", rk), RKJ: obrad("RK", "RK Trenčín-Juh", "Trenčín Juh", rkj) };
 };

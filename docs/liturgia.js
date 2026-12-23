@@ -19,7 +19,7 @@ export const velkaNoc = r => {
 
 const kluceRoka = r => {
   const e = velkaNoc(r), F = (m, d) => den(r, m, d), tyz = n => casti(n).tyz;
-  const vianoce = F(12, 25), zjavenie = F(1, 6), jozef = F(3, 19), zvest = F(3, 25), pocatie = F(12, 8);
+  const vianoce = F(12, 25), zjavenie = F(1, 6), jozef = F(3, 19), zvest = F(3, 25), pocatie = F(12, 8), jan = F(6, 24), peter = F(6, 29);
   return {
     e, F, tyz, vianoce, zjavenie, zvest,
     advent: vianoce - (tyz(vianoce) || 7) - 21,
@@ -28,31 +28,52 @@ const kluceRoka = r => {
     jozefRK: jozef >= e - 7 && jozef < e ? e - 8 : tyz(jozef) === 0 ? jozef + 1 : jozef,
     zvestRK: zvest >= e - 7 && zvest <= e + 7 ? e + 8 : tyz(zvest) === 0 ? zvest + 1 : zvest,
     pocatieRK: tyz(pocatie) === 0 ? pocatie + 1 : pocatie,
+    // Božie Telo a Srdce Ježišovo majú prednosť, svätec ide o deň skôr. Vzor: 24. 6. 2022 určila Kongregácia pre bohoslužbu.
+    // Najbližšie v roku 2033; pre Božie Telo (2038) a Petra a Pavla (2057) je to len obdoba, platí, čo raz vyhlási KBS.
+    janRK: [e + 60, e + 68].includes(jan) ? jan - 1 : jan, peterRK: [e + 60, e + 68].includes(peter) ? peter - 1 : peter,
   };
 };
 
-/** Hlavné sviatky roka: [[deň, názov], …] */
+const dm = n => `${casti(n).d}. ${casti(n).m}.`;
+/** RK: na jeden deň pripadne len jeden sviatok. Kto má prednosť, ostáva; druhý sa prekladá (alebo v tom roku vypadne). Obidva dostanú poznámku. */
+const prednostRK = (sviatky, { F, tyz, vianoce, jozefRK, zvestRK, pocatieRK, janRK, peterRK }) => {
+  const pozn = (n, t, okrem) => { const s = sviatky.find(x => x[0] === n && x[1] !== okrem); if (s) s[2] = t; };
+  for (const [bolo, je] of [[F(3, 19), jozefRK], [F(3, 25), zvestRK], [F(12, 8), pocatieRK], [F(6, 24), janRK], [F(6, 29), peterRK]]) {
+    if (bolo === je) continue;
+    const s = sviatky.find(x => x[0] === je); pozn(bolo, `má prednosť, ${s[1]} sa slávi ${dm(je)}`, s[1]); s[2] = `preložené z ${dm(bolo)}`;
+  }
+  if (tyz(vianoce + 1) !== 0) return sviatky;
+  pozn(vianoce + 1, "má prednosť, Sv. Štefan sa tento rok neslávi", "Sv. Štefan");
+  return sviatky.filter(x => x[1] !== "Sv. Štefan");
+};
+/** GK: sviatky sa neprekladajú, ale spájajú. */
+const spojGK = sviatky => sviatky.reduce((von, [n, s]) => { const p = von.at(-1); if (p?.[0] === n) p[1] += ` a ${s}`; else von.push([n, s]); return von; }, []);
+
+/** Hlavné sviatky roka: [[deň, názov, poznámka o prednosti?], …], na každý deň najviac jeden. */
 export const sviatkyRoka = (r, obrad) => {
-  const { e, F, tyz, vianoce, advent, zjavenie, krst, zvest, jozefRK, zvestRK, pocatieRK } = kluceRoka(r);
-  if (obrad === "RK") return [
+  const k = kluceRoka(r), { e, F, tyz, vianoce, advent, zjavenie, krst, zvest, jozefRK, zvestRK, pocatieRK, janRK, peterRK } = k;
+  if (obrad === "RK") return prednostRK([
     [F(1, 1), "Panny Márie Bohorodičky"], [zjavenie, "Zjavenie Pána"], [krst, "Krst Krista Pána"], [F(2, 2), "Obetovanie Pána"], [e - 46, "Popolcová streda"],
     [jozefRK, "Sv. Jozef, ženích Panny Márie"], [zvestRK, "Zvestovanie Pána"], [e - 7, "Kvetná nedeľa"], [e - 3, "Zelený štvrtok"], [e - 2, "Veľký piatok"], [e - 1, "Biela sobota"],
     [e, "Veľkonočná nedeľa"], [e + 7, "Nedeľa Božieho milosrdenstva"], [e + 39, "Nanebovstúpenie Pána"], [e + 49, "Zoslanie Ducha Svätého"], [e + 56, "Najsvätejšia Trojica"],
-    [e + 60, "Najsvätejšie Kristovo telo a krv"], [e + 68, "Najsvätejšie Srdce Ježišovo"], [F(6, 24), "Narodenie sv. Jána Krstiteľa"], [F(6, 29), "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"],
+    [e + 60, "Najsvätejšie Kristovo telo a krv"], [e + 68, "Najsvätejšie Srdce Ježišovo"], [janRK, "Narodenie sv. Jána Krstiteľa"], [peterRK, "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"],
     [F(8, 6), "Premenenie Pána"], [F(8, 15), "Nanebovzatie Panny Márie"], [F(9, 8), "Narodenie Panny Márie"], [F(9, 14), "Povýšenie Svätého kríža"], [F(9, 15), "Sedembolestná Panna Mária"],
     [F(11, 1), "Všetkých svätých"], [F(11, 2), "Spomienka na všetkých verných zosnulých"], [advent - 7, "Krista Kráľa"], [advent, "1. adventná nedeľa"], [advent + 7, "2. adventná nedeľa"],
     [advent + 14, "3. adventná nedeľa"], [advent + 21, "4. adventná nedeľa"], [pocatieRK, "Nepoškvrnené počatie Panny Márie"], [vianoce, "Narodenie Pána"], [vianoce + 1, "Sv. Štefan"],
     [tyz(vianoce) === 0 ? F(12, 30) : vianoce + 7 - tyz(vianoce), "Svätá rodina"],
-  ].sort((a, b) => a[0] - b[0]);
-  return [
-    [F(1, 1), "Obrezanie Pána"], [zjavenie, "Bohozjavenie Pána"], [F(2, 2), "Stretnutie Pána"], [zvest, "Zvestovanie presvätej Bohorodičke"], [e - 7, "Kvetná nedeľa"], [e - 2, "Veľký piatok"],
+  ].sort((a, b) => a[0] - b[0]), k);
+  return spojGK([
+    [F(1, 1), "Obrezanie Pána"], [zjavenie, "Bohozjavenie Pána"], [F(2, 2), "Stretnutie Pána"], [e - 7, "Kvetná nedeľa"], [e - 2, "Veľký piatok"],
     [e, "Pascha – Vzkriesenie Pána"], [e + 7, "Tomášova nedeľa"], [e + 39, "Nanebovstúpenie Pána"], [e + 49, "Päťdesiatnica"], [e + 56, "Nedeľa všetkých svätých"],
     [F(6, 24), "Narodenie sv. Jána Krstiteľa"], [F(6, 29), "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"], [F(8, 6), "Premenenie Pána"], [F(8, 15), "Zosnutie presvätej Bohorodičky"],
     [F(8, 29), "Sťatie sv. Jána Krstiteľa"], [F(9, 8), "Narodenie presvätej Bohorodičky"], [F(9, 14), "Povýšenie úctyhodného Kríža"], [F(11, 21), "Vstup presvätej Bohorodičky do chrámu"],
     [F(12, 6), "Sv. Mikuláš"], [F(12, 8), "Počatie presvätej Bohorodičky sv. Annou"], [vianoce, "Narodenie Pána"],
-  ].sort((a, b) => a[0] - b[0]);
+    [zvest, "Zvestovanie presvätej Bohorodičke"], // posledné: pri spojení s Kvetnou nedeľou či Paschou ide v názve za ne
+  ].sort((a, b) => a[0] - b[0]));
 };
 export const sviatok = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) => d === n)?.[1] ?? null;
+/** Poznámka o prednosti alebo preložení (len RK), inak null. */
+export const poznamka = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) => d === n)?.[2] ?? null;
 /** Sviatky od dňa n (vrátane) na `dni` dní dopredu. */
 export const sviatkyOd = (n, obrad, dni = 366) => { const r = casti(n).r; return [r, r + 1].flatMap(x => sviatkyRoka(x, obrad)).filter(([d]) => d >= n && d <= n + dni); };
 
@@ -70,6 +91,7 @@ const farbaGK = (n, obdobie, { e, F, tyz, vianoce, zjavenie, zvest }, cierna) =>
   if (cierna && je(e - 2, e - 1)) return "cierna";                                        // Veľký piatok, Veľká sobota
   if (je(e - 3, F(8, 29), F(9, 14))) return "cervena";                                     // Veľký štvrtok, Sťatie Jána, Povýšenie Kríža
   if (je(e - 7, e + 49, e + 50)) return "zelena";                                          // Kvetná nedeľa, Päťdesiatnica
+  if (je(e)) return "biela";                                                               // Pascha aj vtedy, keď je v ten deň Zvestovanie
   if (je(zvest, F(8, 15), F(9, 8), F(11, 21), F(12, 8))) return "modra";                   // bohorodičkine sviatky
   if (je(vianoce, F(1, 1), zjavenie, F(2, 2), e + 39, F(8, 6)) || obdobie === "Svetlý týždeň") return "biela"; // Pánove sviatky
   if (je(F(6, 24), F(6, 29), F(7, 5), F(12, 6)) || t === 0) return "zlata";                // svätí a nedele (aj v pôstoch)
@@ -82,10 +104,10 @@ const obdobieRK = (n, { e, vianoce, advent, krst }) =>
   : n >= e - 3 && n < e ? "Veľkonočné trojdnie" : n >= e && n <= e + 49 ? "Veľkonočné obdobie" : "Cezročné obdobie";
 
 /** Farba rúcha v RK: hlavné sviatky, inak obdobie. Spomienky jednotlivých svätých farbu nemenia. */
-const farbaRK = (n, obdobie, { e, F, tyz, advent, jozefRK, zvestRK, pocatieRK }) => {
+const farbaRK = (n, obdobie, { e, F, tyz, advent, jozefRK, zvestRK, pocatieRK, janRK, peterRK }) => {
   const ned = tyz(n) === 0;
-  const cervena = [F(6, 29), F(9, 14), e - 7, e - 2, e + 49, ...(ned ? [] : [F(12, 26), F(12, 28)])];
-  const biela = [F(1, 1), F(1, 6), F(2, 2), jozefRK, zvestRK, e - 3, F(6, 24), F(7, 5), F(8, 6), F(8, 15), F(9, 15), F(11, 1), advent - 7, pocatieRK, e + 56, e + 60, e + 68, ...(ned ? [] : [F(9, 8)])];
+  const cervena = [peterRK, F(9, 14), e - 7, e - 2, e + 49, ...(ned ? [] : [F(12, 26), F(12, 28)])];
+  const biela = [F(1, 1), F(1, 6), F(2, 2), jozefRK, zvestRK, e - 3, janRK, F(7, 5), F(8, 6), F(8, 15), F(9, 15), F(11, 1), advent - 7, pocatieRK, e + 56, e + 60, e + 68, ...(ned ? [] : [F(9, 8)])];
   if (cervena.includes(n)) return "cervena";
   if (biela.includes(n)) return "biela";
   if (n === F(11, 2)) return "fialova";

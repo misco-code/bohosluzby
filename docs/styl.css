@@ -46,6 +46,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .datum{font:700 2.25rem/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
 .tyz{color:var(--jemne)}
 .svatec{text-align:center;color:var(--jemne);padding:6px 4px 10px;min-height:3.6em}
+.svatec small{display:block;font-size:.9375rem;font-weight:400}
 .svatec.p{color:var(--pismo);font-weight:700}
 .sluzby{list-style:none;border-top:1px solid var(--ciara);padding-top:8px;min-height:5.6em}
 .sluzby li{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:4px 0}

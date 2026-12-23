@@ -46,7 +46,8 @@ public class Zoznam extends RemoteViewsService {
             r.setInt(R.id.znacka, "setColorFilter", f[4]); r.setTextColor(R.id.kedy, f[5]);
             r.setTextViewText(R.id.kedy, sv ? Data.dm(x.den) + "\n" + x.den.getYear() : Data.den(x.den) + " " + Data.dm(x.den) + "\n" + x.cas);
             r.setTextViewText(R.id.co, x.co); r.setTextColor(R.id.co, f[2]);
-            r.setTextViewText(R.id.kde, sv ? Data.denCely(x.den) + " · " + Data.oDni(ChronoUnit.DAYS.between(dnes, x.den)) : x.kde); r.setTextColor(R.id.kde, f[3]);
+            r.setTextViewText(R.id.kde, sv ? Data.denCely(x.den) + " · " + Data.oDni(ChronoUnit.DAYS.between(dnes, x.den)) + (x.kde.isEmpty() ? "" : "\n" + x.kde) : x.kde);
+            r.setInt(R.id.co, "setMaxLines", sv ? 2 : 1); r.setInt(R.id.kde, "setMaxLines", sv ? 3 : 1); // spojený názov a poznámka o prednosti r.setTextColor(R.id.kde, f[3]);
             r.setOnClickFillInIntent(R.id.riadok, new Intent().putExtra("den", x.den.toString()));
             return r;
         }
