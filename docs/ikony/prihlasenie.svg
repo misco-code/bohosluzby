@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Latinský a východný kríž">
+  <!-- Logo prihlasovacej stránky (Cloudflare Access): latinský a východný kríž vedľa seba, v štýle ikony appky. -->
+  <rect width="192" height="192" fill="#3b2c20"/>
+  <circle cx="96" cy="96" r="76" fill="#56432f"/>
+  <g fill="none" stroke="#f2d27a" stroke-width="9" stroke-linecap="round">
+    <!-- latinský kríž -->
+    <path d="M60 46V150M41 78H79"/>
+    <!-- východný (osemramenný) kríž -->
+    <path d="M130 40V152M120 58H140M108 80H152M116 116L144 132"/>
+  </g>
+</svg>
