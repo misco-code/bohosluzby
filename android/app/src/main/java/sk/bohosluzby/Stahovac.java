@@ -25,7 +25,7 @@ public class Stahovac extends JobService {
         new Thread(() -> {
             boolean ok = false; HttpURLConnection h = null;
             try {
-                h = (HttpURLConnection) new URL(Data.WEB + "data/widget.json").openConnection();
+                h = (HttpURLConnection) new URL(Data.ZDROJ + "data/widget.json").openConnection();
                 h.setConnectTimeout(15000); h.setReadTimeout(20000); h.setUseCaches(false);
                 if (h.getResponseCode() == 200) { Data.uloz(this, Data.text(h.getInputStream())); Data.pamat(this).edit().putLong("stiahnute", System.currentTimeMillis()).apply(); ok = true; }
                 else Log.w("Bohosluzby", "HTTP " + h.getResponseCode());

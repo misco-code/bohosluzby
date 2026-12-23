@@ -29,7 +29,7 @@ Keď zdroj zlyhá, ostávajú staré dáta. Appka ukazuje, kedy bol program nač
 Mená ani úmysly sa neukladajú. KBS zverejňuje GK svätcov len na pár mesiacov dopredu (21. 12. 2026: po január 2027).
 
 ## Widgety
-Oba čítajú `data/widget.json` (90 hotových dní vrátane farieb), ktorý pri zverejnení zloží `zber/widget-json.mjs`. Widgety nič nepočítajú, len kreslia.
+Oba čítajú `docs/data/widget.json` (90 hotových dní vrátane farieb) z `raw.githubusercontent.com`, lebo stránka je za prihlásením a widget sa prihlásiť nevie. Súbor zloží `zber/widget-json.mjs` pri každom zbere a commitne sa s ostatnými údajmi. Widgety nič nepočítajú, len kreslia.
 
 ## Spustenie
 `npm start` → http://localhost:8080 · `npm test` · `npm run zber` (Node 22+; pre GK aj `tesseract-ocr`, `tesseract-ocr-slk`, `python3-pil`, `python3-numpy`)

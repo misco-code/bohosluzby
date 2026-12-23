@@ -27,11 +27,13 @@ test("iPhone widget: všetky veľkosti, oba obrady", async () => {
 test("iPhone widget: bez dát to povie a skúsi znova", async () => { const { kresli } = (await prostredie()).c.module.exports; const x = kresli(null, "GK", "small", T, "u"); assert.match(texty(x).join(), /nepodarilo/); assert.equal(x.refreshAfterDate.getTime() - T.getTime(), 900000); });
 test("iPhone widget: obnova najneskôr po polnoci", async () => { const { kresli } = (await prostredie()).c.module.exports; assert.equal(kresli(w, "GK", "small", new Date(2026, 11, 21, 23, 30), "u").refreshAfterDate.getTime(), new Date(2026, 11, 22, 0, 1).getTime()); });
 test("iPhone zavádzač: stiahne kód aj dáta, bez siete použije uložené", async () => {
-  let siet = true, nastaveny = null; const sub = {};
+  let siet = true, nastaveny = null; const sub = {}, adresy = [];
   const fm = { documentsDirectory: () => "/d", joinPath: (a, b) => a + "/" + b, writeString: (f, t) => { sub[f] = t; }, readString: f => sub[f], fileExists: f => f in sub };
   const beh = async param => { const { c } = await prostredie({ FileManager: { local: () => fm }, args: { widgetParameter: param }, config: { widgetFamily: "medium", runsInWidget: true }, Script: { setWidget: x => { nastaveny = x; }, complete() {} },
-      Request: function (u) { this.loadString = async () => { if (!siet) throw new Error("offline"); return u.endsWith("widget.js") ? citaj("iphone/widget.js") : JSON.stringify(w); }; } });
+      Request: function (u) { adresy.push(u); this.loadString = async () => { if (!siet) throw new Error("offline"); return u.endsWith("widget.js") ? citaj("iphone/widget.js") : JSON.stringify(w); }; } });
     c.importModule = f => { c.module = { exports: {} }; vm.runInContext(`(()=>{${sub[f]}})()`, c); return c.module.exports; };
     await vm.runInContext(`(async()=>{${await citaj("iphone/zavadzac.js")}})()`, c); return texty(nastaveny).join(" "); };
   assert.match(await beh(null), /^GK/); assert.match(await beh("juh"), /^RK Juh/); assert.match(await beh("RK JUH"), /^RK Juh/); siet = false; assert.match(await beh(" rk "), /^RK /);
+  assert.ok(adresy.length && adresy.every(u => u.startsWith("https://raw.githubusercontent.com/misco-code/bohosluzby/main/docs/")), adresy.join());
+  assert.equal(nastaveny.url, "https://bohosluzby.rodina-2b4.workers.dev/");
 });

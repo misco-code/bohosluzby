@@ -31,6 +31,7 @@ public class Appka extends Activity {
         w.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (r.getUrl().toString().startsWith(Data.WEB) && !r.getUrl().getPath().endsWith(".apk")) return false;
+                if (r.getUrl().getHost() != null && r.getUrl().getHost().endsWith(".cloudflareaccess.com")) return false; // prihlásenie kódom z e-mailu ostáva v appke
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (ActivityNotFoundException e) { /* bez prehliadača */ }
                 return true;
             }

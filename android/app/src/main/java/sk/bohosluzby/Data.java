@@ -23,7 +23,10 @@ import org.json.JSONObject;
 
 /** Hotové dni z widget.json: posledná stiahnutá verzia, inak tá, čo je zabalená v APK. Nič sa tu nepočíta. */
 final class Data {
-    static final String WEB = "https://misco-code.github.io/bohosluzby/";
+    // Stránka je za prihlásením (Cloudflare Access), appka sa prihlási v okne. Widget sa prihlásiť nevie,
+    // preto údaje berie z verejného repa, kde sú aj tak všetky docs/data (bez mien a úmyslov).
+    static final String WEB = "https://bohosluzby.rodina-2b4.workers.dev/";
+    static final String ZDROJ = "https://raw.githubusercontent.com/misco-code/bohosluzby/main/docs/";
     private static final String SUBOR = "widget.json";
     private static final String[] DNI = {"po", "ut", "st", "št", "pi", "so", "ne"}, DNI_CELE = {"pondelok", "utorok", "streda", "štvrtok", "piatok", "sobota", "nedeľa"};
 

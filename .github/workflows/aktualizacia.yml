@@ -38,6 +38,9 @@ jobs:
         run: |
           set -o pipefail
           PATH="$(dirname "$(which node)"):/usr/bin:$PATH" node zber/zber.mjs 2>&1 | tee zber.log
+      - name: Údaje pre widgety
+        # widget.json je v repe: widgety ho čítajú z raw.githubusercontent.com, lebo stránka je za prihlásením.
+        run: node zber/widget-json.mjs
       - name: Uloženie nových údajov
         run: |
           git add docs/data
@@ -64,8 +67,6 @@ jobs:
             [ "$GITHUB_EVENT_NAME" = public ] && sleep 20
           done
           echo "Pages ešte nie sú zapnuté, zverejnenie preskakujem."
-      - name: Údaje pre widgety
-        run: node zber/widget-json.mjs
       - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.ano
         with:

@@ -69,9 +69,9 @@ function kresli(d, obrad, velkost, teraz, web) {
 }
 
 module.exports.kresli = kresli;
-module.exports.spusti = async web => {
+module.exports.spusti = async (zdroj, web = zdroj) => {
   // Parameter: nič = GK Trenčín, RK = RK Drietoma, JUH (alebo RK JUH) = RK Trenčín-Juh.
-  const d = await nacitaj(web), parameter = String(args.widgetParameter ?? "").trim().toUpperCase();
+  const d = await nacitaj(zdroj), parameter = String(args.widgetParameter ?? "").trim().toUpperCase();
   const juh = /^(RK\s*-?\s*)?J(UH)?$/.test(parameter); // staré uložené dáta bez Juhu: aspoň rímskokatolícky program
   const obrad = juh && d?.RKJ ? "RKJ" : juh || parameter.startsWith("RK") ? "RK" : "GK";
   const w = kresli(d, obrad, config.widgetFamily ?? "large", new Date(), web);
