@@ -35,12 +35,14 @@ const sluzby = () => (stav.data[kluc()]?.rows ?? []).map(r => ({ ...r, n: zIso(r
 const svati = n => stav.data.svati?.[stav.obrad]?.[mesiacKluc(n)]?.[casti(n).d] ?? null;
 const miesto = r => r.where ?? (/nov(é|om) mest/i.test(r.what) ? "Nové Mesto nad Váhom" : "Trenčín");
 
+/** Prvý deň, na ktorý sa dá vrátiť: začiatok tohto týždňa, ale nie pred začiatkom mesiaca. Kalendár tak každý týždeň o riadok skráti. */
+const najskor = d => Math.max(prvyDen(d), d - (casti(d).tyz + 6) % 7);
 const denHtml = (dnesok, vsetky) => {
   const n = stav.den, moje = vsetky.filter(r => r.n === n), s = svati(n), posledny = vsetky.at(-1)?.n ?? -1;
   // Prázdny deň nesmie klamať: „bez bohoslužby“ píšeme len tam, kam program naozaj siaha.
   const prazdne = !stav.hotovo ? "Načítava sa…" : !stav.data[kluc()] ? "Program sa nepodarilo načítať." : n > posledny ? "Program na tento deň ešte nie je zverejnený." : n < (vsetky[0]?.n ?? Infinity) ? "Program na tento deň už nemáme." : "Bez bohoslužby v programe.";
   return `<section class="karta" aria-label="Zvolený deň">
-    <div class="posun"><button data-krok="-1" aria-label="Predchádzajúci deň"${n <= prvyDen(dnesok) ? " disabled" : ""}>${VLAVO}</button>
+    <div class="posun"><button data-krok="-1" aria-label="Predchádzajúci deň"${n <= najskor(dnesok) ? " disabled" : ""}>${VLAVO}</button>
       <div aria-live="polite"><div class="tyz">${n === dnesok ? "dnes · " : ""}${TYZ[casti(n).tyz]}</div><div class="datum">${dm(n)}</div></div>
       <button data-krok="1" aria-label="Nasledujúci deň"${n >= dnesok + MAX ? " disabled" : ""}>${VPRAVO}</button></div>
     <p class="svatec${s?.p ? " p" : ""}">${s?.s?.length ? s.s.map(esc).join(" · ") : ""}${s?.p ? " · prikázaný sviatok" : ""}</p>
@@ -54,14 +56,14 @@ const programHtml = (dnesok, vsetky) => {
 };
 const sviatkyHtml = dnesok => sviatkyOd(dnesok, stav.obrad).map(([n, nazov]) => `<button class="riadok" data-den="${n}"><span class="znacka"><b>${dm(n)}</b>${casti(n).r}</span><span>${esc(nazov)}<small>${TYZ[casti(n).tyz]} · ${oDni(n - dnesok)}</small></span></button>`).join("");
 const kalendarHtml = (dnesok, vsetky) => {
-  const prvy = prvyDen(stav.den), dalsi = prvyDen(stav.den, 1), c = casti(prvy), maSluzbu = new Set(vsetky.map(r => r.n)), odsadenie = (c.tyz + 6) % 7;
+  const prvy = prvyDen(stav.den), dalsi = prvyDen(stav.den, 1), c = casti(prvy), maSluzbu = new Set(vsetky.map(r => r.n)), od = Math.max(prvy, najskor(dnesok)), odsadenie = (casti(od).tyz + 6) % 7; // minulé týždne sa neukazujú
   const bunka = n => {
     const sv = sviatok(n, stav.obrad), hl = !!(sv || svati(n)?.p), tr = [n < dnesok && "min", hl && "hl", n === dnesok && "dnes"].filter(Boolean).join(" ");
     const popis = `${dm(n)} ${TYZ[casti(n).tyz]}${n === dnesok ? ", dnes" : ""}${sv ? ", " + sv : hl ? ", prikázaný sviatok" : ""}${maSluzbu.has(n) ? ", bohoslužby" : ""}`;
     return `<button data-den="${n}" class="${tr}" aria-pressed="${n === stav.den}" aria-label="${esc(popis)}"><i>${casti(n).d}</i><b class="bod${hl ? " f" : maSluzbu.has(n) ? " s" : ""}"></b></button>`;
   };
   return `<div class="posun"><button data-mesiac="-1" aria-label="Predchádzajúci mesiac"${prvy <= prvyDen(dnesok) ? " disabled" : ""}>${VLAVO}</button><div class="mesiac">${MES[c.m - 1]} ${c.r}</div><button data-mesiac="1" aria-label="Nasledujúci mesiac"${dalsi > dnesok + MAX ? " disabled" : ""}>${VPRAVO}</button></div>
-    <div class="mriezka">${[1, 2, 3, 4, 5, 6, 0].map(i => `<span>${TYZ2[i]}</span>`).join("")}${"<div></div>".repeat(odsadenie)}${Array.from({ length: dalsi - prvy }, (_, i) => bunka(prvy + i)).join("")}</div>
+    <div class="mriezka">${[1, 2, 3, 4, 5, 6, 0].map(i => `<span>${TYZ2[i]}</span>`).join("")}${"<div></div>".repeat(odsadenie)}${Array.from({ length: dalsi - od }, (_, i) => bunka(od + i)).join("")}</div>
     <div class="legenda"><div><b class="bod f"></b>sviatok</div><div><b class="bod s"></b>bohoslužby</div></div>`;
 };
 /** Vek programu: GK má pravidelne vychádzať raz za 1 – 2 týždne, RK raz za týždeň. */
@@ -94,7 +96,7 @@ function kresli() {
   if (atr) document.querySelector(`[${atr.name}="${atr.value}"]:not(:disabled)`)?.focus({ preventScroll: true });
 }
 
-const chod = n => { const d = dnes(); stav.den = Math.min(d + MAX, Math.max(prvyDen(d), n)); };
+const chod = n => { const d = dnes(); stav.den = Math.min(d + MAX, Math.max(najskor(d), n)); };
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.obrad) { stav.obrad = d.obrad; pamat.uloz("obrad", d.obrad); }

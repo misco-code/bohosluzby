@@ -23,9 +23,15 @@ ukaz(){ # ťukne na prvok podľa popisu (v skutočnom widgete), počká naň naj
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
     if B=$(python3 bod.py "$1"); then [ -n "${bez:-}" ] || adb shell input tap $B; return 0; fi; sleep 3
   done; echo "nenašiel som: $1"; return 1; }
-widget 340 480; snimka widget-velky 5
+widget 340 590; snimka widget-velky 5
 ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; sleep 1; ukaz "Nasledujúci deň"; snimka widget-plus4
 ukaz "Rímskokatolícky program"; snimka widget-rk
+ukaz "Farnosť Trenčín-Juh"; snimka widget-juh
+ukaz "Sviatky"; snimka widget-sviatky
+ukaz "Kalendár"; snimka widget-kalendar
+ukaz "Nasledujúci mesiac"; snimka widget-dalsi-mesiac
+ukaz "15. "; snimka widget-den-z-kalendara # ťuknutie na deň ho musí zvoliť
+ukaz "Predchádzajúci mesiac"; snimka widget-tento-mesiac
 ukaz "Späť na dnes"; snimka widget-rk-dnes
 adb shell cmd uimode night yes || true; widget 340 330; snimka widget-stredny-tmavy; widget 340 200; snimka widget-nizky; widget 200 74; snimka widget-maly
 adb shell cmd uimode night no || true; widget 180 300; snimka widget-uzky

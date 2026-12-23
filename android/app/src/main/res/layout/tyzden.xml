@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal">
+    <LinearLayout android:id="@+id/b0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k0" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c0" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d0" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c1" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d1" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c2" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d2" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c3" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d3" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k4" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c4" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d4" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k5" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c5" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d5" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/b6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/k6" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bod" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/c6" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="15sp" />
+        </FrameLayout>
+        <ImageView android:id="@+id/d6" android:layout_width="6dp" android:layout_height="6dp" android:layout_marginTop="2dp" android:importantForAccessibility="no" />
+    </LinearLayout>
+</LinearLayout>

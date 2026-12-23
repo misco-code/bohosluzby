@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/m_vlavo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vlavo" android:background="@android:color/transparent" android:contentDescription="Predchádzajúci mesiac" />
+        <TextView android:id="@+id/mesiac" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:fontFamily="serif" android:textStyle="bold" android:textSize="18sp" />
+        <ImageButton android:id="@+id/m_vpravo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vpravo" android:background="@android:color/transparent" android:contentDescription="Nasledujúci mesiac" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="2dp">
+        <TextView android:id="@+id/t0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+        <TextView android:id="@+id/t6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:maxLines="1" android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

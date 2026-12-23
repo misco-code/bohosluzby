@@ -23,3 +23,9 @@ test("RK Trenčín-Juh má vlastný program, liturgiu podľa RK", () => {
   assert.equal(w.RKJ.nazov, "RK Trenčín-Juh"); assert.deepEqual(w.RKJ.dni["2026-12-24"].p, [["23:59", "sv. omša", "Trenčín Juh"]]);
   assert.equal(w.RKJ.dni["2026-12-21"].f, w.RK.dni["2026-12-21"].f); assert.equal(w.RKJ.dni["2026-12-22"].x, "Bez bohoslužby");
 });
+test("kalendár a záložka Sviatky: rozsah dní a zoznam sviatkov", () => {
+  const w = zlozWidget({ gk: null, rk: null, rkj: null, svati: null, css, od: zIso("2026-12-01"), po: zIso("2028-01-27"), teraz: "x" });
+  const k = Object.keys(w.RK.dni); assert.equal(k[0], "2026-12-01"); assert.equal(k.at(-1), "2028-01-27");
+  for (const o of ["GK", "RK", "RKJ"]) for (const [d] of w[o].sviatky) assert.ok(w[o].sviatky.some(([e, s]) => e === d && s === w[o].dni[d].s)); // 26. 12. 2027 sú dva v jeden deň
+  assert.ok(w.GK.sviatky.some(([d]) => d === "2026-12-25")); assert.deepEqual(w.RKJ.sviatky, w.RK.sviatky);
+});
