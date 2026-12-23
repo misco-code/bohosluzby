@@ -28,10 +28,13 @@ test("RK: jeden sviatok na deň, druhý sa prekladá alebo vypadne", () => {
   assert.equal(s("2026-12-26"), "Sv. Štefan"); assert.equal(p("2026-12-26"), null);
   assert.equal(p("2027-03-25"), "má prednosť, Zvestovanie Pána sa slávi 5. 4."); assert.equal(p("2027-04-05"), "preložené z 25. 3.");
   assert.equal(s("2033-06-24"), "Najsvätejšie Srdce Ježišovo"); assert.equal(s("2033-06-23"), "Narodenie sv. Jána Krstiteľa"); assert.equal(p("2033-06-23"), "preložené z 24. 6.");
+  assert.equal(s("2030-09-08"), null); assert.match(p("2030-09-08"), /^nedeľa má prednosť/); assert.equal(s("2031-09-08"), "Narodenie Panny Márie");
+  assert.equal(p("2028-03-19"), "Sv. Jozef sa slávi 20. 3."); assert.equal(p("2028-03-20"), "preložené z 19. 3."); // pôstna nedeľa nie je v zozname sviatkov
   assert.equal(f("RK", "2057-06-29"), "biela"); assert.equal(f("RK", "2057-06-28"), "cervena");
 });
 test("GK: sviatky sa neprekladajú, spájajú sa", () => {
   assert.equal(sviatok(zIso("2029-03-25"), "GK"), "Kvetná nedeľa a Zvestovanie presvätej Bohorodičke");
+  assert.equal(sviatok(zIso("2027-03-25"), "GK"), "Veľký štvrtok a Zvestovanie presvätej Bohorodičke");
   assert.equal(sviatok(zIso("2035-03-25"), "GK"), "Pascha – Vzkriesenie Pána a Zvestovanie presvätej Bohorodičke"); assert.equal(f("GK", "2035-03-25"), "biela");
   for (let r = 2026; r <= 2080; r++) assert.equal(poznamka(zIso(`${r}-03-25`), "GK"), null);
 });

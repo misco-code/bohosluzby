@@ -35,22 +35,21 @@ const kluceRoka = r => {
 };
 
 const dm = n => `${casti(n).d}. ${casti(n).m}.`;
-/** RK: na jeden deň pripadne len jeden sviatok. Kto má prednosť, ostáva; druhý sa prekladá (alebo v tom roku vypadne). Obidva dostanú poznámku. */
+/** RK: na jeden deň pripadne len jeden sviatok. Kto má prednosť, ostáva; druhý sa prekladá, alebo v tom roku vypadne.
+ *  Vráti { sviatky, pozn: Map(deň → poznámka) }; poznámka je aj na pôvodnom dni, na ktorý žiadny sviatok zo zoznamu nepripadá. */
 const prednostRK = (sviatky, { F, tyz, vianoce, jozefRK, zvestRK, pocatieRK, janRK, peterRK }) => {
-  const pozn = (n, t, okrem) => { const s = sviatky.find(x => x[0] === n && x[1] !== okrem); if (s) s[2] = t; };
-  for (const [bolo, je] of [[F(3, 19), jozefRK], [F(3, 25), zvestRK], [F(12, 8), pocatieRK], [F(6, 24), janRK], [F(6, 29), peterRK]]) {
-    if (bolo === je) continue;
-    const s = sviatky.find(x => x[0] === je); pozn(bolo, `má prednosť, ${s[1]} sa slávi ${dm(je)}`, s[1]); s[2] = `preložené z ${dm(bolo)}`;
-  }
-  if (tyz(vianoce + 1) !== 0) return sviatky;
-  pozn(vianoce + 1, "má prednosť, Sv. Štefan sa tento rok neslávi", "Sv. Štefan");
-  return sviatky.filter(x => x[1] !== "Sv. Štefan");
+  const pozn = new Map(), vypadli = [], inyNa = (n, nazov) => sviatky.some(x => x[0] === n && x[1] !== nazov);
+  for (const [bolo, je, nazov] of [[F(3, 19), jozefRK, "Sv. Jozef"], [F(3, 25), zvestRK, "Zvestovanie Pána"], [F(12, 8), pocatieRK, "Nepoškvrnené počatie Panny Márie"], [F(6, 24), janRK, "Narodenie sv. Jána Krstiteľa"], [F(6, 29), peterRK, "Sv. Peter a Pavol"]])
+    if (bolo !== je) { pozn.set(bolo, `${inyNa(bolo, nazov) ? "má prednosť, " : ""}${nazov} sa slávi ${dm(je)}`); pozn.set(je, `preložené z ${dm(bolo)}`); }
+  // Sviatky svätých, ktoré ustupujú nedeli a neprekladajú sa.
+  if (tyz(vianoce + 1) === 0) { vypadli.push("Sv. Štefan"); pozn.set(vianoce + 1, "má prednosť, Sv. Štefan sa tento rok neslávi"); }
+  if (tyz(F(9, 8)) === 0) { vypadli.push("Narodenie Panny Márie"); pozn.set(F(9, 8), "nedeľa má prednosť, Narodenie Panny Márie sa tento rok neslávi"); }
+  return { sviatky: sviatky.filter(x => !vypadli.includes(x[1])).map(([n, t]) => (pozn.has(n) ? [n, t, pozn.get(n)] : [n, t])), pozn };
 };
 /** GK: sviatky sa neprekladajú, ale spájajú. */
 const spojGK = sviatky => sviatky.reduce((von, [n, s]) => { const p = von.at(-1); if (p?.[0] === n) p[1] += ` a ${s}`; else von.push([n, s]); return von; }, []);
 
-/** Hlavné sviatky roka: [[deň, názov, poznámka o prednosti?], …], na každý deň najviac jeden. */
-export const sviatkyRoka = (r, obrad) => {
+const rok = (r, obrad) => {
   const k = kluceRoka(r), { e, F, tyz, vianoce, advent, zjavenie, krst, zvest, jozefRK, zvestRK, pocatieRK, janRK, peterRK } = k;
   if (obrad === "RK") return prednostRK([
     [F(1, 1), "Panny Márie Bohorodičky"], [zjavenie, "Zjavenie Pána"], [krst, "Krst Krista Pána"], [F(2, 2), "Obetovanie Pána"], [e - 46, "Popolcová streda"],
@@ -62,18 +61,20 @@ export const sviatkyRoka = (r, obrad) => {
     [advent + 14, "3. adventná nedeľa"], [advent + 21, "4. adventná nedeľa"], [pocatieRK, "Nepoškvrnené počatie Panny Márie"], [vianoce, "Narodenie Pána"], [vianoce + 1, "Sv. Štefan"],
     [tyz(vianoce) === 0 ? F(12, 30) : vianoce + 7 - tyz(vianoce), "Svätá rodina"],
   ].sort((a, b) => a[0] - b[0]), k);
-  return spojGK([
-    [F(1, 1), "Obrezanie Pána"], [zjavenie, "Bohozjavenie Pána"], [F(2, 2), "Stretnutie Pána"], [e - 7, "Kvetná nedeľa"], [e - 2, "Veľký piatok"],
+  return { sviatky: spojGK([
+    [F(1, 1), "Obrezanie Pána"], [zjavenie, "Bohozjavenie Pána"], [F(2, 2), "Stretnutie Pána"], [e - 7, "Kvetná nedeľa"], [e - 3, "Veľký štvrtok"], [e - 2, "Veľký piatok"],
     [e, "Pascha – Vzkriesenie Pána"], [e + 7, "Tomášova nedeľa"], [e + 39, "Nanebovstúpenie Pána"], [e + 49, "Päťdesiatnica"], [e + 56, "Nedeľa všetkých svätých"],
     [F(6, 24), "Narodenie sv. Jána Krstiteľa"], [F(6, 29), "Sv. Peter a Pavol"], [F(7, 5), "Sv. Cyril a Metod"], [F(8, 6), "Premenenie Pána"], [F(8, 15), "Zosnutie presvätej Bohorodičky"],
     [F(8, 29), "Sťatie sv. Jána Krstiteľa"], [F(9, 8), "Narodenie presvätej Bohorodičky"], [F(9, 14), "Povýšenie úctyhodného Kríža"], [F(11, 21), "Vstup presvätej Bohorodičky do chrámu"],
     [F(12, 6), "Sv. Mikuláš"], [F(12, 8), "Počatie presvätej Bohorodičky sv. Annou"], [vianoce, "Narodenie Pána"],
     [zvest, "Zvestovanie presvätej Bohorodičke"], // posledné: pri spojení s Kvetnou nedeľou či Paschou ide v názve za ne
-  ].sort((a, b) => a[0] - b[0]));
+  ].sort((a, b) => a[0] - b[0])), pozn: new Map() };
 };
+/** Hlavné sviatky roka: [[deň, názov, poznámka o prednosti?], …], na každý deň najviac jeden. */
+export const sviatkyRoka = (r, obrad) => rok(r, obrad).sviatky;
 export const sviatok = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) => d === n)?.[1] ?? null;
 /** Poznámka o prednosti alebo preložení (len RK), inak null. */
-export const poznamka = (n, obrad) => sviatkyRoka(casti(n).r, obrad).find(([d]) => d === n)?.[2] ?? null;
+export const poznamka = (n, obrad) => rok(casti(n).r, obrad).pozn.get(n) ?? null;
 /** Sviatky od dňa n (vrátane) na `dni` dní dopredu. */
 export const sviatkyOd = (n, obrad, dni = 366) => { const r = casti(n).r; return [r, r + 1].flatMap(x => sviatkyRoka(x, obrad)).filter(([d]) => d >= n && d <= n + dni); };
 
