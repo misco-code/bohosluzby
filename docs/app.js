@@ -80,7 +80,8 @@ const tipHtml = () => {
 };
 
 function kresli() {
-  const dnesok = dnes(), n = stav.den, l = liturgia(stav.obrad, n), vsetky = sluzby(), sv = sviatok(n, stav.obrad), dalsi = sv ? null : sviatkyOd(n + 1, stav.obrad)[0];
+  const dnesok = dnes(); if (stav.den < najskor(dnesok)) stav.den = dnesok; // appka otvorená cez polnoc na prelome mesiaca
+  const n = stav.den, l = liturgia(stav.obrad, n), vsetky = sluzby(), sv = sviatok(n, stav.obrad), dalsi = sv ? null : sviatkyOd(n + 1, stav.obrad)[0];
   const zameranie = document.activeElement?.closest?.("[data-krok],[data-mesiac],[data-zalozka],[data-obrad],[data-rk],[data-den]"), atr = zameranie && [...zameranie.attributes].find(a => a.name.startsWith("data-"));
   document.documentElement.dataset.farba = l.farba;
   document.getElementById("app").innerHTML = `<h1 hidden>Sviatky a bohoslužby</h1>

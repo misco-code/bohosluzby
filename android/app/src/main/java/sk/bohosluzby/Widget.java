@@ -54,7 +54,8 @@ public class Widget extends AppWidgetProvider {
         else if (ZALOZKA.equals(a)) { Data.pamat(c).edit().putString("zalozka" + id, i.getStringExtra("zalozka")).apply(); hore = true; }
         else if (OBRAD.equals(a)) {
             // RK má dve farnosti; tlačidlo RK sa vráti k naposledy zvolenej.
-            String chce = i.getStringExtra("obrad"); SharedPreferences.Editor e = Data.pamat(c).edit();
+            String chce = i.getStringExtra("obrad"), teraz = Data.obrad(c, id); SharedPreferences.Editor e = Data.pamat(c).edit();
+            if (teraz.startsWith("RK")) e.putString("rk" + id, teraz);
             if ("RK?".equals(chce)) chce = Data.pamat(c).getString("rk" + id, "RK"); else if (chce.startsWith("RK")) e.putString("rk" + id, chce);
             e.putString("obrad" + id, chce).apply(); hore = true;
         }
@@ -106,15 +107,24 @@ public class Widget extends AppWidgetProvider {
         float mierka = Math.max(1f, c.getResources().getConfiguration().fontScale);
         int volne = vyska - 20 - 54; boolean vrch = volne >= 42 + 24 * mierka, hlava, svatec; if (vrch) volne -= 42;
         boolean farnost = vrch && obrad.startsWith("RK") && volne >= 40 + 24 * mierka; if (farnost) volne -= 40;
-        svatec = volne >= (38 + 48) * mierka && x != null && !x.optString("sv").isEmpty(); if (svatec) volne -= Math.round(38 * mierka);
-        hlava = volne >= (48 + 48) * mierka; if (hlava) volne -= Math.round(48 * mierka);
+        // Záložky majú prednosť a nezávisia od zvoleného dňa: nesmú zmiznúť po ťuknutí na deň s viac omšami. 106 = záložky 50 + aspoň jeden riadok 56.
+        boolean zoznam = vrch && volne >= 106 + 24 * mierka; if (zoznam) volne -= 106;
         JSONArray p = x == null ? null : x.optJSONArray("p"); int pocet = p == null ? 0 : p.length();
+        hlava = volne >= (48 + 24) * mierka; if (hlava) volne -= Math.round(48 * mierka);
+        svatec = volne >= (38 + 24 * Math.max(1, pocet)) * mierka && x != null && !x.optString("sv").isEmpty(); if (svatec) volne -= Math.round(38 * mierka);
         int zmesti = Math.max(vyska < 90 ? 0 : 1, (int) (volne / (24 * mierka))), ukaz = Math.min(pocet, zmesti); boolean viac = pocet > zmesti && zmesti > 1; if (viac) ukaz = zmesti - 1;
-        boolean zoznam = volne - Math.max(1, ukaz) * 24 * mierka >= 56 + 50; // 50 = záložky a okraje karty
 
         v.setInt(R.id.plocha, "setColorFilter", f[0]); v.setInt(R.id.karta, "setColorFilter", f[1]);
         v.setViewVisibility(R.id.vrch, vrch ? View.VISIBLE : View.GONE);
         bublina(v, R.id.gk_b, R.id.gk_k, R.id.gk_t, obrad.equals("GK"), f); bublina(v, R.id.rk_b, R.id.rk_k, R.id.rk_t, obrad.startsWith("RK"), f);
+        // Keď sa riadok s farnosťou nezmestí, prepína ju samo tlačidlo RK a ukazuje, ktorá platí.
+        boolean rk = obrad.startsWith("RK"), juh = obrad.equals("RKJ"); v.setTextViewText(R.id.rk_t, juh && !farnost ? "Juh" : "RK");
+        v.setContentDescription(R.id.rk, "Rímskokatolícky program" + (!rk || farnost ? "" : juh ? ", Trenčín-Juh. Ťuknutím prepneš na Drietomu" : ", Drietoma. Ťuknutím prepneš na Trenčín-Juh"));
+        if (sirka < 250 * mierka) { // úzky widget: menšie písmo, aby sa farnosti a záložky zmestili
+            int okraj = Math.round(8 * c.getResources().getDisplayMetrics().density);
+            for (int t : new int[]{R.id.fd_t, R.id.fj_t}) { v.setTextViewTextSize(t, TypedValue.COMPLEX_UNIT_SP, 12); v.setViewPadding(t, okraj, 0, okraj, 0); }
+            for (int t : new int[]{R.id.zp_t, R.id.zk_t, R.id.zs_t}) v.setTextViewTextSize(t, TypedValue.COMPLEX_UNIT_SP, 11);
+        }
         v.setViewVisibility(R.id.farnost, farnost ? View.VISIBLE : View.GONE);
         bublina(v, R.id.fd_b, 0, R.id.fd_t, obrad.equals("RK"), f); bublina(v, R.id.fj_b, 0, R.id.fj_t, obrad.equals("RKJ"), f);
         v.setContentDescription(R.id.fd, "Farnosť Drietoma" + (obrad.equals("RK") ? ", zvolená" : "")); v.setContentDescription(R.id.fj, "Farnosť Trenčín-Juh" + (obrad.equals("RKJ") ? ", zvolená" : ""));
@@ -152,7 +162,7 @@ public class Widget extends AppWidgetProvider {
             Intent t = new Intent(c, Widget.class).setAction(DEN).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id).setData(Uri.parse("w:" + id + "/zoznam"));
             v.setPendingIntentTemplate(R.id.zoznam, PendingIntent.getBroadcast(c, 0, t, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
         }
-        v.setOnClickPendingIntent(R.id.gk, klik(c, id, OBRAD, "obrad", "GK")); v.setOnClickPendingIntent(R.id.rk, klik(c, id, OBRAD, "obrad", "RK?"));
+        v.setOnClickPendingIntent(R.id.gk, klik(c, id, OBRAD, "obrad", "GK")); v.setOnClickPendingIntent(R.id.rk, klik(c, id, OBRAD, "obrad", !rk || farnost ? "RK?" : juh ? "RK" : "RKJ"));
         v.setOnClickPendingIntent(R.id.fd, klik(c, id, OBRAD, "obrad", "RK")); v.setOnClickPendingIntent(R.id.fj, klik(c, id, OBRAD, "obrad", "RKJ"));
         v.setOnClickPendingIntent(R.id.dnes, klik(c, id, DNES, null, null));
         v.setOnClickPendingIntent(R.id.vlavo, klik(c, id, KROK, "o", -1)); v.setOnClickPendingIntent(R.id.vpravo, klik(c, id, KROK, "o", 1));

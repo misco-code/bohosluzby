@@ -83,7 +83,7 @@ public class Zoznam extends RemoteViewsService {
                 r.setInt(KRUH[i], "setColorFilter", f[4]); r.setViewVisibility(KRUH[i], zvoleny ? View.VISIBLE : View.INVISIBLE);
                 r.setImageViewResource(BOD[i], hl ? R.drawable.bod : R.drawable.bod_obrys); r.setInt(BOD[i], "setColorFilter", f[2]); r.setViewVisibility(BOD[i], hl || ma ? View.VISIBLE : View.INVISIBLE);
                 r.setContentDescription(BUNKA[i], !je ? "" : Data.dm(n) + " " + Data.denCely(n) + (dnesny ? ", dnes" : "") + (zvoleny ? ", zvolený" : "") + (hl ? ", sviatok" : "") + (ma ? ", bohoslužby" : ""));
-                r.setOnClickFillInIntent(BUNKA[i], je ? new Intent().putExtra("den", n.toString()) : new Intent());
+                r.setOnClickFillInIntent(BUNKA[i], je ? new Intent().putExtra("den", n.toString()) : new Intent()); r.setViewVisibility(BUNKA[i], je ? View.VISIBLE : View.INVISIBLE);
             }
             return r;
         }
