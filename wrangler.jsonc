@@ -1,7 +1,7 @@
-// Cloudflare (Workers so statickými súbormi): zverejní priečinok docs. Nasadzuje .github/workflows/aktualizacia.yml.
+// Cloudflare (Workers so statickými súbormi), účet „Rodina“: zverejní priečinok docs. Nasadzuje .github/workflows/aktualizacia.yml.
 {
   "name": "bohosluzby",
-  "account_id": "55119b29ae0d5ef8f93bb9b2b1d491a7",
+  "account_id": "2b47441c46f2252dd28451fdd566c1ff",
   "compatibility_date": "2026-12-03",
   "assets": { "directory": "docs" },
   "workers_dev": true
