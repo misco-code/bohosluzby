@@ -1,0 +1,452 @@
++ S=snimky/28
++ mkdir -p snimky/28
++ P=sk.bohosluzby
++ A=docs/android/bohosluzby.apk
++ '[' -f docs/android/bohosluzby.apk ']'
++ adb install -r docs/android/bohosluzby.apk
+Performing Streamed Install
+Success
++ adb shell am start -W -n sk.bohosluzby/.Appka
+Starting: Intent { cmp=sk.bohosluzby/.Appka }
+Status: ok
+Activity: sk.bohosluzby/.Appka
+ThisTime: 1240
+TotalTime: 1240
+WaitTime: 1382
+Complete
++ sleep 8
++ adb shell pidof sk.bohosluzby
+3686
++ adb exec-out screencap -p
++ adb uninstall sk.bohosluzby
+Success
++ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
++ adb shell appwidget grantbind --package sk.bohosluzby --user 0
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put global hide_error_dialogs 1
++ sleep 30
++ adb logcat -c
++ trap 'adb logcat -d -s Bohosluzby AndroidRuntime AppWidgetHostView RemoteViews > $S/log.txt; adb exec-out screencap -p > $S/koniec.png' EXIT
++ cat
++ widget 340 590
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 340 --ei v 590
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 1053
+TotalTime: 1053
+WaitTime: 1299
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B=
++ sleep 3
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-velky 5
++ sleep 5
++ adb exec-out screencap -p
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n '' ']'
++ adb shell input tap 823 406
++ return 0
++ sleep 1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n '' ']'
++ adb shell input tap 823 406
++ return 0
++ sleep 1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n '' ']'
++ adb shell input tap 823 406
++ return 0
++ sleep 1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n '' ']'
++ adb shell input tap 823 406
++ return 0
++ snimka widget-plus4
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Rímskokatolícky program'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program'
++ B='330 156'
++ '[' -n '' ']'
++ adb shell input tap 330 156
++ return 0
++ snimka widget-rk
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Farnosť Trenčín-Juh'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Farnosť Trenčín-Juh'
++ B='428 264'
++ '[' -n '' ']'
++ adb shell input tap 428 264
++ return 0
++ snimka widget-juh
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Sviatky, '
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Sviatky, '
++ B='728 967'
++ '[' -n '' ']'
++ adb shell input tap 728 967
++ return 0
++ snimka widget-sviatky
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Kalendár, '
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Kalendár, '
++ B='465 967'
++ '[' -n '' ']'
++ adb shell input tap 465 967
++ return 0
++ snimka widget-kalendar
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Nasledujúci mesiac'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci mesiac'
++ B='797 1086'
++ '[' -n '' ']'
++ adb shell input tap 797 1086
++ return 0
++ snimka widget-dalsi-mesiac
++ sleep 3
++ adb exec-out screencap -p
++ ukaz '15. '
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py '15. '
++ B='577 1313'
++ '[' -n '' ']'
++ adb shell input tap 577 1313
++ return 0
+++ python3 -c 'import datetime as d; n=(d.date.today().replace(day=1)+d.timedelta(32)).replace(day=15); print(["pondelok","utorok","streda","štvrtok","piatok","sobota","nedeľa"][n.weekday()], f"{n.day}. {n.month}.")'
++ caka 'piatok 15. 1.'
++ bez=1
++ ukaz 'piatok 15. 1.'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'piatok 15. 1.'
++ B='466 511'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-den-z-kalendara
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Predchádzajúci mesiac'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Predchádzajúci mesiac'
++ B='135 897'
++ '[' -n '' ']'
++ adb shell input tap 135 897
++ return 0
++ caka dnes
++ bez=1
++ ukaz dnes
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py dnes
++ B='466 511'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-tento-mesiac
++ sleep 3
++ adb exec-out screencap -p
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 511'
++ '[' -n '' ']'
++ adb shell input tap 823 511
++ return 0
++ caka 'Späť na dnes'
++ bez=1
++ ukaz 'Späť na dnes'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Späť na dnes'
++ B='804 156'
++ '[' -n 1 ']'
++ return 0
++ ukaz 'Späť na dnes'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Späť na dnes'
++ B='804 156'
++ '[' -n '' ']'
++ adb shell input tap 804 156
++ return 0
++ snimka widget-rk-dnes
++ sleep 3
++ adb exec-out screencap -p
++ adb shell cmd uimode night yes
+Night mode: yes
++ widget 340 330
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 340 --ei v 330
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 956
+TotalTime: 956
+WaitTime: 1367
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 406'
++ '[' -n 1 ']'
++ return 0
++ ukaz 'Rímskokatolícky program'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program'
++ B='330 156'
++ '[' -n '' ']'
++ adb shell input tap 330 156
++ return 0
++ ukaz 'Kalendár, '
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Kalendár, '
++ B='465 616'
++ '[' -n '' ']'
++ adb shell input tap 465 616
++ return 0
++ snimka widget-stredny-tmavy
++ sleep 3
++ adb exec-out screencap -p
++ widget 340 165
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 340 --ei v 165
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 1077
+TotalTime: 1077
+WaitTime: 1201
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='823 283'
++ '[' -n 1 ']'
++ return 0
++ ukaz 'Rímskokatolícky program'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program'
++ B='330 156'
++ '[' -n '' ']'
++ adb shell input tap 330 156
++ return 0
++ caka 'Rímskokatolícky program, Drietoma'
++ bez=1
++ ukaz 'Rímskokatolícky program, Drietoma'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program, Drietoma'
++ B='330 156'
++ '[' -n 1 ']'
++ return 0
++ ukaz 'Rímskokatolícky program'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program'
++ B='330 156'
++ '[' -n '' ']'
++ adb shell input tap 330 156
++ return 0
++ caka 'Rímskokatolícky program, Trenčín-Juh'
++ bez=1
++ ukaz 'Rímskokatolícky program, Trenčín-Juh'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program, Trenčín-Juh'
++ B='330 156'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-nizky
++ sleep 3
++ adb exec-out screencap -p
++ widget 200 74
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 200 --ei v 74
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 832
+TotalTime: 832
+WaitTime: 1028
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='456 172'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-maly
++ sleep 3
++ adb exec-out screencap -p
++ adb shell cmd uimode night no
+Night mode: no
++ widget 180 400
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 180 --ei v 400
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 686
+TotalTime: 686
+WaitTime: 1129
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='403 406'
++ '[' -n 1 ']'
++ return 0
++ ukaz 'Rímskokatolícky program'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Rímskokatolícky program'
++ B='330 156'
++ '[' -n '' ']'
++ adb shell input tap 330 156
++ return 0
++ ukaz 'Kalendár, '
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Kalendár, '
++ B='255 818'
++ '[' -n '' ']'
++ adb shell input tap 255 818
++ return 0
++ snimka widget-uzky
++ sleep 3
++ adb exec-out screencap -p
++ adb shell settings put system font_scale 1.3
++ widget 300 420
++ adb shell am start -S -W -n sk.bohosluzby/.Skuska --ei s 300 --ei v 420
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Skuska (has extras) }
+Status: ok
+Activity: sk.bohosluzby/.Skuska
+ThisTime: 1165
+TotalTime: 1737
+WaitTime: 1570
+Complete
++ caka 'Nasledujúci deň'
++ bez=1
++ ukaz 'Nasledujúci deň'
++ for _ in 1 2 3 4 5 6 7 8 9 10
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+++ python3 bod.py 'Nasledujúci deň'
++ B='718 437'
++ '[' -n 1 ']'
++ return 0
++ snimka widget-velke-pismo
++ sleep 3
++ adb exec-out screencap -p
++ adb shell settings put system font_scale 1.0
++ adb shell am start -S -W -n sk.bohosluzby/.Appka
+Stopping: sk.bohosluzby
+Starting: Intent { cmp=sk.bohosluzby/.Appka }
+Status: ok
+Activity: sk.bohosluzby/.Appka
+ThisTime: 1688
+TotalTime: 2066
+WaitTime: 1826
+Complete
++ snimka appka 12
++ sleep 12
++ adb exec-out screencap -p
++ adb logcat -d -s Bohosluzby AndroidRuntime AppWidgetHostView RemoteViews
++ grep -q 'FATAL EXCEPTION' snimky/28/log.txt
++ adb logcat -d -s Bohosluzby AndroidRuntime AppWidgetHostView RemoteViews
++ adb exec-out screencap -p

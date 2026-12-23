@@ -1,0 +1,223 @@
+/home/runner/work/bohosluzby/bohosluzby/android/app/build.gradle:5: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+    defaultConfig { applicationId "sk.bohosluzby"; minSdk 26; targetSdk 34; versionCode 4; versionName "1.3" }
+                                                              ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/xml/widget.xml:6: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+    android:targetCellWidth="4" android:targetCellHeight="4"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/xml/widget.xml:6: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+    android:targetCellWidth="4" android:targetCellHeight="4"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/java/sk/bohosluzby/Appka.java:31: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+        WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetJavaScriptEnabled":
+   Your code should not invoke setJavaScriptEnabled if you are not sure that
+   your app really requires JavaScript support.
+
+   https://goo.gle/SetJavaScriptEnabled
+   https://developer.android.com/training/articles/security-tips
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/AndroidManifest.xml:6: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:label="Bohoslužby" android:icon="@mipmap/ikona" android:theme="@style/Tema" android:allowBackup="false">
+                                                                                                                          ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:8: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+                <LinearLayout android:layout_width="68dp" android:layout_height="match_parent" android:gravity="center">
+                 ~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:15: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+                <LinearLayout android:layout_width="68dp" android:layout_height="match_parent" android:gravity="center">
+                 ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompoundDrawables":
+   A LinearLayout which contains an ImageView and a TextView can be more
+   efficiently handled as a compound drawable (a single TextView, using the
+   drawableTop, drawableLeft, drawableRight and/or drawableBottom attributes
+   to draw one or more images adjacent to the text).
+
+   If the two widgets are offset from each other with margins, this can be
+   replaced with a drawablePadding attribute.
+
+   There's a lint quickfix to perform this conversion in the Eclipse plugin.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/riadok.xml:2: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/riadok" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+ ~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/tyzden.xml:2: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal">
+ ~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:5: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout android:id="@+id/vrch" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginBottom="6dp" android:orientation="horizontal" android:gravity="center_vertical">
+         ~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:55: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal">
+                 ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:20: Warning: This FrameLayout view is unnecessary (no children, no background, no id, no style) [UselessLeaf]
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+             ~~~~~~~~~~~
+
+   Explanation for issues of type "UselessLeaf":
+   A layout that has no children or no background can often be removed (since
+   it is invisible) for a flatter and more efficient layout hierarchy.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/mipmap-xxxhdpi/ikona.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+
+   Explanation for issues of type "IconLauncherShape":
+   According to the Android Design Guide
+   (https://d.android.com/r/studio-ui/designer/material/iconography) your
+   launcher icons should "use a distinct silhouette", a "three-dimensional,
+   front view, with a slight perspective as if viewed from above, so that
+   users perceive some depth."
+
+   The unique silhouette implies that your launcher icon should not be a
+   filled square.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/drawable/nahlad.png: Warning: Found bitmap drawable res/drawable/nahlad.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/legenda.xml:4: Warning: Hardcoded string "sviatok", should use @string resource [HardcodedText]
+    <TextView android:id="@+id/l_st" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="16dp" android:text="sviatok" android:textSize="13sp" />
+                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/legenda.xml:6: Warning: Hardcoded string "bohoslužby", should use @string resource [HardcodedText]
+    <TextView android:id="@+id/l_bt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="bohoslužby" android:textSize="13sp" />
+                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/mesiac.xml:4: Warning: Hardcoded string "Predchádzajúci mesiac", should use @string resource [HardcodedText]
+        <ImageButton android:id="@+id/m_vlavo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vlavo" android:background="@android:color/transparent" android:contentDescription="Predchádzajúci mesiac" />
+                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/mesiac.xml:6: Warning: Hardcoded string "Nasledujúci mesiac", should use @string resource [HardcodedText]
+        <ImageButton android:id="@+id/m_vpravo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vpravo" android:background="@android:color/transparent" android:contentDescription="Nasledujúci mesiac" />
+                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/nacitava.xml:4: Warning: Hardcoded string "Načítava sa…", should use @string resource [HardcodedText]
+    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="Načítava sa…" android:textColor="#F2D27A" android:textSize="15sp" />
+                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:6: Warning: Hardcoded string "Gréckokatolícky program", should use @string resource [HardcodedText]
+            <FrameLayout android:id="@+id/gk" android:layout_width="wrap_content" android:layout_height="match_parent" android:contentDescription="Gréckokatolícky program">
+                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:10: Warning: Hardcoded string "GK", should use @string resource [HardcodedText]
+                    <TextView android:id="@+id/gk_t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="GK" android:textStyle="bold" android:textSize="14sp" />
+                                                                                                                                                               ~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:13: Warning: Hardcoded string "Rímskokatolícky program", should use @string resource [HardcodedText]
+            <FrameLayout android:id="@+id/rk" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="6dp" android:contentDescription="Rímskokatolícky program">
+                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:17: Warning: Hardcoded string "RK", should use @string resource [HardcodedText]
+                    <TextView android:id="@+id/rk_t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="RK" android:textStyle="bold" android:textSize="14sp" />
+                                                                                                                                                               ~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:21: Warning: Hardcoded string "Späť na dnes", should use @string resource [HardcodedText]
+            <FrameLayout android:id="@+id/dnes" android:layout_width="wrap_content" android:layout_height="match_parent" android:contentDescription="Späť na dnes">
+                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:23: Warning: Hardcoded string "Dnes", should use @string resource [HardcodedText]
+                <TextView android:id="@+id/dnes_t" android:layout_width="62dp" android:layout_height="match_parent" android:gravity="center" android:text="Dnes" android:textStyle="bold" android:textSize="14sp" />
+                                                                                                                                             ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:29: Warning: Hardcoded string "Drietoma", should use @string resource [HardcodedText]
+                <TextView android:id="@+id/fd_t" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:maxLines="1" android:text="Drietoma" android:textStyle="bold" android:textSize="14sp" />
+                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:33: Warning: Hardcoded string "Trenčín-Juh", should use @string resource [HardcodedText]
+                <TextView android:id="@+id/fj_t" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:maxLines="1" android:text="Trenčín-Juh" android:textStyle="bold" android:textSize="14sp" />
+                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:44: Warning: Hardcoded string "Predchádzajúci deň", should use @string resource [HardcodedText]
+                    <ImageButton android:id="@+id/vlavo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vlavo" android:background="@android:color/transparent" android:contentDescription="Predchádzajúci deň" />
+                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:46: Warning: Hardcoded string "Nasledujúci deň", should use @string resource [HardcodedText]
+                    <ImageButton android:id="@+id/vpravo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vpravo" android:background="@android:color/transparent" android:contentDescription="Nasledujúci deň" />
+                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:57: Warning: Hardcoded string "Program", should use @string resource [HardcodedText]
+                        <TextView android:id="@+id/zp_t" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:text="Program" android:textStyle="bold" android:textSize="15sp" />
+                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:61: Warning: Hardcoded string "Kalendár", should use @string resource [HardcodedText]
+                        <TextView android:id="@+id/zk_t" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:text="Kalendár" android:textStyle="bold" android:textSize="15sp" />
+                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/widget.xml:65: Warning: Hardcoded string "Sviatky", should use @string resource [HardcodedText]
+                        <TextView android:id="@+id/zs_t" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:text="Sviatky" android:textStyle="bold" android:textSize="15sp" />
+                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+/home/runner/work/bohosluzby/bohosluzby/android/app/src/main/res/layout/sluzba.xml:3: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+    <TextView android:id="@+id/cas" android:layout_width="wrap_content" android:minEms="3" android:paddingEnd="6dp" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="15sp" />
+                                                                                           ~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlSymmetry":
+   If you specify padding or margin on the left side of a layout, you should
+   probably also specify padding on the right side (and vice versa) for
+   right-to-left layout symmetry.
+
+0 errors, 33 warnings
