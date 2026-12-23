@@ -139,7 +139,7 @@ public class Widget extends AppWidgetProvider {
         if (drobny) { JSONArray r = pocet > 0 ? p.optJSONArray(0) : null; datum = Data.skratka(obrad) + " · " + kratky + "\n" + (r == null ? x == null ? "Otvor appku" : x.optString("x") : r.optString(0) + " " + r.optString(1) + (pocet > 1 ? " +" + (pocet - 1) : "")); }
         v.setInt(R.id.datum, "setMaxLines", drobny ? 2 : 1); v.setTextViewTextSize(R.id.datum, TypedValue.COMPLEX_UNIT_SP, drobny || sirka < 200 * mierka ? 14 : uzky ? 17 : 20);
         boolean kraj = !den.isAfter(Data.najskor(dnes));
-        v.setViewVisibility(R.id.vlavo, (drobny || uzky) && kraj ? View.GONE : View.VISIBLE);
+        v.setViewVisibility(R.id.vlavo, (drobny || uzky) && !den.isAfter(dnes) ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.datum, datum); v.setTextColor(R.id.datum, f[2]);
         v.setInt(R.id.vlavo, "setColorFilter", f[2]); v.setInt(R.id.vlavo, "setImageAlpha", kraj ? 80 : 255); v.setInt(R.id.vpravo, "setColorFilter", f[2]);
         v.setViewVisibility(R.id.svatec, svatec ? View.VISIBLE : View.GONE);
