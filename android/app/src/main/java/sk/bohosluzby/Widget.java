@@ -99,6 +99,8 @@ public class Widget extends AppWidgetProvider {
         v.setInt(R.id.plocha, "setColorFilter", f[0]); v.setInt(R.id.karta, "setColorFilter", f[1]);
         v.setViewVisibility(R.id.vrch, vrch ? View.VISIBLE : View.GONE);
         bublina(v, R.id.gk_b, R.id.gk_k, R.id.gk_t, obrad.equals("GK"), f); bublina(v, R.id.rk_b, R.id.rk_k, R.id.rk_t, obrad.startsWith("RK"), f);
+        v.setTextViewText(R.id.rk_t, obrad.equals("RKJ") ? "Juh" : "RK"); // aby bolo vidno, ktorá farnosť je zvolená
+        v.setContentDescription(R.id.rk, obrad.equals("RKJ") ? "Rímskokatolícky program, Trenčín-Juh. Ťuknutím prepneš na Drietomu" : obrad.equals("RK") ? "Rímskokatolícky program, Drietoma. Ťuknutím prepneš na Trenčín-Juh" : "Rímskokatolícky program");
         v.setInt(R.id.dnes_b, "setColorFilter", f[2]); v.setTextColor(R.id.dnes_t, f[2]); v.setViewVisibility(R.id.dnes, den.equals(dnes) ? View.INVISIBLE : View.VISIBLE);
         v.setViewVisibility(R.id.hlava, hlava ? View.VISIBLE : View.GONE);
         v.setTextViewText(R.id.obdobie, x == null ? "" : x.optString("o")); v.setTextColor(R.id.obdobie, f[3]);

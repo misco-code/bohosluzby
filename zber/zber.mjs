@@ -35,7 +35,7 @@ const ulohy = {
     return rows.length + " bohoslužieb";
   },
   async rkJuh() {
-    const nove = trencinJuh(await stiahni(RK_JUH));
+    const nove = trencinJuh(await stiahni(RK_JUH), n);
     if (!nove.length) throw new Error("Trenčín-Juh: v rozpise niet omší (zmenila sa šablóna?)");
     const rows = zlucTyzden((await nacitaj("rk-juh.json"))?.rows, nove, n);
     await uloz("rk-juh.json", { at: teraz, url: RK_JUH, rows });

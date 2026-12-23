@@ -76,3 +76,14 @@ test("Trenčín-Juh: nový týždeň nezmaže posledné dni starého", () => {
   assert.deepEqual(zlucTyzden(stare, nove, zIso("2026-12-21")).map(x => x.date + " " + x.time), ["2026-12-20 8:00", "2026-12-21 18:30", "2026-12-22 6:30"]);
   assert.equal(zlucTyzden(null, nove, D).length, 2);
 });
+test("Trenčín-Juh: meno v <b> ani tučný úmysel neprejdú, ďalšia CSS trieda dňa, duplicity, preklep v roku", () => {
+  const html = `<div class="mass_dayitem active"><h3><b>Pondelok</b> <span>28. 12. 2026</span></h3><ul>
+    <li class="mass"><span class="time">7:00</span><b>Pohrebná sv. omša, Trenčín Juh, + Ján Novák</b></li>
+    <li class="mass"><span class="time">18:30</span><span class="umysel">za <b>+ Jána</b></span></li>
+    <li class="mass"><span class="time">18:30</span><span class="umysel">za <b>+ Jána</b></span></li>
+    <li class="mass"><span class="time">19:00</span><b>+ Mária Nováková, za zdravie</b></li></ul></div>
+    <div class="mass_dayitem"><h3><span>29. 12. 2025</span></h3><ul><li class="mass"><span class="time">8:00</span><b>Sv. omša</b></li></ul></div>`;
+  const r = trencinJuh(html, zIso("2026-12-23")), t = JSON.stringify(r);
+  assert.doesNotMatch(t, /Ján|Mári|Nov[aá]k|\+/);
+  assert.deepEqual(r.map(x => [x.date, x.time, x.what, x.where].join(" ")), ["2026-12-28 7:00 Pohrebná sv. omša Trenčín Juh", "2026-12-28 18:30 sv. omša Trenčín Juh", "2026-12-28 19:00 sv. omša Trenčín Juh"]);
+});

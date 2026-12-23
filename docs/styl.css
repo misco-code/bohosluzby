@@ -36,7 +36,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .obrad[aria-pressed=true]{background:var(--znacka);border-color:var(--znacka);color:var(--na-znacke)}
 .vrch .ram:first-of-type{margin-left:auto}
 #domov{margin-left:auto}#domov:disabled{visibility:hidden}
-.farnost{display:flex;justify-self:start;border:1.5px solid var(--pismo);border-radius:24px;overflow:hidden}.farnost button{padding:0 16px;font-weight:700}.farnost [aria-pressed=true]{background:var(--znacka);color:var(--na-znacke)}
+.farnost{display:flex;justify-self:start;border:1.5px solid var(--pismo);border-radius:24px;overflow:hidden}.farnost button{padding:0 16px;font-weight:700}.farnost [aria-pressed=true]{background:var(--znacka);color:var(--na-znacke)}.farnost button:focus-visible{outline-offset:-5px;outline-color:currentColor}
 .zdielat{width:44px;padding:0;justify-content:center;flex:none}
 .obdobie{color:var(--jemne)}
 .sviatok{font:700 1.5rem/1.15 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;min-height:1.15em}

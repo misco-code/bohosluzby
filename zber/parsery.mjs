@@ -35,20 +35,25 @@ export const drietoma = (html, dnes) => {
 
 /** RK Trenčín-Juh (faracms, trencin.juh.nrb.sk/bohosluzby): týždenný rozpis po dňoch.
  *  Berieme IBA dátum, čas, druh a miesto; úmysel (mená) a poznámky k dňu sa nikdy neukladajú. */
-export const trencinJuh = html => {
-  const rows = [];
-  for (const blok of html.split(/<div class="mass_dayitem"/).slice(1)) {
+// Druh a miesto sú krátke slová; mená z úmyslov („+ Ján“, „za Jána“) ani dlhý text nepustíme.
+const bezMena = (t, max) => t && t.length <= max && !/[+\d]|\bza\b/i.test(t);
+export const trencinJuh = (html, dnes) => {
+  const rows = [], videne = new Set();
+  for (const blok of html.split(/<div\b[^>]*\bclass="[^"]*\bmass_dayitem\b[^"]*"/i).slice(1)) {
     const datum = cisty(blok.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1]).match(/(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})/);
     if (!datum) continue;
     const d = den(+datum[3], +datum[2], +datum[1]);
     if (!Number.isFinite(d) || casti(d).d !== +datum[1] || casti(d).m !== +datum[2]) continue; // 31. 2. a podobne
-    for (const [, li] of blok.matchAll(/<li class="mass"[^>]*>([\s\S]*?)<\/li>/gi)) {
+    if (dnes != null && (d < dnes - 14 || d > dnes + 60)) continue; // preklep v roku
+    for (const [, cely] of blok.matchAll(/<li\b[^>]*\bclass="[^"]*\bmass\b[^"]*"[^>]*>([\s\S]*?)<\/li>/gi)) {
+      const li = cely.replace(/<span\b[^>]*\bclass="[^"]*\bumysel\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi, "").replace(/<small\b[\s\S]*?<\/small>/gi, "");
       const t = cisty(li.match(/<span class="time"[^>]*>([\s\S]*?)<\/span>/i)?.[1]).replace(/^(\d{1,2})[.:](\d{2})$/, (_, h, m) => +h + ":" + m);
       if (!platnyCas(t)) continue;
-      // „Sv. omša, Trenčín Juh“ → druh a miesto; čokoľvek iné v <b> berieme celé ako druh.
-      const [co, ...kde] = cisty(li.match(/<b\b[^>]*>([\s\S]*?)<\/b>/i)?.[1]).split(/\s*,\s*/);
-      if (!co) continue;
-      rows.push({ date: doIso(d), time: t, what: co.replace(/^Sv\. /, "sv. "), where: kde.join(", ") || "Trenčín Juh" });
+      // „Sv. omša, Trenčín Juh“ → druh a miesto; ďalšie časti za čiarkou zahodíme.
+      const [co, kde] = cisty(li.match(/<b\b[^>]*>([\s\S]*?)<\/b>/i)?.[1]).split(/\s*,\s*/);
+      const r = { date: doIso(d), time: t, what: bezMena(co, 40) ? co.replace(/^Sv\. /, "sv. ") : "sv. omša", where: bezMena(kde, 30) ? kde : "Trenčín Juh" };
+      const k = Object.values(r).join("|");
+      if (!videne.has(k)) { videne.add(k); rows.push(r); }
     }
   }
   return rows.sort(podlaCasu).slice(0, 80);

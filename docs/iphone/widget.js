@@ -72,7 +72,8 @@ module.exports.kresli = kresli;
 module.exports.spusti = async web => {
   // Parameter: nič = GK Trenčín, RK = RK Drietoma, JUH (alebo RK JUH) = RK Trenčín-Juh.
   const d = await nacitaj(web), parameter = String(args.widgetParameter ?? "").trim().toUpperCase();
-  const obrad = /^(RK\s*)?JUH$/.test(parameter) && d?.RKJ ? "RKJ" : parameter.startsWith("RK") ? "RK" : "GK";
+  const juh = /^(RK\s*-?\s*)?J(UH)?$/.test(parameter); // staré uložené dáta bez Juhu: aspoň rímskokatolícky program
+  const obrad = juh && d?.RKJ ? "RKJ" : juh || parameter.startsWith("RK") ? "RK" : "GK";
   const w = kresli(d, obrad, config.widgetFamily ?? "large", new Date(), web);
   if (config.runsInWidget || config.runsInAccessoryWidget) Script.setWidget(w); else await w.presentLarge();
 };
