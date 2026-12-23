@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -21,6 +22,7 @@ import java.util.Map;
 public class Appka extends Activity {
     private WebView w;
     private volatile boolean zoZalohy;
+    private static final String PRIHLASENIE = "bohosluzby-rodina.cloudflareaccess.com";
     private static final Map<String, String> TYPY = Map.of("html", "text/html", "js", "text/javascript", "css", "text/css", "json", "application/json", "webmanifest", "application/manifest+json", "png", "image/png", "woff2", "font/woff2");
 
     @Override protected void onCreate(Bundle b) {
@@ -31,7 +33,7 @@ public class Appka extends Activity {
         w.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (r.getUrl().toString().startsWith(Data.WEB) && !r.getUrl().getPath().endsWith(".apk")) return false;
-                if (r.getUrl().getHost() != null && r.getUrl().getHost().endsWith(".cloudflareaccess.com")) return false; // prihlásenie kódom z e-mailu ostáva v appke
+                if (PRIHLASENIE.equals(r.getUrl().getHost())) return false; // prihlásenie kódom z e-mailu ostáva v appke
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (ActivityNotFoundException e) { /* bez prehliadača */ }
                 return true;
             }
@@ -42,9 +44,10 @@ public class Appka extends Activity {
                 try { return new WebResourceResponse(TYPY.getOrDefault(cesta.substring(cesta.lastIndexOf('.') + 1), "application/octet-stream"), cesta.matches(".*(png|woff2)$") ? null : "utf-8", getAssets().open(cesta)); }
                 catch (IOException e) { return null; }
             }
-            private void zaloha(WebView v, WebResourceRequest r) { if (r.isForMainFrame() && !zoZalohy) { zoZalohy = true; v.post(() -> v.loadUrl(Data.WEB)); } }
+            // Záloha z APK len keď nejde náš web (bez siete, chyba servera), nie pri chybe na prihlasovacej stránke.
+            private void zaloha(WebView v, WebResourceRequest r) { if (r.isForMainFrame() && !zoZalohy && r.getUrl().toString().startsWith(Data.WEB)) { zoZalohy = true; v.post(() -> v.loadUrl(Data.WEB)); } }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { zaloha(v, r); }
-            @Override public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) { zaloha(v, r); }
+            @Override public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) { if (e.getStatusCode() >= 500) zaloha(v, r); }
         });
         w.loadUrl(Data.WEB); Stahovac.naplanuj(this);
     }
@@ -53,7 +56,7 @@ public class Appka extends Activity {
         super.onResume(); w.onResume(); Widget.prekresliVsetky(this);
         if (zoZalohy && w.getUrl() != null) { zoZalohy = false; w.loadUrl(Data.WEB); } // skús znova živý web
     }
-    @Override protected void onPause() { w.onPause(); super.onPause(); }
+    @Override protected void onPause() { w.onPause(); CookieManager.getInstance().flush(); super.onPause(); } // prihlásenie prežije zabitie appky
 
     /** Volá webová stránka: tlačidlo „Pridať widget“. */
     private final class Most {

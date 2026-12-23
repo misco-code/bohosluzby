@@ -1,6 +1,6 @@
 name: Android appka
-# Zostaví APK, vyskúša widget v emulátore a výsledok (nepodpísané APK + snímky) dá do vetvy „zostavenie“.
-# Podpis sa robí mimo GitHubu, kľúč nie je v repe. Pozri android/README.md.
+# Zostaví APK, podpíše ho kľúčom z tajomstiev repa, vyskúša podpísané APK aj widget v emulátoroch
+# a až potom podpísané APK commitne do docs/android. Snímky a nepodpísané APK idú do vetvy „zostavenie“.
 on:
   workflow_dispatch:
   push:
@@ -30,6 +30,21 @@ jobs:
         run: |
           set -o pipefail; mkdir -p snimky
           cd android && gradle --no-daemon assembleDebug assembleRelease lintRelease 2>&1 | tee ../snimky/zostavenie.txt
+      - name: Podpis APK
+        # Hneď po zostavení: skúška v emulátore (android/skuska.sh) potom inštaluje práve toto podpísané APK.
+        id: podpis
+        if: github.ref == 'refs/heads/main'
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE }}
+          HESLO: ${{ secrets.ANDROID_KEYSTORE_HESLO }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$HESLO" ]; then echo "Tajomstvá ANDROID_KEYSTORE/_HESLO chýbajú, APK nepodpisujem."; exit 0; fi
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          trap 'rm -f "$RUNNER_TEMP/k.p12"' EXIT
+          printf %s "$KS" | base64 -d > "$RUNNER_TEMP/k.p12"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/k.p12" --ks-pass env:HESLO --out docs/android/bohosluzby.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$BT/apksigner" verify docs/android/bohosluzby.apk
+          echo "ano=1" >> "$GITHUB_OUTPUT"
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -56,24 +71,24 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: ./android/skuska.sh snimky/28 > snimky/skuska28.txt 2>&1
-      - name: Podpis a zverejnenie APK
-        # Len keď prešli obe skúšky v emulátoroch. Kľúč a heslo sú len v tajomstvách repa, nikde inde.
-        if: success() && github.ref == 'refs/heads/main'
+      - name: Zverejnenie podpísaného APK
+        # Len keď prešli obe skúšky v emulátoroch.
+        if: success() && steps.podpis.outputs.ano
         env:
-          KS: ${{ secrets.ANDROID_KEYSTORE }}
-          HESLO: ${{ secrets.ANDROID_KEYSTORE_HESLO }}
           GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
-          if [ -z "$KS" ] || [ -z "$HESLO" ]; then echo "Tajomstvá ANDROID_KEYSTORE/_HESLO chýbajú, APK nepodpisujem."; exit 0; fi
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          trap 'rm -f "$RUNNER_TEMP/k.p12"' EXIT
-          printf %s "$KS" | base64 -d > "$RUNNER_TEMP/k.p12"
-          "$BT/apksigner" sign --ks "$RUNNER_TEMP/k.p12" --ks-pass env:HESLO --out docs/android/bohosluzby.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
-          "$BT/apksigner" verify docs/android/bohosluzby.apk
+          cp docs/android/bohosluzby.apk "$RUNNER_TEMP/b.apk"
+          git checkout -- docs   # widget.json z kroku vyššie nech neprekáža pri rebase
+          git pull -q --rebase
+          cp "$RUNNER_TEMP/b.apk" docs/android/bohosluzby.apk
           git add docs/android/bohosluzby.apk
           if git diff --cached --quiet; then echo "APK sa nezmenilo."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Android: podpísané APK ($(grep -o 'versionName "[^"]*"' android/app/build.gradle | cut -d'"' -f2))"
-          git pull -q --rebase --autostash && git push -q
+          git commit -q -m "Android: podpísané APK $(grep -o 'versionName "[^"]*"' android/app/build.gradle | cut -d'"' -f2)"
+          git push -q
           # Push s github.token nespustí iné workflowy; zverejnenie na Cloudflare spustíme výslovne.
           gh workflow run aktualizacia.yml --ref main
       - name: Výsledok do vetvy zostavenie

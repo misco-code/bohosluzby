@@ -1,4 +1,4 @@
-// BOHOSLUZBY widget pre iPhone (appka Scriptable). Tento súbor si sťahuje zavádzač zo stránky navod.html, takže opravy prídu samy.
+// BOHOSLUZBY widget pre iPhone (appka Scriptable). Tento súbor si zavádzač sťahuje z verejného repa (raw.githubusercontent.com), takže opravy prídu samy.
 const TYZ = ["nedeľa", "pondelok", "utorok", "streda", "štvrtok", "piatok", "sobota"], TYZ2 = ["ne", "po", "ut", "st", "št", "pi", "so"];
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const zIso = s => { const [r, m, d] = s.split("-").map(Number); return new Date(r, m - 1, d, 12); };

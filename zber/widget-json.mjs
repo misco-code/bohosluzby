@@ -1,5 +1,5 @@
 // Zloží docs/data/widget.json: hotové dni (farba, sviatok, svätec, bohoslužby) pre widgety Android a iPhone.
-// Widgety tak nič nepočítajú, iba kreslia. Súbor sa negituje, vzniká pri každom zverejnení.
+// Widgety tak nič nepočítajú, iba kreslia. Súbor je v repe: widgety ho čítajú z raw.githubusercontent.com (stránka je za prihlásením).
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dnes, casti, doIso, zIso, mesiacKluc, liturgia, sviatok, sviatkyOd, SLOVA } from "../docs/liturgia.js";

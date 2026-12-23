@@ -10,6 +10,8 @@ self.addEventListener("fetch", e => {
     const zoSiete = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; });
     if (!stare) return zoSiete;
     zoSiete.catch(() => {});
-    return Promise.race([zoSiete.then(r => (r.ok ? r : stare)).catch(() => stare), new Promise(r => setTimeout(r, 4000, stare))]);
+    // Vypršané prihlásenie (Cloudflare Access): stránka sa presmeruje na prihlásenie, nie na starú kópiu.
+    const dobra = r => r.ok || r.type === "opaqueredirect";
+    return Promise.race([zoSiete.then(r => (dobra(r) ? r : stare)).catch(() => stare), new Promise(r => setTimeout(r, 4000, stare))]);
   })());
 });
