@@ -20,7 +20,7 @@ const T = new Date(2026, 11, 21, 17, 30);
 
 test("iPhone widget: všetky veľkosti, oba obrady", async () => {
   const { kresli } = (await prostredie()).c.module.exports;
-  for (const v of ["small", "medium", "large", "extraLarge", "accessoryInline", "accessoryRectangular", "accessoryCircular"]) for (const o of ["GK", "RK"]) assert.ok(texty(kresli(w, o, v, T, "u")).length, v + o);
+  for (const v of ["small", "medium", "large", "extraLarge", "accessoryInline", "accessoryRectangular", "accessoryCircular"]) for (const o of ["GK", "RK", "RKJ"]) assert.ok(texty(kresli(w, o, v, T, "u")).length, v + o);
   const t = texty(kresli(w, "GK", "large", T, "u")).join("\n"); assert.match(t, /GK pondelok 21\. 12\./); assert.match(t, /17:00 sv\. liturgia/); assert.match(t, /ut 22\. 12\. 17:00 sv\. liturgia/); assert.match(t, /sv\. liturgia, Považská Bystrica/);
   assert.deepEqual([...texty(kresli(w, "GK", "accessoryRectangular", T, "u"))], ["dnes 18:00", "moleben"]);
 });
@@ -33,5 +33,5 @@ test("iPhone zavádzač: stiahne kód aj dáta, bez siete použije uložené", a
       Request: function (u) { this.loadString = async () => { if (!siet) throw new Error("offline"); return u.endsWith("widget.js") ? citaj("iphone/widget.js") : JSON.stringify(w); }; } });
     c.importModule = f => { c.module = { exports: {} }; vm.runInContext(`(()=>{${sub[f]}})()`, c); return c.module.exports; };
     await vm.runInContext(`(async()=>{${await citaj("iphone/zavadzac.js")}})()`, c); return texty(nastaveny).join(" "); };
-  assert.match(await beh(null), /^GK/); siet = false; assert.match(await beh(" rk "), /^RK/);
+  assert.match(await beh(null), /^GK/); assert.match(await beh("juh"), /^RK Juh/); assert.match(await beh("RK JUH"), /^RK Juh/); siet = false; assert.match(await beh(" rk "), /^RK /);
 });

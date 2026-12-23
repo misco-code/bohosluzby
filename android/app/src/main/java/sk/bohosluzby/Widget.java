@@ -49,7 +49,12 @@ public class Widget extends AppWidgetProvider {
             Data.zvol(c, id, d.isBefore(dnes) ? dnes : d.isAfter(dnes.plusDays(MAX_DNI)) ? dnes.plusDays(MAX_DNI) : d);
         } else if (DNES.equals(a)) Data.zvol(c, id, Data.dnes());
         else if (DEN.equals(a) && i.hasExtra("den")) Data.zvol(c, id, LocalDate.parse(i.getStringExtra("den")));
-        else if (OBRAD.equals(a)) Data.pamat(c).edit().putString("obrad" + id, i.getStringExtra("obrad")).apply();
+        else if (OBRAD.equals(a)) {
+            // RK má dve farnosti: ťuknutie na už zvolené RK prepne Drietoma ↔ Trenčín-Juh.
+            String chce = i.getStringExtra("obrad"), teraz = Data.obrad(c, id);
+            if ("RK".equals(chce) && teraz.startsWith("RK")) chce = teraz.equals("RK") ? "RKJ" : "RK";
+            Data.pamat(c).edit().putString("obrad" + id, chce).apply();
+        }
         else { super.onReceive(c, i); return; }
         prekresli(c, AppWidgetManager.getInstance(c), id);
     }
@@ -93,7 +98,7 @@ public class Widget extends AppWidgetProvider {
 
         v.setInt(R.id.plocha, "setColorFilter", f[0]); v.setInt(R.id.karta, "setColorFilter", f[1]);
         v.setViewVisibility(R.id.vrch, vrch ? View.VISIBLE : View.GONE);
-        bublina(v, R.id.gk_b, R.id.gk_k, R.id.gk_t, obrad.equals("GK"), f); bublina(v, R.id.rk_b, R.id.rk_k, R.id.rk_t, obrad.equals("RK"), f);
+        bublina(v, R.id.gk_b, R.id.gk_k, R.id.gk_t, obrad.equals("GK"), f); bublina(v, R.id.rk_b, R.id.rk_k, R.id.rk_t, obrad.startsWith("RK"), f);
         v.setInt(R.id.dnes_b, "setColorFilter", f[2]); v.setTextColor(R.id.dnes_t, f[2]); v.setViewVisibility(R.id.dnes, den.equals(dnes) ? View.INVISIBLE : View.VISIBLE);
         v.setViewVisibility(R.id.hlava, hlava ? View.VISIBLE : View.GONE);
         v.setTextViewText(R.id.obdobie, x == null ? "" : x.optString("o")); v.setTextColor(R.id.obdobie, f[3]);
@@ -101,8 +106,8 @@ public class Widget extends AppWidgetProvider {
         String datum = (den.equals(dnes) ? "dnes · " + Data.den(den) : Data.denCely(den)) + " " + Data.dm(den);
         String kratky = (den.equals(dnes) ? "dnes " : Data.den(den) + " ") + Data.dm(den);
         boolean uzky = sirka < 230 * mierka, drobny = !vrch && zmesti == 0;
-        if (uzky) datum = kratky; else if (!vrch) datum = obrad + " · " + kratky;
-        if (drobny) { JSONArray r = pocet > 0 ? p.optJSONArray(0) : null; datum = obrad + " · " + kratky + "\n" + (r == null ? x == null ? "Otvor appku" : x.optString("x") : r.optString(0) + " " + r.optString(1) + (pocet > 1 ? " +" + (pocet - 1) : "")); }
+        if (uzky) datum = kratky; else if (!vrch) datum = Data.skratka(obrad) + " · " + kratky;
+        if (drobny) { JSONArray r = pocet > 0 ? p.optJSONArray(0) : null; datum = Data.skratka(obrad) + " · " + kratky + "\n" + (r == null ? x == null ? "Otvor appku" : x.optString("x") : r.optString(0) + " " + r.optString(1) + (pocet > 1 ? " +" + (pocet - 1) : "")); }
         v.setInt(R.id.datum, "setMaxLines", drobny ? 2 : 1); v.setTextViewTextSize(R.id.datum, TypedValue.COMPLEX_UNIT_SP, drobny || sirka < 200 * mierka ? 14 : uzky ? 17 : 20);
         v.setViewVisibility(R.id.vlavo, (drobny || uzky) && den.equals(dnes) ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.datum, datum); v.setTextColor(R.id.datum, f[2]);
@@ -112,7 +117,7 @@ public class Widget extends AppWidgetProvider {
 
         v.removeAllViews(R.id.sluzby);
         for (int i = 0; i < ukaz; i++) {
-            JSONArray r = p.optJSONArray(i); String kde = r.optString(2); boolean inde = !kde.equals("Trenčín") && !kde.equals("Drietoma");
+            JSONArray r = p.optJSONArray(i); String kde = r.optString(2); boolean inde = !kde.equals("Trenčín") && !kde.equals("Drietoma") && !kde.equals("Trenčín Juh");
             v.addView(R.id.sluzby, sluzba(c, r.optString(0), r.optString(1) + (inde ? ", " + kde : "") + (pocet > 1 && zmesti == 1 ? "  +" + (pocet - 1) : ""), f[2], f[2]));
         }
         if (viac) v.addView(R.id.sluzby, sluzba(c, "", "+" + (pocet - ukaz) + " ďalšie", f[3], f[3]));

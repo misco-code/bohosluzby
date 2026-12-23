@@ -33,6 +33,32 @@ export const drietoma = (html, dnes) => {
   return rows.sort(podlaCasu).slice(0, 60);
 };
 
+/** RK Trenčín-Juh (faracms, trencin.juh.nrb.sk/bohosluzby): týždenný rozpis po dňoch.
+ *  Berieme IBA dátum, čas, druh a miesto; úmysel (mená) a poznámky k dňu sa nikdy neukladajú. */
+export const trencinJuh = html => {
+  const rows = [];
+  for (const blok of html.split(/<div class="mass_dayitem"/).slice(1)) {
+    const datum = cisty(blok.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1]).match(/(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})/);
+    if (!datum) continue;
+    const d = den(+datum[3], +datum[2], +datum[1]);
+    if (!Number.isFinite(d) || casti(d).d !== +datum[1] || casti(d).m !== +datum[2]) continue; // 31. 2. a podobne
+    for (const [, li] of blok.matchAll(/<li class="mass"[^>]*>([\s\S]*?)<\/li>/gi)) {
+      const t = cisty(li.match(/<span class="time"[^>]*>([\s\S]*?)<\/span>/i)?.[1]).replace(/^(\d{1,2})[.:](\d{2})$/, (_, h, m) => +h + ":" + m);
+      if (!platnyCas(t)) continue;
+      // „Sv. omša, Trenčín Juh“ → druh a miesto; čokoľvek iné v <b> berieme celé ako druh.
+      const [co, ...kde] = cisty(li.match(/<b\b[^>]*>([\s\S]*?)<\/b>/i)?.[1]).split(/\s*,\s*/);
+      if (!co) continue;
+      rows.push({ date: doIso(d), time: t, what: co.replace(/^Sv\. /, "sv. "), where: kde.join(", ") || "Trenčín Juh" });
+    }
+  }
+  return rows.sort(podlaCasu).slice(0, 80);
+};
+/** Web ukazuje len jeden týždeň: zo starých riadkov necháme posledných 7 dní pred začiatkom nového rozpisu. */
+export const zlucTyzden = (stare, nove, dnes) => {
+  const od = nove.reduce((m, r) => (r.date < m ? r.date : m), "9999"), hranica = doIso(dnes - 7);
+  return [...(stare ?? []).filter(r => r.date < od && r.date >= hranica), ...nove].sort(podlaCasu);
+};
+
 // --- KBS: svätec dňa -------------------------------------------------------
 const MENA = /(?<!\p{L})(pána|boha|spasiteľa|ježiša|krista|kristovom|kristovým|bohorodičky|ducha|päťdesiatnici|osvietení|osvietením|zachejovi|bohozjavenie)(?!\p{L})/gu;
 const upokoj = s => (/\p{Lu}{3}/u.test(s) && s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase().replace(MENA, w => w.charAt(0).toUpperCase() + w.slice(1)) : s);

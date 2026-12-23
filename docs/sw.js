@@ -1,5 +1,5 @@
 // Offline: najprv sieť (max. 4 s), inak posledná uložená verzia. Netreba dvíhať číslo verzie pri každej zmene.
-const SKRINKA = "kalendar", ZAKLAD = ["./", "styl.css", "app.js", "liturgia.js", "manifest.webmanifest", "data/gk.json", "data/rk.json", "data/svati.json",
+const SKRINKA = "kalendar", ZAKLAD = ["./", "styl.css", "app.js", "liturgia.js", "manifest.webmanifest", "data/gk.json", "data/rk.json", "data/rk-juh.json", "data/svati.json",
   ...["alegreya-sans-latin-400", "alegreya-sans-latin-ext-400", "alegreya-sans-latin-700", "alegreya-sans-latin-ext-700", "cormorant-garamond-latin-700", "cormorant-garamond-latin-ext-700"].map(p => `pisma/${p}-normal.woff2`)];
 self.addEventListener("install", e => e.waitUntil(caches.open(SKRINKA).then(c => c.addAll(ZAKLAD)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));

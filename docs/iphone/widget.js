@@ -24,7 +24,7 @@ function kresli(d, obrad, velkost, teraz, web) {
   const text = (kam, t, font, f, riadky = 1) => { const a = kam.addText(String(t)); a.font = font; if (!zamok) a.textColor = f; a.lineLimit = riadky; if (riadky === 1) a.minimumScaleFactor = 0.8; return a; };
   const pevne = (kam, sirka, t, font, f) => { const s = kam.addStack(); s.size = new Size(sirka, 0); const a = text(s, t, font, f); s.addSpacer(); return a; }; // stĺpec pevnej šírky: časy sa neskrátia
   const minuty = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }, ted = teraz.getHours() * 60 + teraz.getMinutes();
-  const domov = obrad === "GK" ? "Trenčín" : "Drietoma", nazov = ([, co, kde]) => co + (kde === domov ? "" : ", " + kde);
+  const domov = d[obrad].nazov.replace(/^(GK|RK) /, "").replace("-", " "), nazov = ([, co, kde]) => co + (kde === domov ? "" : ", " + kde);
   const dalej = Object.keys(d[obrad].dni).filter(k => k > dnes).sort().flatMap(k => d[obrad].dni[k].p.map(p => [k, p]));
 
   // Uzamknutá obrazovka: najbližšia bohoslužba.
@@ -36,7 +36,7 @@ function kresli(d, obrad, velkost, teraz, web) {
     const maly = velkost === "small", velky = velkost === "large" || velkost === "extraLarge";
     w.backgroundColor = plocha; w.setPadding(12, 14, 12, 14);
     const vrch = w.addStack(); vrch.centerAlignContent();
-    const b = vrch.addStack(); b.backgroundColor = znacka; b.cornerRadius = 9; b.setPadding(2, 8, 2, 8); text(b, obrad, Font.boldSystemFont(12), naZnacke);
+    const b = vrch.addStack(); b.backgroundColor = znacka; b.cornerRadius = 9; b.setPadding(2, 8, 2, 8); text(b, obrad === "RKJ" ? "RK Juh" : obrad, Font.boldSystemFont(12), naZnacke);
     vrch.addSpacer(8); text(vrch, maly ? `${TYZ2[teraz.getDay()]} ${dm(dnes)}` : `${TYZ[teraz.getDay()]} ${dm(dnes)}`, Font.boldSystemFont(maly ? 15 : 17), pismo);
     if (!maly) { vrch.addSpacer(); text(vrch, x.o.split(" · ")[0], Font.systemFont(11), jemne); }
     w.addSpacer(4); text(w, x.s, Font.boldSystemFont(maly ? 12 : 14), pismo, maly ? 2 : 1);
@@ -70,7 +70,9 @@ function kresli(d, obrad, velkost, teraz, web) {
 
 module.exports.kresli = kresli;
 module.exports.spusti = async web => {
-  const parameter = String(args.widgetParameter ?? "").trim().toUpperCase(), obrad = parameter === "RK" ? "RK" : "GK";
-  const w = kresli(await nacitaj(web), obrad, config.widgetFamily ?? "large", new Date(), web);
+  // Parameter: nič = GK Trenčín, RK = RK Drietoma, JUH (alebo RK JUH) = RK Trenčín-Juh.
+  const d = await nacitaj(web), parameter = String(args.widgetParameter ?? "").trim().toUpperCase();
+  const obrad = /^(RK\s*)?JUH$/.test(parameter) && d?.RKJ ? "RKJ" : parameter.startsWith("RK") ? "RK" : "GK";
+  const w = kresli(d, obrad, config.widgetFamily ?? "large", new Date(), web);
   if (config.runsInWidget || config.runsInAccessoryWidget) Script.setWidget(w); else await w.presentLarge();
 };

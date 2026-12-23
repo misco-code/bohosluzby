@@ -17,3 +17,9 @@ test("deň pre widget", () => {
   assert.equal(d["2026-12-22"].x, "Bez bohoslužby"); assert.equal(d["2026-12-25"].h, 1); assert.equal(d["2026-12-25"].p[0][2], "Považská Bystrica");
   assert.equal(d["2026-12-26"].x, "Program ešte nie je zverejnený"); assert.equal(Object.keys(d).length, 90); assert.equal(w.RK.dni["2026-12-21"].x, "Program ešte nie je zverejnený");
 });
+test("RK Trenčín-Juh má vlastný program, liturgiu podľa RK", () => {
+  const rkj = { at: "2026-12-21T11:00:00Z", rows: [{ date: "2026-12-21", time: "18:30", what: "sv. omša", where: "Trenčín Juh" }, { date: "2026-12-24", time: "23:59", what: "sv. omša", where: "Trenčín Juh" }] };
+  const w = zlozWidget({ gk: null, rk: null, rkj, svati: null, css, od: zIso("2026-12-21"), teraz: "x" });
+  assert.equal(w.RKJ.nazov, "RK Trenčín-Juh"); assert.deepEqual(w.RKJ.dni["2026-12-24"].p, [["23:59", "sv. omša", "Trenčín Juh"]]);
+  assert.equal(w.RKJ.dni["2026-12-21"].f, w.RK.dni["2026-12-21"].f); assert.equal(w.RKJ.dni["2026-12-22"].x, "Bez bohoslužby");
+});

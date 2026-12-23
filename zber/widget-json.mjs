@@ -17,7 +17,7 @@ export const farbyZCss = css => {
   return Object.fromEntries(Object.keys(SLOVA).map(f => { const a = { ...zaklad, ...l[f] }, b = { ...a, ...d[f] }; return [f, { l: KLUCE.map(k => a[k]), d: KLUCE.map(k => b[k]) }]; }));
 };
 
-export const zlozWidget = ({ gk, rk, svati, css, od, teraz }) => {
+export const zlozWidget = ({ gk, rk, rkj, svati, css, od, teraz }) => {
   const obrad = (o, nazov, domov, zdroj) => {
     const rows = (zdroj?.rows ?? []).map(r => ({ ...r, n: zIso(r.date) })), prvy = rows[0]?.n ?? Infinity, posledny = rows.at(-1)?.n ?? -1, dni = {};
     for (let n = od; n < od + DNI; n++) {
@@ -28,11 +28,11 @@ export const zlozWidget = ({ gk, rk, svati, css, od, teraz }) => {
     }
     return { nazov, at: zdroj?.at ?? null, dni };
   };
-  return { v: 1, vytvorene: teraz, farby: farbyZCss(css), GK: obrad("GK", "GK Trenčín", "Trenčín", gk), RK: obrad("RK", "RK Drietoma", "Drietoma", rk) };
+  return { v: 1, vytvorene: teraz, farby: farbyZCss(css), GK: obrad("GK", "GK Trenčín", "Trenčín", gk), RK: obrad("RK", "RK Drietoma", "Drietoma", rk), RKJ: obrad("RK", "RK Trenčín-Juh", "Trenčín Juh", rkj) };
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const j = async m => JSON.parse(await readFile(`${KDE}data/${m}.json`, "utf8"));
-  const w = zlozWidget({ gk: await j("gk"), rk: await j("rk"), svati: await j("svati"), css: await readFile(KDE + "styl.css", "utf8"), od: dnes(), teraz: new Date().toISOString().replace(/\.\d+Z$/, "Z") });
+  const w = zlozWidget({ gk: await j("gk"), rk: await j("rk"), rkj: await j("rk-juh").catch(() => null), svati: await j("svati"), css: await readFile(KDE + "styl.css", "utf8"), od: dnes(), teraz: new Date().toISOString().replace(/\.\d+Z$/, "Z") });
   await writeFile(KDE + "data/widget.json", JSON.stringify(w)); console.log("widget.json:", JSON.stringify(w).length, "B");
 }

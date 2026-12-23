@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { zIso } from "../docs/liturgia.js";
-import { drietoma, kbsMesiac, overGk, gkPrispevky, zlucGk, svatecDna } from "../zber/parsery.mjs";
+import { drietoma, trencinJuh, zlucTyzden, kbsMesiac, overGk, gkPrispevky, zlucGk, svatecDna } from "../zber/parsery.mjs";
 // Vzorky sú z balíka widgetu (skrátené); skutočný web overuje až beh zberača.
 const v = JSON.parse(await readFile(new URL("vzorky/replies.json", import.meta.url))), D = zIso("2026-12-21");
 
@@ -48,4 +48,31 @@ test("GK: nový týždeň nevymaže zvyšok tohto týždňa", () => {
 test("KBS: redakčné značky sa nezobrazia", () => {
   assert.deepEqual(svatecDna("RK", "Popolcová streda (Pôst a_zdržovanie sa mäsitého pokrmu.)").s, ["Popolcová streda"]);
   assert.deepEqual(svatecDna("RK", "Veľkonočná nedeľa (slávnosť s_oktávou) [?!]").s, ["Veľkonočná nedeľa"]);
+});
+
+// Trenčín-Juh: šablóna faracms skrátená podľa trencin.juh.nrb.sk/bohosluzby (23. 12. 2026), úmysly vymyslené.
+const juhDen = (tyz, datum, omse, pozn = "") => `<div class="mass_dayitem">
+    <h3><b>${tyz}</b> <span>${datum}</span> <small><i class="liturgia_color" style="background-color: purple"></i>x</small></h3>
+    <div id="day0" class="tabcontent"><ul>${omse.map(([cas, co]) => `<li class="mass"><span class="time">${cas}</span><span><b>
+      ${co}</b> <span class="umysel">(úmysel: + Ján Skúšobný)</span>${pozn ? `<small>${pozn}</small>` : ""}</span></li>`).join("")}</ul></div></div>`;
+const JUH = `<section class="mass"><h1>Rozpis omší</h1><h2>21. 12. 2026 - 27. 12. 2026</h2>
+  ${juhDen("Pondelok", "21. 12. 2026", [["18:30", "Sv. omša, Trenčín Juh"]], "17.00 hod. Modlitby matiek")}
+  ${juhDen("Štvrtok", "24. 12. 2026", [["16:00", "Sv. omša, Trenčín Juh"], ["23:59", "Sv. omša, Trenčín Juh"]])}
+  ${juhDen("Piatok", "25. 12. 2026", [["07:00", "Sv. omša, Trenčín Juh"], ["10:30", "Sv. omša, Zlatovce"], ["bez času", "Sv. omša"]])}
+  ${juhDen("Nedeľa", "31. 2. 2026", [["9:00", "Sv. omša, Trenčín Juh"]])}</section>`;
+test("Trenčín-Juh: dni, časy, miesta", () => {
+  const r = trencinJuh(JUH);
+  assert.deepEqual(r.map(x => [x.date, x.time, x.where]), [["2026-12-21", "18:30", "Trenčín Juh"], ["2026-12-24", "16:00", "Trenčín Juh"], ["2026-12-24", "23:59", "Trenčín Juh"], ["2026-12-25", "7:00", "Trenčín Juh"], ["2026-12-25", "10:30", "Zlatovce"]]);
+  assert.equal(r[0].what, "sv. omša");
+});
+test("Trenčín-Juh: úmysly ani poznámky sa nikdy nedostanú do výstupu", () => {
+  const r = trencinJuh(JUH), t = JSON.stringify(r);
+  assert.ok(!/Skúšobn|úmysel|matiek/.test(t)); assert.deepEqual(Object.keys(r[0]), ["date", "time", "what", "where"]);
+  assert.deepEqual(trencinJuh("<html>iná šablóna</html>"), []);
+});
+test("Trenčín-Juh: nový týždeň nezmaže posledné dni starého", () => {
+  const stare = [{ date: "2026-12-10", time: "8:00" }, { date: "2026-12-20", time: "8:00" }, { date: "2026-12-21", time: "6:30" }];
+  const nove = [{ date: "2026-12-21", time: "18:30" }, { date: "2026-12-22", time: "6:30" }];
+  assert.deepEqual(zlucTyzden(stare, nove, zIso("2026-12-21")).map(x => x.date + " " + x.time), ["2026-12-20 8:00", "2026-12-21 18:30", "2026-12-22 6:30"]);
+  assert.equal(zlucTyzden(null, nove, D).length, 2);
 });

@@ -60,8 +60,8 @@ final class Data {
     }
 
     static JSONObject den(JSONObject d, String obrad, LocalDate kedy) {
-        if (d == null) return null;
-        return d.optJSONObject(obrad).optJSONObject("dni").optJSONObject(kedy.toString());
+        JSONObject o = d == null ? null : d.optJSONObject(obrad); // starší súbor nemusí mať RKJ
+        return o == null ? null : o.optJSONObject("dni").optJSONObject(kedy.toString());
     }
 
     static final class Sluzba { LocalDate den; String cas, co, kde; }
@@ -69,7 +69,7 @@ final class Data {
     /** Program od zajtra; dnešok už ukazuje karta dňa. */
     static List<Sluzba> odZajtra(JSONObject d, String obrad) {
         List<Sluzba> von = new ArrayList<>();
-        if (d == null) return von;
+        if (d == null || d.optJSONObject(obrad) == null) return von;
         JSONObject dni = d.optJSONObject(obrad).optJSONObject("dni");
         TreeSet<String> kluce = new TreeSet<>();
         for (Iterator<String> i = dni.keys(); i.hasNext(); ) kluce.add(i.next());
@@ -95,7 +95,8 @@ final class Data {
 
     // Stav každého widgetu: obrad a zvolený deň. Zvolený deň platí len v deň, keď bol zvolený; ráno je vždy „dnes“.
     static SharedPreferences pamat(Context c) { return c.getSharedPreferences("widget", Context.MODE_PRIVATE); }
-    static String obrad(Context c, int id) { return pamat(c).getString("obrad" + id, "GK"); }
+    static String obrad(Context c, int id) { return pamat(c).getString("obrad" + id, "GK"); } // GK, RK (Drietoma) alebo RKJ (Trenčín-Juh)
+    static String skratka(String obrad) { return obrad.equals("RKJ") ? "RK Juh" : obrad; }
     static LocalDate zvoleny(Context c, int id) {
         String s = pamat(c).getString("den" + id, null), kedy = pamat(c).getString("kedy" + id, null);
         LocalDate d = dnes();

@@ -1,11 +1,11 @@
-# Kalendár – sviatky a bohoslužby (GK Trenčín, RK Drietoma)
+# Kalendár – sviatky a bohoslužby (GK Trenčín, RK Drietoma a Trenčín-Juh)
 
 Samostatná malá webová appka pre rodinu. Beží na Androide aj iPhone z jednej adresy, dá sa pridať na plochu a funguje offline.
 Modul `docs/liturgia.js` počíta sviatky, obdobia a farby bez siete.
 
 ```
 docs/            appka (čisté HTML/CSS/JS, bez buildu) – presne tento priečinok sa zverejní
-docs/data/       gk.json (program GK), rk.json (program RK), svati.json (svätec dňa z KBS)
+docs/data/       gk.json (program GK), rk.json (RK Drietoma), rk-juh.json (RK Trenčín-Juh), svati.json (svätec dňa z KBS)
 docs/iphone/     widget pre iPhone (Scriptable): zavádzač + kód, ktorý si zavádzač sťahuje sám
 docs/navod.html  návod pre rodinu
 android/         Android appka so skutočným widgetom (pozri android/README.md)
@@ -20,7 +20,7 @@ Telefón nikdy nečíta weby farností (prehliadač to nedovolí). Číta len `d
 | Čo | Ako |
 |---|---|
 | GK program (iba obrázky) | `zber/gk_ocr.py` – rozreže tabuľku podľa čiar a prečíta ju Tesseractom, bez AI |
-| RK program, svätci KBS | `zber/parsery.mjs` |
+| RK program (Drietoma: tabuľka z Wordu, Trenčín-Juh: týždenný rozpis faracms), svätci KBS | `zber/parsery.mjs` |
 
 Všetko spúšťa `npm run zber`. Na GitHube to robí 3× denne `.github/workflows/aktualizacia.yml`, ktorý appku aj zverejní.
 Čítačka GK radšej nezapíše nič, než by zapísala chybu. Vtedy sa založí Issue a program treba do `docs/data/gk.json` doplniť ručne.

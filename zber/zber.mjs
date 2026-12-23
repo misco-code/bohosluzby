@@ -1,4 +1,4 @@
-// Stiahne program GK (obrázky → gk_ocr.py), program RK (Drietoma) a svätcov (KBS) a zapíše docs/data/*.json. Bez AI.
+// Stiahne program GK (obrázky → gk_ocr.py), program RK (Drietoma, Trenčín-Juh) a svätcov (KBS) a zapíše docs/data/*.json. Bez AI.
 // Každý zdroj je samostatný: keď jeden zlyhá, jeho staré údaje ostanú a skript skončí s chybou 1.
 import { readFile, writeFile, mkdtemp } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -7,10 +7,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dnes, prvyDen, mesiacKluc } from "../docs/liturgia.js";
-import { drietoma, kbsMesiac, overGk, gkPrispevky, zlucGk } from "./parsery.mjs";
+import { drietoma, trencinJuh, zlucTyzden, kbsMesiac, overGk, gkPrispevky, zlucGk } from "./parsery.mjs";
 
 const DATA = fileURLToPath(new URL("../docs/data/", import.meta.url));
-const RK = "https://drietoma.fara.sk/Oznamy.htm", KBS = "https://lc.kbs.sk/", MESIACOV = 13,
+const RK = "https://drietoma.fara.sk/Oznamy.htm", RK_JUH = "https://trencin.juh.nrb.sk/bohosluzby", KBS = "https://lc.kbs.sk/", MESIACOV = 13,
   GK = "https://www.grkattn.sk/wp-json/wp/v2/posts?per_page=10&_fields=date,link,title,content";
 
 const bajty = async url => {
@@ -33,6 +33,13 @@ const ulohy = {
     if (!rows.length) throw new Error("Drietoma: v tabuľke niet časov (zmenila sa šablóna?)");
     await uloz("rk.json", { at: teraz, url: RK, rows });
     return rows.length + " bohoslužieb";
+  },
+  async rkJuh() {
+    const nove = trencinJuh(await stiahni(RK_JUH));
+    if (!nove.length) throw new Error("Trenčín-Juh: v rozpise niet omší (zmenila sa šablóna?)");
+    const rows = zlucTyzden((await nacitaj("rk-juh.json"))?.rows, nove, n);
+    await uloz("rk-juh.json", { at: teraz, url: RK_JUH, rows });
+    return nove.length + " bohoslužieb";
   },
   async svati() {
     const stare = await nacitaj("svati.json");
