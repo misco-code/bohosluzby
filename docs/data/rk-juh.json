@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T00:18:41Z",
+ "at": "2026-12-26T11:09:43Z",
  "url": "https://trencin.juh.nrb.sk/bohosluzby",
  "rows": [
   {
@@ -112,6 +112,108 @@
   },
   {
    "date": "2026-12-27",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "7:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "7:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "7:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:00",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "7:00",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "8:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "10:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "7:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "18:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "7:00",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "8:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "10:30",
+   "what": "sv. omša",
+   "where": "Trenčín Juh"
+  },
+  {
+   "date": "2027-01-03",
    "time": "18:30",
    "what": "sv. omša",
    "where": "Trenčín Juh"
